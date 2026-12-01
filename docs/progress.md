@@ -1,5 +1,9 @@
 # PokeRNGKit 项目进度与交接
 
+## 2026-12-01 修复 TinyFinder 数据生成脚本的 ESLint 错误
+
+提交 `6fa624ac` 的 [Actions 46663669664](https://github.com/HaKu76/PokeRNGKit/actions/runs/46663669664) 已完成 Wasm 和网页产物构建。源码校验在 ESLint 阶段因数据生成脚本缺少 `node:process` 导入而退出，后续发布作业跳过。本次补齐导入，重新触发校验和发布。
+
 ## 2026-12-01 修复宝可地点、同步上游和缩短 Actions 构建路径
 
 宝可地点重排成对输入、筛选区和底部工具。按所有者决定保留 `Food Advances` 与 `Encounter Advances`，补录[界面术语表](glossary.md)，同步三个 XD 地点的日文译名。团体战结果区接入共享运行状态。
