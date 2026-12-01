@@ -1,13 +1,21 @@
 # PokeFinder 上游记录
 
 - 上游项目：[Admiral-Fish/PokeFinder](https://github.com/Admiral-Fish/PokeFinder)
-- 上游版本：4.3.2
-- 本地核验来源：`C:\Users\Hakuhiro\Desktop\project\PokeFinder-master`
-- 导入日期：2026-08-11
+- 正式基线：[v4.4.2](https://github.com/Admiral-Fish/PokeFinder/releases/tag/v4.4.2)，`2ff0657695f8f0031a6e0e5dc06d039edde31c49`
+- 历史基线：4.3.2，`2d5c6afed9240f2bdb98634b5b8b1fab352aefa5`。本地只读参考位于 `C:\Users\Hakuhiro\Desktop\project\PokeFinder-master`
+- 首次导入日期：2026-08-11
 - 许可证：GNU GPL v3 or later
 - 导入范围：第三世代 ID Generator 与 GameCube Generator/Searcher 所需的 Core、共享 LCRNG、状态与筛选父类，以及第五世代 IV Cache Finder 所需的 MT、Jump 表与 RNGList；Gen VIII ID 使用模块内逐字复制的 IDGenerator8 与 Xorshift，并复用共享 IDFilter/IDState8；G3 Static、Wild、IVs to PID、PID to IVs、PokeSpot、Jirachi、Egg、G4 Static、G4 Wild、Gen V Hidden Grotto、Gen VIII Event、Gen VIII Raids、Gen VIII Static、Gen VIII Underground 与 Gen VIII Wild 以独立 bridge 对照上游源码实现；Encounter Lookup 以静态生成数据对照上游行为
 
 本地核验目录不是构建依赖。PokeRNGKit 构建使用本目录内的 vendored snapshot，以及 `wasm/modules/gen8id/upstream/` 内逐字复制的 Gen VIII IDGenerator8/Xorshift；所有复制文件保留原始版权与 GPL 头部。
+
+## v4.4.2 迁移
+
+- 第三世代宝可地点核对轴输入和 Form 中文词条，更新三个 XD 日文地点名。
+- 基拉祈搜索改用 `Core/Gen3/Tools/JirachiPattern.cpp/.hpp`，源码位于 `wasm/modules/gen3jirachi/upstream/`，Web 的操作上限包含最终接受。
+- 第五世代野生和定点同步《黑２／白２》启用 Lucky Power 后额外两次 MT 推进的规则。IV Cache Finder 输出新版 Normal 桶布局，读取同时兼容 4.3.2 文件。
+- [EncounterTableGenerator](https://github.com/Admiral-Fish/EncounterTableGenerator/commit/aef8b9f4b9c4234fa3b647e32f0b0e7060feb38e) 是 v4.4.2 固定的子模块 revision。已把该版本 `Gen5/bw/b_encount` 的三曜市改动转为现有 Web 数据布局，供五代野生和遇敌查询使用。
+- v4.4.2 的 Phenomenon、Swarm、其余 Core 变更及语言资源仍需逐模块迁移。下方文件哈希和来源段落记录原始 4.3.2 导入。
 
 ## 导入文件 SHA-256
 
@@ -321,6 +329,7 @@ Test/Gen4/static4.json
 
 - 参考项目：[zaksabeast/PokemonRNGGuides](https://github.com/zaksabeast/PokemonRNGGuides)
 - 固定 revision：`c0b2bb664f04a4ef052e6dd4d831351703fa4047`
+- 2026-12-01 核验 HEAD：`3d3dc3e90fe0dca71313c40ba711bcf47c207202`，最新提交调整四代 TID 教程和浏览器计时器标签。
 - 核对范围：`rng_tools/src/generators/gen4/stationary/` 的 Generator/Searcher 分层，以及 `src/rngToolsUi/workbench/tools/gen4/static/` 的 React 工作台流程。
 - 使用结论：用于交叉核对 Method 1/J/K 路径、`iv1`/`iv2` 顺序读取、IV Seed 恢复与 SeedFilters 分层；定点模板、控件语义、推进数边界和固定结果仍以 PokeFinder `dd00fe7` 为准。
 - 集成边界：不复制、不编译、不 vendoring PokemonRNGGuides 源码，不把其 Rust 或 React 文件作为 PokeRNGKit 构建输入。

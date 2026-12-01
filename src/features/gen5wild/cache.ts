@@ -1,11 +1,12 @@
+import { readGen5IvCacheFile } from "../shared/gen5IvCacheFile";
 import {
+  gen5WildIvOffset,
   isGen5WildButtonMaskAllowed,
   type Gen5WildPreparedCache,
   type Gen5WildRequest,
   type Gen5WildSearcherRequest,
 } from "./domain";
 
-const IV_MAGIC = 0xd08c_b7c0;
 const SHA_MAGIC = 0x3c50_a97e;
 const BASE_JD = 2_451_545;
 const MAX_SEEDS = 1_000_000;
@@ -85,67 +86,10 @@ export function parseGen5WildIvCache(
   buffer: ArrayBuffer,
   name: string,
 ): Gen5WildIvCache {
-  if (buffer.byteLength < 12 || buffer.byteLength % 4 !== 0)
-    throw new TypeError("Invalid IV Cache");
-  const view = new DataView(buffer);
-  if (view.getUint32(0, true) !== IV_MAGIC)
-    throw new TypeError("Invalid IV Cache");
-  const initialAdvances = view.getUint32(4, true);
-  const maxAdvances = view.getUint32(8, true);
-  const totalWords = buffer.byteLength / 4;
-  const lengths = {
-    entralink: maxAdvances + 5,
-    normal: maxAdvances + 3,
-    roamer: maxAdvances + 1,
-  } as const;
-  const countWords = lengths.entralink + lengths.normal + lengths.roamer;
-  if (!Number.isSafeInteger(countWords) || 3 + countWords > totalWords)
-    throw new TypeError("Invalid IV Cache");
-  const counts: Record<CacheType, number[]> = {
-    entralink: [],
-    normal: [],
-    roamer: [],
-  };
-  let word = 3;
-  for (const type of ["entralink", "normal", "roamer"] as const) {
-    for (let index = 0; index < lengths[type]; index += 1) {
-      counts[type].push(view.getUint32(word * 4, true));
-      word += 1;
-    }
-  }
-  const seedCount = Object.values(counts).reduce(
-    (total, values) => total + values.reduce((sum, count) => sum + count, 0),
-    0,
-  );
-  if (
-    !Number.isSafeInteger(seedCount) ||
-    seedCount > MAX_SEEDS ||
-    word + seedCount !== totalWords
-  ) {
-    throw new TypeError("Invalid IV Cache");
-  }
-  const buckets: Record<CacheType, Uint32Array[]> = {
-    entralink: [],
-    normal: [],
-    roamer: [],
-  };
-  for (const type of ["entralink", "normal", "roamer"] as const) {
-    for (const count of counts[type]) {
-      const values = new Uint32Array(count);
-      for (let index = 0; index < count; index += 1) {
-        values[index] = view.getUint32(word * 4, true);
-        word += 1;
-      }
-      buckets[type].push(values);
-    }
-  }
   return {
     identity: cacheIdentity(),
     name,
-    initialAdvances,
-    maxAdvances,
-    buckets,
-    seedCount,
+    ...readGen5IvCacheFile(buffer, MAX_SEEDS),
   };
 }
 
@@ -218,6 +162,12 @@ export function gen5WildFastSearchEligible(
   ) {
     return false;
   }
+  const type = "normal";
+  const lastBucket =
+    request.initialIvAdvances +
+    request.maxIvAdvances +
+    gen5WildIvOffset(request);
+  if (lastBucket >= ivCache.buckets[type].length) return false;
   const minimum = request.filters.ivMin;
   return (
     minimum[0] >= 30 &&
@@ -273,14 +223,13 @@ export function prepareGen5WildCache(
   const type = "normal";
   const pairs: number[] = [];
   const seedSet = new Set<number>();
-  const bw =
-    request.profile.version === "black" || request.profile.version === "white";
+  const bucketOffset = gen5WildIvOffset(request);
   for (
     let advance = request.initialIvAdvances;
     advance <= request.initialIvAdvances + request.maxIvAdvances;
     advance += 1
   ) {
-    const bucket = type === "normal" && !bw ? advance + 2 : advance;
+    const bucket = advance + bucketOffset;
     for (const seed of ivCache.buckets[type][bucket] ?? []) {
       pairs.push(advance, seed);
       seedSet.add(seed);
@@ -289,7 +238,19 @@ export function prepareGen5WildCache(
   if (pairs.length === 0) return undefined;
   const ivEntries = new Uint32Array(pairs);
   let shaEntries: Uint32Array | undefined;
-  if (shaCache && shaProfileCompatible(request, ivCache, shaCache)) {
+  const lastBucket =
+    request.initialIvAdvances + request.maxIvAdvances + bucketOffset;
+  const legacyShaOffset =
+    request.profile.version === "black" || request.profile.version === "white"
+      ? 0
+      : 2;
+  const hasLegacyShaCoverage =
+    lastBucket <= ivCache.maxAdvances + legacyShaOffset;
+  if (
+    shaCache &&
+    hasLegacyShaCoverage &&
+    shaProfileCompatible(request, ivCache, shaCache)
+  ) {
     const start = dateOffset(request.startDate);
     const end = dateOffset(request.endDate);
     const source = shaCache.entries[type];

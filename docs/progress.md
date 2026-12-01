@@ -1,5 +1,17 @@
 # PokeRNGKit 项目进度与交接
 
+## 2026-12-01 修复宝可地点、同步上游和缩短 Actions 构建路径
+
+宝可地点重排成对输入、筛选区和底部工具。按所有者决定保留 `Food Advances` 与 `Encounter Advances`，补录[界面术语表](glossary.md)，同步三个 XD 地点的日文译名。团体战结果区接入共享运行状态。
+
+正式核验基线升级至 PokeFinder v4.4.2。迁入基拉祈搜索、第五世代 Lucky Power 的 MT 偏移、新版 IV Cache 和《黑》三曜市的遇敌数据。读入仍识别旧版 IV Cache。剩余的 Phenomenon、Swarm 与 Core 迁移见 [PokeFinder 上游记录](../third_party/pokefinder/UPSTREAM.md)。
+
+TinyFinder Honey 地点表从 `2133fe7` 同步 X/Y 12 号道路水面记录。PKHeX.Core 更新至 26.10.18，导入文件逐个对照发布提交的 Git blob。存档面板继续使用只读摘要。3DSRNGTool_CHN、3DSTimeFinder 与 Pokerus-Finder 的固定提交仍为各自上游 HEAD。PokemonRNGGuides 和 RNG-Guides 的最新变化涉及独立指南或其站点界面。
+
+[Actions 45601926871](https://github.com/HaKu76/PokeRNGKit/actions/runs/45601926871) 用时 14 分 31 秒，其中 Ubuntu 构建作业约 9 分 7 秒，Windows 包约 5 分 1 秒。现在源码和原生校验与产物构建并行，Web/PWA 打包一次，存档读取和乱数 Wasm 用工具链和源码哈希恢复缓存。后续 Actions 用时待实测。
+
+改动在工作区。本轮收尾执行格式与差异检查，未执行测试、构建、浏览器检查或部署回归。
+
 ## 2026-11-25 排查全仓乱数数字输入上限
 
 个体值筛选修复已推送 `fcca8df8`。随后使用 TypeScript 语法树清点产品源码中 436 处十进制和 97 处十六进制共享输入调用，检查窄上限、HTML 位数与最大值，再对照领域校验、Wasm 边界及本地上游控件。共修正另外 50 处输入调用，涉及六代 DexNav、Poke Radar、野生，七代野生、SOS、配信时间反查，以及八代巢穴。

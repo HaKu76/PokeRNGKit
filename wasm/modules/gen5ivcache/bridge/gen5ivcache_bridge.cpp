@@ -99,21 +99,18 @@ namespace
                 }
             }
 
-            if (index <= static_cast<std::uint64_t>(maxAdvances) + 2)
+            rngList.resetState();
+            hp = rngList.next();
+            attack = rngList.next();
+            defense = rngList.next();
+            specialAttack = rngList.next();
+            specialDefense = rngList.next();
+            speed = rngList.next();
+            if (commonMatch(hp, attack, defense, specialAttack, specialDefense) && (speed <= 1 || speed >= 30))
             {
-                rngList.resetState();
-                hp = rngList.next();
-                attack = rngList.next();
-                defense = rngList.next();
-                specialAttack = rngList.next();
-                specialDefense = rngList.next();
-                speed = rngList.next();
-                if (commonMatch(hp, attack, defense, specialAttack, specialDefense) && (speed <= 1 || speed >= 30))
+                if (!appendResult(CacheType::Normal, static_cast<std::uint32_t>(index), seed))
                 {
-                    if (!appendResult(CacheType::Normal, static_cast<std::uint32_t>(index), seed))
-                    {
-                        return false;
-                    }
+                    return false;
                 }
             }
 

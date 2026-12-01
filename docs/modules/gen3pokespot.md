@@ -17,7 +17,9 @@
 - 翻译：`Form/i18n/PokeFinder_zh.ts`
 - 固定夹具：`Test/Gen3/PokeSpotGeneratorTest.cpp`
 
-简体中文标题使用 `宝可地点`，已完成的 `生成`、`位置`、`宝可梦`、`性格`、`特性`、`性别`、`闪光`、`个体值` 等词条逐字复用。`Seed (Food / Encounter)`、`Food Advances`、`Encounter Advances`、`Offset (Food / Encounter)` 在上游为 unfinished，因此保留英文源字符串；每行按上游布局提供 Food/Encounter 两个输入框。
+对照 v4.4.2 的 `PokeSpot` 和 `PokeSpotModel` 上下文，简体中文标题使用“宝可地点”，地点下拉框使用“地点”。四组上游未完成的标签使用英文，`Food Advances` 和 `Encounter Advances` 已由所有者确认保留英文。三个日文地点名从 v4.4.2 的 `Core/Resources/i18n/ja/gales_ja.txt` 同步。词条见[界面术语表](../glossary.md)。
+
+乱数信息区按内容宽度排布成对输入。个体值、筛选项和完美个体值条件分别占用独立网格区域，显示能力值和个体值计算器放在下方。v4.4.2 的 `Form/Gen3/Tools/PokeSpot.cpp` 仍使用 `Seed32Bit` 和 `Advance32Bit`。
 
 ## 输入限制
 

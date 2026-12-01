@@ -38,6 +38,8 @@
 
 ## 4. 生成数据
 
+《黑》三曜市数据已从 v4.4.2 使用的 EncounterTableGenerator `aef8b9f4b9c4234fa3b647e32f0b0e7060feb38e` 同步。取 `Gen5/bw/b_encount` 的第 0 个记录，以现有查询的冲浪和高级钓竿编号归并同类槽位的等级范围。其余生成来源如下。
+
 数据文件 `src/features/encounterlookup/data.ts` 由 `scripts/generate_encounter_lookup_data.py` 生成，当前锁定：
 
 - PokeFinder：`v4.3.2`，commit `2d5c6afed9240f2bdb98634b5b8b1fab352aefa5`

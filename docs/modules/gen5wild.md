@@ -90,6 +90,12 @@ Searcher 以 Profile 的 Timer0、日期、有效 Keypresses 与每天 86,400 �
 
 ## 快速检索缓存
 
+v4.4.2 的 `WildGenerator5.cpp` 与 `IVCache.cpp` 都以《黑２／白２》MT 偏移 `+2` 为基础，启用任意等级 Lucky Power 再加 `2`。界面推进数仍按用户输入显示，Web 与 Wasm 拒绝将游戏偏移计入后超出 `uint32_t` 的范围。快速检索使用同一偏移选择 Normal 桶。
+
+IV Cache 读取兼容两种桶布局。超出旧 IV Cache 覆盖范围时可使用常规检索。SHA1 文件没有记录 Normal 桶布局，超出旧版 SHA1 覆盖上限时使用单独的 IV Cache。
+
+《黑》三曜市的冲浪、水纹冲浪、钓鱼和水纹钓鱼数据来自 EncounterTableGenerator `aef8b9f4b9c4234fa3b647e32f0b0e7060feb38e` 的 `Gen5/bw/b_encount`，按现有布局更新前端和 Wasm 的内置表。
+
 浏览器允许用户上传 PokeFinder `.ivcache` 与 `.sha1cache`。文件只保存在当前页面内存中，不写入 Profile 文件路径，也不上传。
 
 `.ivcache` 使用小端 magic `0xD08CB7C0`、`initialAdvances`、`maxAdvances`、三组桶计数和 Seed 列表。Wild 使用 Normal 桶；BW2 在实际 MT 读取时应用额外 2 次推进。快速 IV 搜索只在请求 IV 下限符合 PokeFinder 高个体 spread 条件、且请求范围位于缓存范围内时启用。

@@ -13,7 +13,7 @@ interface Module {
     startingSeed: number,
     targetSeed: number,
     maxAdvances: number,
-    bruteForceRange: number,
+    maxActions: number,
   ): number;
   _gen3jirachi_target_advances(): number;
   _gen3jirachi_result_ptr(): number;
@@ -58,13 +58,12 @@ async function initialize(moduleUrl: string) {
 function run(message: Extract<Gen3JirachiWorkerRequest, { type: "run" }>) {
   if (!wasm) throw new Error("Gen3 Jirachi Wasm module is not initialized.");
   const startedAt = performance.now();
-  const { startingSeed, targetSeed, maxAdvances, bruteForceRange } =
-    message.request;
+  const { startingSeed, targetSeed, maxAdvances, maxActions } = message.request;
   const resultCount = wasm._gen3jirachi_calculate(
     startingSeed,
     targetSeed,
     maxAdvances,
-    bruteForceRange,
+    maxActions,
   );
   if (resultCount !== wasm._gen3jirachi_result_count()) {
     throw new Error("Gen3 Jirachi result count changed before copying.");

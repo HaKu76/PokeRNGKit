@@ -2,7 +2,7 @@
 
 ## 范围
 
-本模块对应 PokeFinder 4.3.2 的 `IV Cache Finder`。它扫描完整 `2^32` 个 MT Seed，按 Entralink、Normal 和 Roamer 三种读取顺序筛选高个体 Seed，并生成 PokeFinder 可读取的 `.ivcache` 文件。
+本模块对应 PokeFinder v4.4.2 的 `IV Cache Finder`。它扫描完整 `2^32` 个 MT Seed，按 Entralink、Normal 和 Roamer 三种读取顺序筛选高个体 Seed，并生成 PokeFinder 可读取的 `.ivcache` 文件。
 
 前端只负责输入、分片、取消、进度、结果归并和文件写入。MT、Advance 跳转、IV 读取和命中过滤均在独立 Worker 的 C++/WebAssembly 中执行。模块不使用 pthread、`SharedArrayBuffer`、跨源隔离、后端或运行时 CDN。
 
@@ -51,7 +51,7 @@ HTML 控件和 `validateGen5IvCacheRequest()` 保留完整 `uint32_t` 输入范�
 每个 Seed 从 `Initial Advances` 建立 `RNGList<u8, MT, 32>`；Web/Wasm 执行时该值固定为 `0`，随后检查：
 
 - Entralink：Advance `i + 22`，桶范围 `0..Max Advances + 4`。
-- Normal：Advance `i`，桶范围 `0..Max Advances + 2`。
+- Normal：Advance `i`，桶范围 `0..Max Advances + 4`。
 - Roamer：Advance `i + 1`，桶范围 `0..Max Advances`；读取顺序为 HP、Atk、Def、SpD、Spe、SpA。
 - 共通条件：HP、Def、SpD `>= 30`，且 Atk 或 SpA `>= 30`。
 - Entralink/Normal：Spe `<= 1` 或 Spe `>= 30`。
@@ -61,6 +61,8 @@ HTML 控件和 `validateGen5IvCacheRequest()` 保留完整 `uint32_t` 输入范�
 
 ## 文件格式
 
+当前导出采用 PokeFinder v4.4.2 的 Normal 桶跨度 `maxAdvances + 5`，覆盖 `maxAdvances + 4` 的推进索引。魔数和字段顺序沿用上游。Web 读取器也接受历史文件中的 `maxAdvances + 3` 个 Normal 桶。
+
 全部字段为小端 `uint32_t`：
 
 ```text
@@ -68,7 +70,7 @@ HTML 控件和 `validateGen5IvCacheRequest()` 保留完整 `uint32_t` 输入范�
 initialAdvances
 maxAdvances
 entralinkCounts[maxAdvances + 5]
-normalCounts[maxAdvances + 3]
+normalCounts[maxAdvances + 5]
 roamerCounts[maxAdvances + 1]
 entralinkSeeds[...]  // 每桶升序
 normalSeeds[...]

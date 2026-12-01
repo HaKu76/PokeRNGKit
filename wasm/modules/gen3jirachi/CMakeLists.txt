@@ -1,5 +1,5 @@
 if(EMSCRIPTEN)
-    add_executable(gen3jirachi bridge/gen3jirachi_bridge.cpp)
+    add_executable(gen3jirachi bridge/gen3jirachi_bridge.cpp upstream/JirachiPattern.cpp)
     target_include_directories(gen3jirachi PRIVATE bridge "${POKEFINDER_ROOT}")
     target_compile_options(gen3jirachi PRIVATE "-O3")
     target_link_options(
@@ -26,7 +26,7 @@ if(EMSCRIPTEN)
         RUNTIME_OUTPUT_DIRECTORY "${POKERNGKIT_WASM_OUTPUT_DIR}"
     )
 elseif(BUILD_TESTING)
-    add_executable(gen3jirachi_native_test bridge/gen3jirachi_bridge.cpp tests/jirachi_native_test.cpp)
+    add_executable(gen3jirachi_native_test bridge/gen3jirachi_bridge.cpp upstream/JirachiPattern.cpp tests/jirachi_native_test.cpp)
     target_include_directories(gen3jirachi_native_test PRIVATE bridge "${POKEFINDER_ROOT}")
     add_test(NAME gen3jirachi_native_parity COMMAND gen3jirachi_native_test)
 endif()

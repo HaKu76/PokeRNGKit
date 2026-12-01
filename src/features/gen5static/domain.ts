@@ -373,6 +373,20 @@ export function gen5StaticEvaluationCount(request: Gen5StaticRequest) {
   return rawSeeds * ivCount * (pidCount + 1n);
 }
 
+export function gen5StaticIvOffset(request: Gen5StaticRequest): number {
+  const templateOffset =
+    request.template.egg || request.template.roamer ? 1 : 0;
+  if (
+    request.profile.version === "black" ||
+    request.profile.version === "white"
+  )
+    return templateOffset;
+  return (
+    templateOffset +
+    (request.template.wild && request.luckyPower !== "none" ? 4 : 2)
+  );
+}
+
 export function validateGen5StaticRequest(request: Gen5StaticRequest) {
   if (request.mode !== "generator" && request.mode !== "searcher")
     throw new TypeError("Invalid Gen 5 Static operation.");
@@ -399,9 +413,14 @@ export function validateGen5StaticRequest(request: Gen5StaticRequest) {
     throw new TypeError(
       "Initial Advances plus Offset plus Max Advances exceeds 4294967295.",
     );
-  if (request.initialIvAdvances + request.maxIvAdvances > 0xffff_ffff)
+  if (
+    request.initialIvAdvances +
+      request.maxIvAdvances +
+      gen5StaticIvOffset(request) >
+    0xffff_ffff
+  )
     throw new TypeError(
-      "Initial IV Advances plus Max IV Advances exceeds 4294967295.",
+      "Initial IV Advances plus Max IV Advances and the game-specific IV offset exceed 4294967295.",
     );
   if (!integerIn(request.resultLimit, 1, GEN5_STATIC_MAX_RESULTS))
     throw new TypeError("Result limit must be between 1 and 100000.");

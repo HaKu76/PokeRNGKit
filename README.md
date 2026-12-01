@@ -1,19 +1,20 @@
 # PokeRNGKit
 
 PokeRNGKit 是面向宝可梦 RNG 研究与检索的本地优先 Web 工具集。项目英文工程名已确定，当前不设置中文名。项目以
-[Admiral-Fish/PokeFinder](https://github.com/Admiral-Fish/PokeFinder) 4.3.2 的算法与测试资料为上游参考，目标是在不牺牲结果正确性的前提下，提供 Web 原生、可离线、无需后端的使用体验。
+[Admiral-Fish/PokeFinder](https://github.com/Admiral-Fish/PokeFinder) v4.4.2 是当前上游基线。PokeRNGKit 将其乱数工具带到可离线、无需后端的 Web 界面。
 
 ## 项目状态
 
 **当前里程碑：3DSRNGTool 功能进入统一 UI 与 GitHub Pages 生产验收，并规划 Windows 原生桌面可执行程序。** PokeFinder 4.3.2 的第三、第四、第五和第八世代模块已经进入仓库；3DSRNGTool 第七世代、Gen VI Stationary、Pokemon Link / Transporter、Event、Wild、DexNav、Poke Radar、Egg、ID、Main Seed Finder、TinyMT Timeline、TinyMT Index 与独立 Profile Manager 已实现。3DSRNGTool 除 `NTR Helper` 外全部保留在开发范围内。
 
-- 当前范围：完整 PokeFinder 4.3.2，以及除 `NTR Helper` 外的全部 3DSRNGTool 功能
+- 当前范围：PokeFinder v4.4.2，以及除 `NTR Helper` 外的全部 3DSRNGTool 功能
 - 已完成范围：PokeFinder Gen III、Gen IV、Gen V、全局工具、Gen VIII Profiles / IDs / Eggs / Event / Raids / Static / Underground / Wild / Den Map，以及 3DSRNGTool Gen VI Stationary / Pokemon Link / Transporter / Event / Wild / DexNav / Poke Radar / Egg / ID / Main Seed Finder / TinyMT Timeline、Gen VII Stationary / Wild / SOS / Egg / ID / Battle Tree / Event / Main RNG Tool / Egg Seed Finder / Festival Plaza Facility RNG 与 Profile Manager
 - 当前工作：统一 3DS/UI 验收、GitHub Pages 生产回归；Windows 原生桌面 EXE 适配顺延到最后
 - 当前排期：Gen IV `Voltorb Flip`；Gen4SeedFinder 已完成工程验证。Gen V DS 参数、Initial Seed、Entralink 深审暂缓
 - 新增模块文档：[Gen 6 Stationary](docs/modules/gen6stationary.md) / [Gen 6 Pokemon Link / Transporter](docs/modules/gen6bank.md) / [Gen 6 Event](docs/modules/gen6event.md) / [Gen 6 Wild](docs/modules/gen6wild.md) / [Gen 6 DexNav](docs/modules/gen6dexnav.md) / [Gen 6 Poke Radar](docs/modules/gen6pokeradar.md) / [Gen 6 Egg](docs/modules/gen6egg.md) / [Gen 6 ID](docs/modules/gen6id.md) / [Gen 6 Main Seed Finder](docs/modules/gen6mainseed.md) / [Gen 6 TinyMT Timeline](docs/modules/gen6tinytimeline.md) / [Gen 6 TinyMT Index](docs/modules/gen6tinyindex.md)
 - 明确排除：仅 3DSRNGTool `NTR Helper`
-- 上游核验基线：PokeFinder 4.3.2
+- 上游基线：PokeFinder v4.4.2。既有模块的迁移进度见[上游记录](third_party/pokefinder/UPSTREAM.md)
+- 简体中文界面用词与保留的英文原文见[界面术语表](docs/glossary.md)
 - 完整库存与状态：[docs/module-inventory.md](docs/module-inventory.md)
 - 模块说明：[Gen 3 ID](docs/modules/gen3id.md) / [Gen 3 Initial Seed Finder](docs/modules/gen3initialseed.md) / [Gen 3 Seed to Time](docs/modules/gen3seedtotime.md) / [GameCube Seed Finder](docs/modules/gen3ngcseed.md) / [Gen 3 GameCube RNG](docs/modules/gen3gamecube.md) / [Gen 3 PID to IVs](docs/modules/gen3pidtoiv.md) / [Gen 3 PokeSpot](docs/modules/gen3pokespot.md) / [Gen 3 Jirachi Advancer](docs/modules/gen3jirachiadvancer.md) / [Gen 3 Static](docs/modules/gen3static.md) / [Gen 3 Wild](docs/modules/gen3wild.md) / [Gen 3 IVs to PID](docs/modules/gen3ivtopid.md) / [Gen 3 Egg](docs/modules/gen3egg.md) / [Gen 3 Spinda Painter](docs/modules/gen3spindapainter.md) / [Gen 3 Profiles](docs/modules/gen3profiles.md) / [IV Calculator](docs/modules/gen3ivcalculator.md) / [Gen 4 ID](docs/modules/gen4id.md) / [Gen 4 Seed to Time](docs/modules/gen4seedtotime.md) / [Gen 4 Static](docs/modules/gen4static.md) / [Gen 4 Wild](docs/modules/gen4wild.md) / [Gen 4 Egg](docs/modules/gen4egg.md) / [Gen 4 Advance Finder](docs/modules/gen4advance.md) / [Gen 4 Wondercard IVs](docs/modules/gen4event.md) / [Gen 4 Chained Shiny to SID](docs/modules/gen4chainedsid.md) / [Gen 4 Profiles](docs/modules/gen4profiles.md) / [Gen 5 Profiles](docs/modules/gen5profiles.md) / [Gen 5 TID/SID](docs/modules/gen5id.md) / [Gen 5 Adjacent Seeds](docs/modules/gen5adjacentseeds.md) / [Gen 5 IV Cache Finder](docs/modules/gen5ivcache.md) / [Gen 5 SHA1 Cache Finder](docs/modules/gen5sha1cache.md) / [Gen 5 Dream Radar](docs/modules/gen5dreamradar.md) / [Gen 5 Static](docs/modules/gen5static.md) / [Gen 5 Wild](docs/modules/gen5wild.md) / [Gen 5 Hidden Grotto](docs/modules/gen5hiddengrotto.md) / [Gen 5 Eggs](docs/modules/gen5egg.md) / [Gen 5 Event](docs/modules/gen5event.md) / [Gen 6 Stationary](docs/modules/gen6stationary.md) / [3DSRNGTool Profiles](docs/modules/3dsprofiles.md) / [Gen 7 Stationary](docs/modules/gen7stationary.md) / [Gen 7 Wild](docs/modules/gen7wild.md) / [Gen 7 SOS](docs/modules/gen7sos.md) / [Gen 7 Egg](docs/modules/gen7egg.md) / [Gen 7 Battle Tree](docs/modules/gen7battletree.md) / [Gen 7 Event](docs/modules/gen7event.md) / [Gen 7 ID](docs/modules/gen7id.md) / [Gen 7 Main RNG Tool](docs/modules/gen7main.md) / [Gen 7 Egg Seed Finder](docs/modules/gen7eggseedfinder.md) / [Gen 7 Festival Plaza](docs/modules/gen7festivalplaza.md) / [Gen 8 Profiles](docs/modules/gen8profiles.md) / [Gen 8 ID](docs/modules/gen8id.md) / [Gen 8 Eggs](docs/modules/gen8egg.md) / [Gen 8 Event](docs/modules/gen8event.md) / [Gen 8 Raids](docs/modules/gen8raids.md) / [Gen 8 Static](docs/modules/gen8static.md) / [Gen 8 Underground](docs/modules/gen8underground.md) / [Gen 8 Wild](docs/modules/gen8wild.md) / [Gen 8 Den Map](docs/modules/gen8denmap.md) / [Researcher](docs/modules/researcher.md) / [宝可病毒查询](docs/modules/pokerusfinder.md) / [Encounter Lookup](docs/modules/encounterlookup.md)
 - 进度与跨环境交接：[docs/progress.md](docs/progress.md)
@@ -579,6 +580,8 @@ CI/CD 使用 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)：
 ### 构建职责
 
 正式发布采用全自动构建：Git 仓库只保存源码、lockfile 和构建脚本，GitHub Actions 在固定工具链中生成 Wasm 与 `dist/`。不提交本地生成的 `public/wasm/`、`wasm/build/` 或 `dist/`，避免二进制与源码不同步、不同机器优化参数不一致，以及无法确认部署产物来源。
+
+Actions 并行执行 `verify:source` 与原生 Core 校验，以及生产产物构建。构建按工具链和输入文件哈希缓存存档读取器与乱数 Wasm，Web/PWA 只打包一次。两个作业成功后发布 GitHub Pages、Cloudflare Pages 和 Windows 便携包。
 
 本地编译保留为开发和应急能力。如果 Actions 暂时不可用，可在符合锁定版本的 Windows PowerShell 环境中运行：
 

@@ -430,6 +430,15 @@ export function gen5WildEvaluationCount(request: Gen5WildRequest) {
   return rawSeeds * ivCount * (pidCount + 1n);
 }
 
+export function gen5WildIvOffset(request: Gen5WildRequest): number {
+  if (
+    request.profile.version === "black" ||
+    request.profile.version === "white"
+  )
+    return 0;
+  return request.luckyPower !== "none" ? 4 : 2;
+}
+
 export function validateGen5WildRequest(request: Gen5WildRequest) {
   if (request.mode !== "generator" && request.mode !== "searcher")
     throw new TypeError("Invalid Gen 5 Wild operation.");
@@ -471,9 +480,14 @@ export function validateGen5WildRequest(request: Gen5WildRequest) {
     throw new TypeError(
       "Initial Advances plus Offset plus Max Advances exceeds 4294967295.",
     );
-  if (request.initialIvAdvances + request.maxIvAdvances > 0xffff_ffff)
+  if (
+    request.initialIvAdvances +
+      request.maxIvAdvances +
+      gen5WildIvOffset(request) >
+    0xffff_ffff
+  )
     throw new TypeError(
-      "Initial IV Advances plus Max IV Advances exceeds 4294967295.",
+      "Initial IV Advances plus Max IV Advances and the game-specific IV offset exceed 4294967295.",
     );
   if (!integerIn(request.resultLimit, 1, GEN5_WILD_MAX_RESULTS))
     throw new TypeError("Result limit must be between 1 and 100000.");

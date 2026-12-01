@@ -115,6 +115,8 @@ describe("Gen 5 IV Cache domain", () => {
       1,
       0,
       0,
+      0,
+      0,
       1,
       1,
       5,

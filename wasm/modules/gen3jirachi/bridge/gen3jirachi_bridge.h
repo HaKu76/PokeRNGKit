@@ -20,7 +20,7 @@ extern "C"
         std::uint32_t startingSeed,
         std::uint32_t targetSeed,
         std::uint32_t maxAdvances,
-        std::uint32_t bruteForceRange);
+        std::uint32_t maxActions);
     std::uint32_t gen3jirachi_compute_seed(std::uint32_t seed);
     std::uint32_t gen3jirachi_target_advances();
     std::uintptr_t gen3jirachi_result_ptr();

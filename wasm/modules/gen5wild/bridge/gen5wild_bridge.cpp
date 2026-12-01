@@ -666,10 +666,14 @@ namespace
         if (ivMatches(request, ivs, type)) states.push_back({ advances, ivs, type, power });
     }
 
+    std::uint32_t ivOffset(const Gen5WildPackedRequest &request)
+    {
+        return request.version >= 2 ? (request.luckyPower != 0 ? 4U : 2U) : 0U;
+    }
+
     std::vector<IvState> rawIvStates(const Gen5WildPackedRequest &request, std::uint64_t seed)
     {
-        const bool sequel = request.version >= 2;
-        const std::uint32_t offset = sequel ? 2U : 0U;
+        const std::uint32_t offset = ivOffset(request);
         RNGList<std::uint8_t, MT, 8, generateIv> rng(
             static_cast<std::uint32_t>(seed >> 32), request.initialIVAdvances + offset);
         std::vector<IvState> states;
@@ -695,12 +699,12 @@ namespace
                                                return value < entry.seedHigh;
                                            });
         states.reserve(static_cast<std::size_t>(last - first));
-        const bool sequel = request.version >= 2;
+        const std::uint32_t offset = ivOffset(request);
         const std::uint64_t endAdvance = static_cast<std::uint64_t>(request.initialIVAdvances) + request.maxIVAdvances;
         for (auto entry = first; entry != last; ++entry)
         {
             if (entry->advances < request.initialIVAdvances || entry->advances > endAdvance) continue;
-            const std::uint32_t effective = entry->advances + (sequel ? 2U : 0U);
+            const std::uint32_t effective = entry->advances + offset;
             appendIvState(states, request, entry->advances, cachedIvs(seedHigh, effective));
         }
         return states;
@@ -1022,7 +1026,8 @@ namespace
             || request.tid > 0xffff || request.sid > 0xffff
             || request.maxAdvances > std::numeric_limits<std::uint32_t>::max() - request.initialAdvances
             || request.offset > std::numeric_limits<std::uint32_t>::max() - request.initialAdvances - request.maxAdvances
-            || request.maxIVAdvances > std::numeric_limits<std::uint32_t>::max() - request.initialIVAdvances
+            || static_cast<std::uint64_t>(request.initialIVAdvances) + request.maxIVAdvances + ivOffset(request)
+                > std::numeric_limits<std::uint32_t>::max()
             || !validLead(request.lead) || request.luckyPower > 3 || !validEncounter(request.encounter)
             || (request.lead == 33 && request.encounter != 8)
             || request.rate == 0 || request.rate > 100

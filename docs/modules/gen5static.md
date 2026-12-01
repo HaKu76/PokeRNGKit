@@ -84,9 +84,11 @@ Searcher 以 Profile 的 Timer0、日期、有效 Keypresses 与每天 86,400 �
 
 ## 快速检索缓存
 
+v4.4.2 的 `StaticGenerator5.cpp` 在《黑２／白２》保留 `+2` 的 MT 偏移，启用 Lucky Power 的野生定点再加 `2`，蛋与游走个体保留自己的额外调用。Web 与 Wasm 将该偏移纳入推进溢出校验。Normal 快速检索按同一偏移读桶，Roamer 桶仍按显示推进数索引。超出旧 SHA1 文件覆盖范围时可用单独的 IV Cache。
+
 浏览器允许用户上传 PokeFinder `.ivcache` 与 `.sha1cache`。文件只保存在当前页面内存中，不写入 Profile 文件路径，也不上传。
 
-`.ivcache` 使用小端 magic `0xD08CB7C0`、`initialAdvances`、`maxAdvances`、三组桶计数和 Seed 列表。Normal 桶在 BW 使用 Advance 原值，在 BW2 使用 `Advance + 2`；Roamer 使用独立桶和 IV 顺序。快速 IV 搜索只在 IV 下限符合 PokeFinder 常见高个体 spread 条件、且请求范围位于缓存范围内时启用。
+`.ivcache` 使用小端 magic `0xD08CB7C0`、`initialAdvances`、`maxAdvances`、三组桶计数和 Seed 列表。Roamer 使用独立桶和 IV 顺序。快速 IV 搜索只在 IV 下限符合 PokeFinder 常见高个体 spread 条件、且请求范围位于缓存范围内时启用。
 
 `.sha1cache` 使用 54 字节固定头和 16 字节记录：
 

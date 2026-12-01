@@ -1,13 +1,12 @@
 # PKHeX Core
 
 - Source: https://github.com/kwsch/PKHeX
-- Owner-provided archive: `PKHeX-master.zip`, read on 2026-09-22.
-- Archive SHA-256: `e9b95e7680a0759b7be4649b67970f7bb36bee32cadec2bb13aaf52160de6473`.
-- Declared version: `26.08.26` (`Directory.Build.props`); the archive has no Git metadata, so no commit revision is claimed.
+- Current source: [26.10.18](https://github.com/kwsch/PKHeX/releases/tag/26.10.18), commit `bfe89c74a3f5265805e364b79bc04ad38ebbc5ea`.
+- Each imported blob was checked against the release commit's Git tree. The previous 26.08.26 snapshot came from the owner-provided `PKHeX-master.zip` with SHA-256 `e9b95e7680a0759b7be4649b67970f7bb36bee32cadec2bb13aaf52160de6473`.
 - Authors/copyright: Kaphotics / Project Pokémon and PKHeX contributors.
 - License: GPL-3.0-or-later, as declared by `PKHeX.Core.csproj`; original license in `LICENSE`.
 
-`PKHeX.Core/` and `Directory.Build.props` are unmodified copies. Per-file SHA-256 values are recorded in
+`PKHeX.Core/`, `Directory.Build.props` and `LICENSE` are unmodified copies. Per-file SHA-256 values are recorded in
 `source-manifest.json` and verified by `npm run saveinfo:build`. The WinForms application is not included. The read-only summary adapter is in `wasm/modules/saveinfo/` and `src/features/saveinfo/`. Source remains distributed with the repository, alongside the build scripts.
 
 The browser bundle uses Microsoft's .NET WebAssembly runtime under its respective MIT license and

@@ -608,12 +608,18 @@ namespace
         if (ivMatches(request, ivs, type)) states.push_back({ advances, ivs, type, power });
     }
 
+    std::uint32_t ivOffset(const Gen5StaticPackedRequest &request)
+    {
+        const std::uint32_t offset = (request.flags & (eggFlag | roamerFlag)) != 0 ? 1U : 0U;
+        if (request.version < 2) return offset;
+        const bool boosted = (request.flags & wildFlag) != 0 && request.luckyPower != 0;
+        return offset + (boosted ? 4U : 2U);
+    }
+
     std::vector<IvState> rawIvStates(const Gen5StaticPackedRequest &request, std::uint64_t seed)
     {
-        const bool sequel = request.version >= 2;
-        const bool egg = (request.flags & eggFlag) != 0;
         const bool roamer = (request.flags & roamerFlag) != 0;
-        const std::uint32_t offset = (sequel ? 2U : 0U) + ((egg || roamer) ? 1U : 0U);
+        const std::uint32_t offset = ivOffset(request);
         RNGList<std::uint8_t, MT, 8, generateIv> rng(
             static_cast<std::uint32_t>(seed >> 32), request.initialIVAdvances + offset);
         std::vector<IvState> states;
@@ -639,15 +645,13 @@ namespace
                                                return value < entry.seedHigh;
                                            });
         states.reserve(static_cast<std::size_t>(last - first));
-        const bool sequel = request.version >= 2;
         const bool roamer = (request.flags & roamerFlag) != 0;
+        const std::uint32_t offset = ivOffset(request);
         const std::uint64_t endAdvance = static_cast<std::uint64_t>(request.initialIVAdvances) + request.maxIVAdvances;
         for (auto entry = first; entry != last; ++entry)
         {
             if (entry->advances < request.initialIVAdvances || entry->advances > endAdvance) continue;
-            // IVCache::getNormalCache uses only the BW2 +2 adjustment. This intentionally
-            // preserves PokeFinder 4.3.2's fast-cache behavior for Larvesta/Happiny.
-            const std::uint32_t effective = entry->advances + (roamer ? 1U : sequel ? 2U : 0U);
+            const std::uint32_t effective = entry->advances + offset;
             appendIvState(states, request, entry->advances, cachedIvs(seedHigh, effective, roamer));
         }
         return states;
@@ -829,7 +833,8 @@ namespace
             || request.tid > 0xffff || request.sid > 0xffff
             || request.maxAdvances > std::numeric_limits<std::uint32_t>::max() - request.initialAdvances
             || request.offset > std::numeric_limits<std::uint32_t>::max() - request.initialAdvances - request.maxAdvances
-            || request.maxIVAdvances > std::numeric_limits<std::uint32_t>::max() - request.initialIVAdvances
+            || static_cast<std::uint64_t>(request.initialIVAdvances) + request.maxIVAdvances + ivOffset(request)
+                > std::numeric_limits<std::uint32_t>::max()
             || !((request.lead <= 26) || request.lead == 255) || !(request.luckyPower == 0 || request.luckyPower == 3)
             || request.level == 0 || request.level > 100 || request.shinyLock > 2
             || !validOptionalChoice(request.templateAbility) || !validOptionalChoice(request.templateGender)

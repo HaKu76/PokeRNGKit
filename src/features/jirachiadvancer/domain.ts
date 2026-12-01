@@ -1,10 +1,10 @@
-export const GEN3_JIRACHI_API_VERSION = 1;
+export const GEN3_JIRACHI_API_VERSION = 2;
 
 export interface Gen3JirachiRequest {
   startingSeed: number;
   targetSeed: number;
   maxAdvances: number;
-  bruteForceRange: number;
+  maxActions: number;
 }
 
 export type Gen3JirachiAction = 0 | 1 | 2 | 3;
@@ -27,7 +27,6 @@ export function validateGen3JirachiRequest(
 
 export function decodeGen3JirachiActions(buffer: ArrayBuffer) {
   return Array.from(new Uint32Array(buffer), (value) => {
-    if (value === 255) return 3 as const;
     if (value > 3) {
       throw new RangeError("Gen3 Jirachi core returned an invalid action.");
     }

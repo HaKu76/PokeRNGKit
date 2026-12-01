@@ -34,7 +34,8 @@
     "wasm:configure": "node scripts/wasm.mjs configure",
     "wasm:build": "node scripts/wasm.mjs build",
     "wasm:test:native": "node scripts/wasm.mjs test-native",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build:web:bundle",
+    "verify:source": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "verify": "npm run verify:source && npm run build:web:bundle",
     "verify:full": "npm run verify && npm run wasm:test:native && npm run wasm:build"
   },
   "dependencies": {

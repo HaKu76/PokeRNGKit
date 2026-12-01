@@ -1,3 +1,4 @@
+import { readGen5IvCacheFile } from "../shared/gen5IvCacheFile";
 /*
  * PokeRNGKit Gen V SHA1 Cache Finder domain
  * Copyright (C) 2026 Hakuhiro
@@ -266,74 +267,22 @@ export function parseGen5IvCache(
   buffer: ArrayBuffer,
   version: Gen5GameVersion,
 ): Gen5Sha1CacheSeeds {
-  if (buffer.byteLength < 12 || buffer.byteLength % 4 !== 0)
-    throw new TypeError("Invalid IV Cache");
-  const view = new DataView(buffer);
-  if (view.getUint32(0, true) !== GEN5_SHA1CACHE_IV_MAGIC)
-    throw new TypeError("Invalid IV Cache");
-  const initialAdvances = view.getUint32(4, true);
-  const maxAdvances = view.getUint32(8, true);
-  const bucketCountWords = maxAdvances * 3 + 9;
-  const totalWords = buffer.byteLength / 4;
-  if (
-    !Number.isSafeInteger(bucketCountWords) ||
-    3 + bucketCountWords > totalWords
-  )
-    throw new TypeError("Invalid IV Cache");
-
-  const counts: Record<Gen5Sha1CacheType, number[]> = {
-    entralink: [],
-    normal: [],
-    roamer: [],
-  };
-  let word = 3;
-  for (const [type, length] of [
-    ["entralink", maxAdvances + 5],
-    ["normal", maxAdvances + 3],
-    ["roamer", maxAdvances + 1],
-  ] as const) {
-    for (let index = 0; index < length; index += 1) {
-      counts[type].push(view.getUint32(word * 4, true));
-      word += 1;
-    }
-  }
-  const seedWords = CACHE_TYPES.reduce(
-    (total, type) =>
-      total + counts[type].reduce((sum, count) => sum + count, 0),
-    0,
+  const { initialAdvances, maxAdvances, buckets } = readGen5IvCacheFile(
+    buffer,
+    GEN5_SHA1CACHE_SEED_LIMIT,
   );
-  if (
-    !Number.isSafeInteger(seedWords) ||
-    seedWords > GEN5_SHA1CACHE_SEED_LIMIT ||
-    word + seedWords !== totalWords
-  )
-    throw new TypeError("Invalid IV Cache");
-
-  const selected: Record<Gen5Sha1CacheType, number[]> = {
-    entralink: [],
-    normal: [],
-    roamer: [],
-  };
   const bw = version === "black" || version === "white";
-  for (const type of CACHE_TYPES) {
-    for (let bucket = 0; bucket < counts[type].length; bucket += 1) {
-      const include =
-        type !== "normal" ||
-        (bw ? bucket < counts.normal.length - 2 : bucket >= 2);
-      for (let index = 0; index < counts[type][bucket]; index += 1) {
-        const seed = view.getUint32(word * 4, true);
-        word += 1;
-        if (include) selected[type].push(seed);
-      }
-    }
-  }
-  if (word !== totalWords) throw new TypeError("Invalid IV Cache");
+  const normal = bw ? buckets.normal.slice(0, -2) : buckets.normal.slice(2);
   return {
     initialAdvances,
     maxAdvances,
-    entralink: sortedUnique(selected.entralink),
-    normal: sortedUnique(selected.normal),
-    roamer: sortedUnique(selected.roamer),
+    entralink: sortedUnique(
+      buckets.entralink.flatMap((bucket) => Array.from(bucket)),
+    ),
+    normal: sortedUnique(normal.flatMap((bucket) => Array.from(bucket))),
+    roamer: sortedUnique(
+      buckets.roamer.flatMap((bucket) => Array.from(bucket)),
+    ),
   };
 }
 

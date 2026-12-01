@@ -36,4 +36,6 @@
 
 ## 上游与许可
 
+地点数据同步至 TinyFinder `2133fe761958094ed69709aead9d7b162673e737`。X/Y 的 Route 12 水面记录采用 Coumarine Side（地图号 `271`），NPC 数改为 `0`。用 `node scripts/generate_gen6_tiny_honey_data.mjs <checkout>/TinyFinder` 从固定提交重新生成。
+
 主要来源：本地 `C:\Users\Hakuhiro\Desktop\project\TinyFinder-main\TinyFinder\Methods\Wild.cs`、`Utils\BlinkSystem.cs`、`Utils\PrepareRow.cs`、`Classes\Location.cs`、`Database\LocationsXY.cs`、`LocationsORAS.cs`、`TableXY.cs`、`TableORAS.cs`、`RNG\TinyMT.cs`。TinyFinder 来源和许可证记录见 `third_party/tinyfinder/UPSTREAM.md`。

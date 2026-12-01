@@ -1,0 +1,117 @@
+.pokespot-control-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--workspace-gap);
+}
+
+.pokespot-control-grid > .panel {
+  min-width: 0;
+}
+
+.field.pokespot-paired-field {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+.pokespot-paired-field > span {
+  grid-column: 1 / -1;
+}
+
+.pokespot-paired-field > input {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pokespot-slot-note {
+  margin-block: 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pokespot-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--workspace-field-gap);
+}
+
+.pokespot-filters > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.pokespot-filters .gen3-filter-selects {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pokespot-filters .filter-tool-row {
+  justify-content: flex-start;
+}
+
+.pokespot-table-shell {
+  max-height: min(52vh, 560px);
+  overflow: auto;
+}
+
+.pokespot-result-table th,
+.pokespot-result-table td {
+  white-space: nowrap;
+}
+
+@container pokerngkit-content (min-width: 720px) {
+  .pokespot-control-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .pokespot-filter-panel {
+    grid-column: 1 / -1;
+  }
+
+  .field.pokespot-paired-field {
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(104px, 1fr));
+  }
+
+  .pokespot-paired-field > span {
+    grid-column: auto;
+  }
+
+  .pokespot-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "ivs choices"
+      "ivs threshold"
+      "actions actions";
+    align-items: start;
+  }
+
+  .pokespot-filters .gen3-filter-selects {
+    grid-area: choices;
+  }
+
+  .pokespot-filters .perfect-iv-filter-fields {
+    grid-area: threshold;
+  }
+
+  .pokespot-filters .iv-filter {
+    grid-area: ivs;
+  }
+
+  .pokespot-filters .filter-tool-row {
+    grid-area: actions;
+  }
+}
+
+@container pokerngkit-content (min-width: 1040px) {
+  .pokespot-control-grid {
+    grid-template-columns: minmax(348px, 1fr) minmax(210px, 0.65fr) minmax(
+        400px,
+        1.3fr
+      );
+  }
+
+  .pokespot-filter-panel {
+    grid-column: auto;
+  }
+}

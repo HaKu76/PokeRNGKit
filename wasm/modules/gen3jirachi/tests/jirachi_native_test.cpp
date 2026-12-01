@@ -4,7 +4,7 @@
 
 int main()
 {
-    assert(gen3jirachi_api_version() == 1);
+    assert(gen3jirachi_api_version() == 2);
     assert(gen3jirachi_compute_seed(4116922500u) == 1670004433u);
 
     assert(gen3jirachi_calculate(0, 0, 0, 0) == 0);

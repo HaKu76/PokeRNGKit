@@ -11,6 +11,8 @@
 
 本模块对应 PokeFinder 4.3.2 `Gen 8 Raids`，仅接受 Sword / Shield Profile。
 
+结果区使用项目共享的就绪、计算中、已完成、已取消和失败状态译文。团体战模板的 `IV Count` 按上游保留英文。
+
 - 支持 Wild Area、Isle of Armor、Crown Tundra 的 Normal / Rare 巢穴，以及 69 张 Wild Area Event 表。
 - 静态数据保留官方 197 张巢穴表、276 个地图巢穴哈希/坐标映射和 `personal_swsh.bin` 的 1192 条个人数据记录。
 - 支持 Seed、Initial Advances、Max Advances、Offset、等级、异色/性别/特性/性格/身高/体重/六项 IV 筛选、取消、虚拟滚动、排序和 CSV。

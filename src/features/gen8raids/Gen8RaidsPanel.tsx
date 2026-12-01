@@ -902,11 +902,7 @@ export function Gen8RaidsPanel({
         <header>
           <div>
             <strong>{speciesLabel}</strong>
-            <span className={`gen8raids-status ${status}`}>
-              {t(
-                `gen8RaidsStatus${status[0].toUpperCase()}${status.slice(1)}` as never,
-              )}
-            </span>
+            <span className={`gen8raids-status ${status}`}>{t(status)}</span>
           </div>
           <div className="result-actions">
             <span>

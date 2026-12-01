@@ -32,8 +32,8 @@ export function Gen3JirachiAdvancerPanel({
   );
   const [startingSeed, setStartingSeed] = useState("");
   const [targetSeed, setTargetSeed] = useState("");
-  const [maxAdvances, setMaxAdvances] = useState("");
-  const [bruteForceRange, setBruteForceRange] = useState("");
+  const [maxAdvances, setMaxAdvances] = useState("100000");
+  const [maxActions, setMaxActions] = useState("100");
   const [summary, setSummary] = useState<Gen3JirachiSearchSummary>();
   const [status, setStatus] = useState<
     "ready" | "calculating" | "completed" | "cancelled" | "failed"
@@ -49,7 +49,7 @@ export function Gen3JirachiAdvancerPanel({
       startingSeed: parseHex(startingSeed) ?? 0,
       targetSeed: parseHex(targetSeed) ?? 0,
       maxAdvances: parseDecimal(maxAdvances) ?? 0,
-      bruteForceRange: parseDecimal(bruteForceRange) ?? 0,
+      maxActions: parseDecimal(maxActions) ?? 0,
     };
     if (validateGen3JirachiRequest(request).length > 0) {
       setError(t("invalidJirachiInput"));
@@ -134,18 +134,18 @@ export function Gen3JirachiAdvancerPanel({
               />
             </label>
             <label className="field">
-              <span>{t("jirachiBruteForceRange")}</span>
+              <span>{t("jirachiMaxActions")}</span>
               <input
                 inputMode="numeric"
                 max={0xffff_ffff}
                 min={0}
                 maxLength={10}
                 onChange={(event) =>
-                  setBruteForceRange(
+                  setMaxActions(
                     normalizeDecimalInput(event.target.value, 0xffff_ffff, 10),
                   )
                 }
-                value={bruteForceRange}
+                value={maxActions}
               />
             </label>
             <div className="panel-actions jirachi-actions">

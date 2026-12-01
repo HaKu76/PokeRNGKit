@@ -39,6 +39,8 @@
 
 控件有上游简体中文翻译时必须逐字复用；没有翻译时保留英文源字符串。不要根据语义自行翻译、润色或统一术语。
 
+从 [界面术语表](glossary.md) 查已核对的上下文、读法和保留的英文词条。以 PokeFinder v4.4.2 为核对基线，具体模块的移植来源以模块文档和 [上游记录](../third_party/pokefinder/UPSTREAM.md) 为准。
+
 ## 3. 模块开发流程
 
 每次只完成一个 PokeFinder 功能模块：
@@ -122,9 +124,9 @@ npm run build:ui
 npm run verify
 ```
 
-提交或请求项目所有者审查前，必须在当前工作区本地运行一次与 CI 完全一致的 `npm run verify`，不能只依赖单项 lint、typecheck 或 GitHub Actions。推荐顺序为 `npm ci --engine-strict`、核对 `.node-version` 与 `package.json` 的 Node/npm 版本、再运行 `npm run verify`。该命令包含格式、Lint、TypeScript、Vitest 和 `build:web`；其中 `build:web` 必须实际完成 Vite/PWA 预缓存生成。若本地 Node/npm 版本不满足约束，先记录版本并切换到锁定工具链，再开始验证。
+经所有者授权后，在当前工作区运行 `npm run verify`。推荐顺序为核对 `.node-version` 与 `package.json` 的 Node/npm 版本、运行 `npm ci --engine-strict`，再执行校验。该命令以 `verify:source` 运行格式、Lint、TypeScript 和 Vitest，然后执行 `build:web:bundle` 完成 Vite/PWA 预缓存。CI 将这两段分到独立作业，分别完成源码校验与生产打包。
 
-若 `build:web` 在 `vite-plugin-pwa` 的 Workbox 预缓存阶段报告资源超过 `maximumFileSizeToCacheInBytes`，必须检查 `dist` 中的实际资源大小，更新 `vite.config.ts` 的显式上限或拆分资源，然后从头重新运行完整 `npm run verify`。不得只运行 `vite build` 的前半段、忽略 PWA 错误或把“生成了 dist 文件”当作构建成功。验证结果和未运行项目必须写入 `docs/progress.md`。
+若 Web 构建在 `vite-plugin-pwa` 的 Workbox 预缓存阶段报告资源超过 `maximumFileSizeToCacheInBytes`，检查 `dist` 中的实际资源大小，更新 `vite.config.ts` 的显式上限或拆分资源，然后从头重新运行完整 `npm run verify`。验证结果和未运行项目写入 `docs/progress.md`。
 
 具备本地 C++ 与已激活 emsdk 时，经授权再运行 `npm run verify:full`。缺少工具链时如实记录“未运行”，由锁定工具链的 GitHub Actions 补齐，不得把前端构建成功写成真实 Wasm 已验证。
 

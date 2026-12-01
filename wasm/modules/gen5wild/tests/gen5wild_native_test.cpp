@@ -208,7 +208,7 @@ int main()
     request.luckyPower = 3;
     count = gen5wild_test_generate(&request, output.data(), output.size());
     if (!check(count == 10 && output[0].advances == 46 && output[0].pid == 0xeeb907b9U
-                   && unpackIvs(output[0]) == std::array<std::uint8_t, 6> { 22, 27, 19, 27, 17, 27 }
+                   && unpackIvs(output[0]) == std::array<std::uint8_t, 6> { 19, 27, 17, 27, 13, 19 }
                    && metadata(output[0], 28, 0xf) == 9 && (output[0].speciesForm & 0x7ffU) == 599
                    && metadata(output[0], 14, 0x7f) == 28,
                "Black 2 Lucky Power fixture failed"))

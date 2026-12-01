@@ -22,6 +22,8 @@ PokeFinder 控件的简体中文译文逐字保留：`Search -> 检索`、`Start
 
 ## IV Cache 读取
 
+IV Cache Finder v4.4.2 把 Normal 组从 `maxAdvances + 3` 扩至 `maxAdvances + 5`。读取器根据文件长度和桶计数兼容两种布局。生成《黑２／白２》SHA1 Cache 时，新 IV Cache 的额外桶会纳入 Seed 集合，以覆盖启用 Lucky Power 的推进数。
+
 `.ivcache` 文件头为小端 `u32` magic `0xD08CB7C0`，随后是 `initialAdvances`、`maxAdvances` 和三组桶计数。浏览器会校验所有计数、文件长度和 Seed 数据边界，并按 `IVCache::getSeeds()` 复现上游分桶：
 
 - Entralink：读取全部桶。

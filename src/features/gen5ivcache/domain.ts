@@ -112,9 +112,7 @@ export function appendGen5IvCacheHits(
     const type = CACHE_TYPES[words[offset]];
     if (!type) throw new RangeError("Gen 5 IV Cache returned an unknown type.");
     const advanceIndex = words[offset + 1];
-    const maximum =
-      cache.request.maxAdvances +
-      (type === "entralink" ? 4 : type === "normal" ? 2 : 0);
+    const maximum = cache.request.maxAdvances + (type === "roamer" ? 0 : 4);
     if (advanceIndex > maximum)
       throw new RangeError("Gen 5 IV Cache returned an invalid advance.");
     const seed = words[offset + 2];
@@ -154,7 +152,7 @@ export function serializeGen5IvCache(cache: Gen5IvCacheData) {
     throw new RangeError("Invalid Gen 5 IV Cache request.");
   const bucketCounts = {
     entralink: cache.request.maxAdvances + 5,
-    normal: cache.request.maxAdvances + 3,
+    normal: cache.request.maxAdvances + 5,
     roamer: cache.request.maxAdvances + 1,
   } as const;
   const sorted = {

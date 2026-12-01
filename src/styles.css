@@ -1339,11 +1339,6 @@ h1 {
 .gen3static-control-grid > .static-panel {
   width: 100%;
 }
-.pokespot-control-grid {
-  grid-template-columns:
-    minmax(360px, 410px) minmax(210px, 240px)
-    minmax(360px, 1fr);
-}
 .initial-seed-control-grid {
   display: grid;
   grid-template-columns: minmax(280px, 360px) minmax(280px, 1fr);
@@ -1858,7 +1853,6 @@ h1 {
   object-fit: contain;
 }
 
-.pokespot-form-grid,
 .pid-to-iv-form-grid,
 .jirachi-form-grid {
   display: grid;
@@ -1878,13 +1872,6 @@ h1 {
   justify-content: flex-end;
 }
 
-.pokespot-slot-note {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 0.84rem;
-}
-
-.pokespot-table-shell,
 .pid-to-iv-table-shell {
   min-height: 260px;
 }
@@ -1936,16 +1923,6 @@ h1 {
 }
 .pid-to-iv-table tbody tr:hover {
   background: var(--teal-soft);
-}
-.pokespot-table-shell {
-  height: clamp(300px, 52vh, 560px);
-}
-.pokespot-result-table {
-  min-width: 1570px;
-}
-.pokespot-result-table th,
-.pokespot-result-table td {
-  white-space: nowrap;
 }
 .jirachi-action-list {
   display: grid;
@@ -2103,22 +2080,6 @@ h1 {
 }
 .gen3static-control-grid .static-rng-panel .compact-field-row {
   display: contents;
-}
-.pokespot-paired-field {
-  display: grid;
-  grid-template-columns: minmax(88px, 1fr) repeat(2, minmax(92px, 112px));
-  align-items: center;
-  gap: 7px;
-}
-.pokespot-paired-field > span {
-  font-size: 14px;
-}
-.pokespot-paired-field > input {
-  min-width: 0;
-  min-height: 40px;
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 14px;
 }
 .static-encounter-meta {
   display: grid;
@@ -3519,9 +3480,6 @@ h1 {
   .static-control-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pokespot-control-grid {
-    grid-template-columns: minmax(360px, 1.35fr) minmax(260px, 1fr);
-  }
   .static-filter-panel {
     grid-column: 1 / -1;
   }
@@ -3566,16 +3524,9 @@ h1 {
     grid-template-columns: 1fr;
   }
 
-  .pokespot-form-grid,
   .pid-to-iv-form-grid,
   .jirachi-form-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .pokespot-paired-field {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .pokespot-paired-field > span {
-    grid-column: 1 / -1;
   }
   .topbar {
     height: auto;
@@ -4995,20 +4946,6 @@ textarea:disabled {
   height: 100%;
 }
 
-/* PokeSpot's two values share one label. Reserve both number fields before
-   the workspace can distribute surplus width to the larger filter panel. */
-.pokespot-control-grid {
-  grid-template-columns:
-    minmax(300px, 0.95fr) minmax(230px, 0.75fr)
-    minmax(340px, 1.2fr);
-}
-
-@media (max-width: 900px) {
-  .pokespot-control-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 760px) {
   .unified-profile-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5017,11 +4954,6 @@ textarea:disabled {
   .unified-profile-tabs button {
     min-height: 52px;
   }
-}
-
-.pokespot-paired-field > input {
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
 }
 
 .ngc-seed-tabs {

@@ -1,7 +1,7 @@
 {
   "id": "gen3jirachi",
-  "apiVersion": 1,
+  "apiVersion": 2,
   "target": "gen3jirachi",
   "artifacts": ["gen3jirachi.mjs", "gen3jirachi.wasm"],
-  "source": "PokeFinder 4.3.2 JirachiPattern"
+  "source": "PokeFinder v4.4.2 JirachiPattern"
 }

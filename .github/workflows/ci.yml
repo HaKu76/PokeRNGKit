@@ -14,6 +14,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Setup npm
+        run: npm install --global npm@12.0.2
+
+      - name: Install npm dependencies
+        run: npm ci --engine-strict
+
+      - name: Verify TypeScript application
+        run: npm run verify:source
+
+      - name: Verify native Core parity
+        run: npm run wasm:test:native
+
   build:
     runs-on: ubuntu-latest
     permissions:
@@ -35,23 +59,42 @@ jobs:
       - name: Install npm dependencies
         run: npm ci --engine-strict
 
+      - name: Cache save reader WebAssembly
+        id: saveinfo-cache
+        uses: actions/cache@v4
+        with:
+          path: public/save-info
+          key: ${{ runner.os }}-${{ runner.arch }}-saveinfo-10.0.401-${{ hashFiles('wasm/modules/saveinfo/**', 'third_party/pkhex/**', 'scripts/save-info.mjs') }}
+
       - name: Setup .NET for the save reader
+        if: steps.saveinfo-cache.outputs.cache-hit != 'true'
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.401
 
       - name: Install .NET WebAssembly tools
+        if: steps.saveinfo-cache.outputs.cache-hit != 'true'
         run: dotnet workload install wasm-tools --skip-manifest-update
 
-      - name: Verify TypeScript application
-        run: npm run verify
+      - name: Build the save reader
+        if: steps.saveinfo-cache.outputs.cache-hit != 'true'
+        run: npm run saveinfo:build
+
+      - name: Cache RNG WebAssembly
+        id: rng-wasm-cache
+        uses: actions/cache@v4
+        with:
+          path: public/wasm
+          key: ${{ runner.os }}-${{ runner.arch }}-rng-wasm-6.0.6-${{ hashFiles('wasm/CMakeLists.txt', 'wasm/shared/**', 'wasm/modules/**', '!wasm/modules/saveinfo/**', 'third_party/pokefinder/Core/**', 'scripts/wasm.mjs', 'package-lock.json') }}
 
       - name: Setup Emscripten
+        if: steps.rng-wasm-cache.outputs.cache-hit != 'true'
         uses: mymindstorm/setup-emsdk@v14
         with:
           version: 6.0.6
 
       - name: Cache Emscripten compiler cache
+        if: steps.rng-wasm-cache.outputs.cache-hit != 'true'
         uses: actions/cache@v4
         with:
           path: ~/.emscripten_cache
@@ -60,13 +103,15 @@ jobs:
             ${{ runner.os }}-emscripten-6.0.6-
 
       - name: Verify Wasm toolchain
+        if: steps.rng-wasm-cache.outputs.cache-hit != 'true'
         run: npm run wasm:doctor
 
-      - name: Verify native Core parity
-        run: npm run wasm:test:native
+      - name: Build RNG WebAssembly
+        if: steps.rng-wasm-cache.outputs.cache-hit != 'true'
+        run: npm run wasm:build
 
-      - name: Build Wasm and web application
-        run: npm run build
+      - name: Build the production web application
+        run: npm run build:web:bundle
         env:
           BASE_PATH: ./
 
@@ -92,7 +137,7 @@ jobs:
 
   windows-desktop:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [verify, build]
     runs-on: windows-latest
     permissions:
       contents: read
@@ -132,7 +177,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [verify, build]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -147,7 +192,7 @@ jobs:
 
   deploy-cloudflare:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CLOUDFLARE_PROJECT_NAME != ''
-    needs: build
+    needs: [verify, build]
     runs-on: ubuntu-latest
     permissions:
       contents: read

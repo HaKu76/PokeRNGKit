@@ -11,6 +11,6 @@
 | 游戏内 ID  | 六位编号格式显示 000000–999999                   | `PKM/Interfaces/ITrainerID32.cs` 的 `GetDisplayTID`                    |
 | 校验和     | 保留可识别存档的校验状态，包括韩版金银偏移表修正 | `Saves/SaveFile.cs` 的 `ChecksumsValid`、`SAV2` 与 `SAV2Offsets`       |
 
-文件选择、Worker 和 Wasm 入口都执行大小检查。格式识别沿用 [PKHeX.Core 26.08.26](../../third_party/pkhex/UPSTREAM.md) 的自动识别路径。文件内容只在独立 Worker 中读取。面板只持有当前摘要，关闭后清除。
+文件选择、Worker 和 Wasm 入口都执行大小检查。格式识别沿用 [PKHeX.Core 26.10.18](../../third_party/pkhex/UPSTREAM.md) 的自动识别路径。文件内容只在独立 Worker 中读取。面板只持有当前摘要，关闭后清除。
 
 `npm run saveinfo:build` 使用 .NET SDK 10.0.401 和 `wasm-tools`，把同源运行时写入 `public/save-info/`。`npm run build` 包含这一步，运行时在选择文件后加载。

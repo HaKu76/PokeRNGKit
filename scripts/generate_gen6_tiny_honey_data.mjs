@@ -3,8 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const sourceRoot =
-  "C:/Users/Hakuhiro/Desktop/project/TinyFinder-main/TinyFinder";
+const sourceRoot = path.resolve(
+  root,
+  process.argv[2] ?? ".tmp/upstream-tinyfinder/TinyFinder",
+);
 const outputPath = path.join(root, "src/features/gen6tinyhoney/data.ts");
 
 const properties = [

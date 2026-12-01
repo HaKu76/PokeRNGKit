@@ -3,7 +3,7 @@
 ## Product Scope
 
 - PokeRNGKit is the confirmed English project name. Do not add a Chinese project name unless the owner makes a separate final decision.
-- Implement every PokeFinder 4.3.2 product module. Generation III, Generation IV, and Generation V are complete; finish the remaining Generation VIII modules before moving to the 3DSRNGTool scope.
+- Implement every PokeFinder v4.4.2 product module. Track older ports and v4.4.2 migration status in `third_party/pokefinder/UPSTREAM.md`.
 - Keep a read-only local save information tool for trainer name, IDs and basic metadata. Use PKHeX.Core for format recognition and parsing.
 - Implement every 3DSRNGTool module in `docs/module-inventory.md` except `NTR Helper`. `NTR Helper` is explicitly excluded because raw NTR/TCP access is outside the static-browser architecture.
 - Keep the application fully static and local-first. Do not add a backend, account system, telemetry, runtime CDN, or cloud profile storage.
@@ -11,11 +11,12 @@
 
 ## Upstream And Naming
 
-- Treat `C:\Users\Hakuhiro\Desktop\project\PokeFinder-master` as a read-only PokeFinder 4.3.2 reference.
+- Use PokeFinder tag `v4.4.2` at `2ff0657695f8f0031a6e0e5dc06d039edde31c49` as the read-only reference for new work. Keep `C:\Users\Hakuhiro\Desktop\project\PokeFinder-master` as the read-only historical 4.3.2 reference.
 - Treat `C:\Users\Hakuhiro\Documents\Github\3DSRNGTool_CHN` revision `359bdd7a9ff7c145fec12302cf43da932923fa62` as the read-only 3DSRNGTool reference.
 - Name product modules after their corresponding PokeFinder modules.
 - For every control label, use the exact Simplified Chinese translation from `Form/i18n/PokeFinder_zh.ts` when it exists.
 - If PokeFinder has no Simplified Chinese translation for a control, keep the exact English source label. Do not create an independent Chinese translation.
+- Record terminology decisions and checked translation gaps in `docs/glossary.md`.
 - Before implementing or changing a module, inspect its Qt input setup and Core parameter types. Match upstream radix, empty-value behavior, minimum, maximum, width, and cross-field range constraints in both HTML controls and domain validation.
 - Record the verified input limits and their upstream source files in `docs/modules/<module>.md`. Do not infer limits from placeholders or old documentation.
 - Preserve PokeFinder copyright notices, GPL-3.0-or-later headers, upstream attribution, source-distribution obligations, and trademark disclaimers.

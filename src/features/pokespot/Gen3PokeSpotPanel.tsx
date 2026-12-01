@@ -33,6 +33,7 @@ import type {
   Gen3PokeSpotSummary,
 } from "./search";
 import { Gen3PokeSpotWorkerPool } from "./worker/Gen3PokeSpotWorkerPool";
+import "./Gen3PokeSpotPanel.css";
 
 type RunStatus = "ready" | "calculating" | "completed" | "cancelled" | "failed";
 type IvText = [string, string, string, string, string, string];
@@ -292,20 +293,15 @@ export function Gen3PokeSpotPanel({
 
   return (
     <>
-      <form
-        className="static-control-grid gen3static-control-grid pokespot-control-grid"
-        onSubmit={run}
-      >
-        <section className="panel static-panel static-rng-panel">
+      <form className="pokespot-control-grid" onSubmit={run}>
+        <section className="panel static-panel workspace-controls">
           <div className="panel-heading">
             <div>
-              <span className="panel-index">01</span>
               <h2>{t("rngInfo")}</h2>
             </div>
-            <span className="panel-note">XDRNG / XD</span>
           </div>
           <div className="static-form-stack">
-            <div className="pokespot-paired-field">
+            <div className="field pokespot-paired-field">
               <span>{t("pokeSpotSeed")}</span>
               <input
                 aria-label={`${t("pokeSpotSeed")} / Food`}
@@ -342,7 +338,7 @@ export function Gen3PokeSpotPanel({
                 setMaximum: setEncounterMaxAdvances,
               },
             ].map(({ label, initial, maximum, setInitial, setMaximum }) => (
-              <div className="pokespot-paired-field" key={label}>
+              <div className="field pokespot-paired-field" key={label}>
                 <span>{label}</span>
                 <input
                   aria-label={`${label} / ${t("initialAdvances")}`}
@@ -380,7 +376,7 @@ export function Gen3PokeSpotPanel({
                 />
               </div>
             ))}
-            <div className="pokespot-paired-field">
+            <div className="field pokespot-paired-field">
               <span>{t("pokeSpotOffset")}</span>
               <input
                 aria-label={`${t("pokeSpotOffset")} / Food`}
@@ -430,13 +426,11 @@ export function Gen3PokeSpotPanel({
           </div>
         </section>
 
-        <section className="panel static-panel static-settings-panel">
+        <section className="panel static-panel workspace-controls">
           <div className="panel-heading">
             <div>
-              <span className="panel-index">02</span>
               <h2>{t("settings")}</h2>
             </div>
-            <span className="panel-note">{profile.name} / XD</span>
           </div>
           <div className="static-form-stack">
             <label className="field">
@@ -481,15 +475,62 @@ export function Gen3PokeSpotPanel({
           </div>
         </section>
 
-        <section className="panel static-panel static-filter-panel">
+        <section className="panel static-panel workspace-controls pokespot-filter-panel">
           <div className="panel-heading">
             <div>
-              <span className="panel-index">03</span>
               <h2>{t("filters")}</h2>
             </div>
-            <span className="panel-note">PokeFinder / Filter</span>
           </div>
-          <fieldset className="filter-controls">
+          <fieldset className="filter-controls pokespot-filters">
+            <div className="iv-filter">
+              <div className="iv-filter-header">
+                <span>{t("ivs")}</span>
+                <span>{t("minimum")}</span>
+                <span>{t("maximum")}</span>
+              </div>
+              {ivKeys.map((key, index) => (
+                <div className="iv-filter-row" key={key}>
+                  <button
+                    className="iv-shortcut"
+                    onClick={(event) => applyIvShortcut(index, event)}
+                    title={t("ivShortcutHint")}
+                    type="button"
+                  >
+                    {t(key)}
+                  </button>
+                  <input
+                    aria-label={`${t(key)} ${t("minimum")}`}
+                    inputMode="numeric"
+                    max="31"
+                    min="0"
+                    onChange={(event) =>
+                      updateIv(
+                        "min",
+                        index,
+                        normalizeDecimalInput(event.target.value, 31, 2),
+                      )
+                    }
+                    type="number"
+                    value={ivMin[index]}
+                  />
+                  <input
+                    aria-label={`${t(key)} ${t("maximum")}`}
+                    inputMode="numeric"
+                    max="31"
+                    min="0"
+                    onChange={(event) =>
+                      updateIv(
+                        "max",
+                        index,
+                        normalizeDecimalInput(event.target.value, 31, 2),
+                      )
+                    }
+                    type="number"
+                    value={ivMax[index]}
+                  />
+                </div>
+              ))}
+            </div>
             <div className="gen3-filter-selects">
               <label className="field">
                 <span>{t("ability")}</span>
@@ -565,56 +606,7 @@ export function Gen3PokeSpotPanel({
               onValueChange={setPerfectIvValue}
               value={perfectIvValue}
             />
-            <div className="iv-filter">
-              <div className="iv-filter-header">
-                <span>{t("ivs")}</span>
-                <span>{t("minimum")}</span>
-                <span>{t("maximum")}</span>
-              </div>
-              {ivKeys.map((key, index) => (
-                <div className="iv-filter-row" key={key}>
-                  <button
-                    className="iv-shortcut"
-                    onClick={(event) => applyIvShortcut(index, event)}
-                    title={t("ivShortcutHint")}
-                    type="button"
-                  >
-                    {t(key)}
-                  </button>
-                  <input
-                    aria-label={`${t(key)} ${t("minimum")}`}
-                    inputMode="numeric"
-                    max="31"
-                    min="0"
-                    onChange={(event) =>
-                      updateIv(
-                        "min",
-                        index,
-                        normalizeDecimalInput(event.target.value, 31, 2),
-                      )
-                    }
-                    type="number"
-                    value={ivMin[index]}
-                  />
-                  <input
-                    aria-label={`${t(key)} ${t("maximum")}`}
-                    inputMode="numeric"
-                    max="31"
-                    min="0"
-                    onChange={(event) =>
-                      updateIv(
-                        "max",
-                        index,
-                        normalizeDecimalInput(event.target.value, 31, 2),
-                      )
-                    }
-                    type="number"
-                    value={ivMax[index]}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="filter-tool-row">
+            <div className="filter-tool-row workspace-action-row">
               <label className="toggle-field">
                 <input
                   checked={showStats}
@@ -623,7 +615,11 @@ export function Gen3PokeSpotPanel({
                 />
                 <span>{t("showStats")}</span>
               </label>
-              <button onClick={onOpenIvCalculator} type="button">
+              <button
+                className="secondary-action"
+                onClick={onOpenIvCalculator}
+                type="button"
+              >
                 {t("ivCalculator")}
               </button>
             </div>
@@ -635,7 +631,6 @@ export function Gen3PokeSpotPanel({
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
-              <span className="panel-index">04</span>
               <h2>{t("results")}</h2>
             </div>
             <span className={`run-status ${status}`}>{statusLabel}</span>

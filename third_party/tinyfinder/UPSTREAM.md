@@ -5,9 +5,12 @@
 - 本地参考项目：C:\Users\Hakuhiro\Desktop\project\TinyFinder-main
 - 公开仓库：[Bambo-Rambo/TinyFinder](https://github.com/Bambo-Rambo/TinyFinder)
 - 公开项目说明：[TinyFinder README](https://github.com/Bambo-Rambo/TinyFinder/blob/main/README.md)
+- 已核对的公开提交：[2133fe761958094ed69709aead9d7b162673e737](https://github.com/Bambo-Rambo/TinyFinder/commit/2133fe761958094ed69709aead9d7b162673e737)
 - 许可证：项目窗体代码按上游仓库分发；内置 RNG/MT.cs 与 RNG/TinyMT.cs 的算法代码分别保留 MT LISENCE.txt 与 TinyMT LICENSE.txt 中的 BSD 风格版权与免责声明。
 
 ## 功能范围
+
+2026-12-01 用该提交重新生成 Honey 地点表，同步 X/Y Route 12 水域数据。TinyFinder 的 DexNav 结果有独立的地点等级选择，现有 PokeRNGKit DexNav 以 3DSRNGTool 为主要行为来源。MT Searcher 已分别计算双 IV 分支。其他公开提交修改涉及 TinyFinder 窗体、线程和部分遭遇流程，仍按各 Web 模块核对。
 
 TinyFinder README 和 Main/EncounterType.cs 定义的功能分为以下独立工作区：
 
