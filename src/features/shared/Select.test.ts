@@ -13,7 +13,7 @@ describe("Select option labels", () => {
         createElement("option", { value: 1 }, 1),
       ),
     );
-    expect(markup).toContain("<span>0</span>");
+    expect(markup).toMatch(/<span\b[^>]*>0<\/span>/);
   });
 
   it("preserves the number in a mixed den number and location label", () => {
@@ -41,6 +41,6 @@ describe("Select option labels", () => {
         ),
       ),
     );
-    expect(markup).toContain("<span>2: Rolling Fields</span>");
+    expect(markup).toMatch(/<span\b[^>]*>2: Rolling Fields<\/span>/);
   });
 });
