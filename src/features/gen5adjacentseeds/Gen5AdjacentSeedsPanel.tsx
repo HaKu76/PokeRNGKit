@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -364,7 +365,7 @@ export function Gen5AdjacentSeedsPanel({
       ? profiles.selectedProfile
       : profiles.profiles.find((profile) => profile.id === pendingProfileId);
   return (
-    <div className="gen5adjacent-workspace">
+    <div className="gen5adjacent-workspace workspace-panel-row workspace-inline-panels">
       <section className="panel gen5adjacent-profile-panel">
         <div className="panel-heading compact gen5adjacent-heading">
           <h2>{copy.profile}</h2>
@@ -490,7 +491,7 @@ export function Gen5AdjacentSeedsPanel({
             />
           </label>
           <label className="field">
-            <span>Seconds +/-</span>
+            <span>{t("controlTermSeconds")}</span>
             <input
               disabled={status === "running"}
               max={99}
@@ -517,12 +518,14 @@ export function Gen5AdjacentSeedsPanel({
               }
               value={encounter}
             >
-              <option value="standard">Wild / Static / Grotto</option>
-              <option value="roamer">Roamer</option>
+              <option value="standard">
+                {t("controlTermWildStaticGrotto")}
+              </option>
+              <option value="roamer">{t("controlTermRoamer")}</option>
             </Select>
           </label>
           <label className="field">
-            <span>Initial IV Advances</span>
+            <span>{t("controlTermInitialIVAdvances")}</span>
             <input
               disabled={status === "running"}
               inputMode="numeric"
@@ -534,7 +537,7 @@ export function Gen5AdjacentSeedsPanel({
             />
           </label>
           <label className="field">
-            <span>Max IV Advances</span>
+            <span>{t("controlTermMaxIVAdvances")}</span>
             <input
               disabled={status === "running"}
               inputMode="numeric"
@@ -597,7 +600,7 @@ export function Gen5AdjacentSeedsPanel({
         </div>
       </form>
 
-      <section className="panel results-panel gen5adjacent-results-panel">
+      <section className="panel results-panel gen5adjacent-results-panel workspace-results">
         <div className="results-heading gen5adjacent-results-heading">
           <span
             aria-live="polite"
@@ -610,14 +613,14 @@ export function Gen5AdjacentSeedsPanel({
         </div>
         <div
           aria-busy={status === "running" || previewBusy}
-          aria-label="Adjacent Seeds"
+          aria-label={t("gen5AdjacentSeedsModule")}
           aria-rowcount={results.length === 0 ? 0 : results.length + 1}
-          className="gen5adjacent-table-shell"
+          className="gen5adjacent-table-shell workspace-table-scroll"
           ref={tableRef}
           role="grid"
         >
           {results.length === 0 ? (
-            <div className="empty-state compact" />
+            <div className="empty-state compact workspace-empty-state" />
           ) : (
             <div
               className="gen5adjacent-virtual-table"
@@ -641,7 +644,7 @@ export function Gen5AdjacentSeedsPanel({
                   "Spe",
                 ].map((label) => (
                   <span key={label} role="columnheader">
-                    {label}
+                    {translateControlLabel(t, label)}
                   </span>
                 ))}
               </div>
@@ -705,7 +708,7 @@ export function Gen5AdjacentSeedsPanel({
           )}
         </div>
         <div
-          aria-label="Progress"
+          aria-label={t("controlTermProgress")}
           aria-valuemax={100}
           aria-valuemin={0}
           aria-valuenow={Math.round(progress)}
@@ -734,7 +737,7 @@ export function Gen5AdjacentSeedsPanel({
         )}
         <div className="gen5adjacent-preview">
           <label className="field">
-            <span className="sr-only">Preview Mode</span>
+            <span className="sr-only">{t("controlTermPreviewMode")}</span>
             <Select
               disabled={selectedIndex === undefined || status === "running"}
               onChange={(event) => {
@@ -749,8 +752,8 @@ export function Gen5AdjacentSeedsPanel({
               }}
               value={previewMode}
             >
-              <option value="chatot">Chatot Pitches</option>
-              <option value="needles">Save Needles</option>
+              <option value="chatot">{t("controlTermChatotPitches")}</option>
+              <option value="needles">{t("controlTermSaveNeedles")}</option>
             </Select>
           </label>
           <input

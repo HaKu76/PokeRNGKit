@@ -135,7 +135,10 @@ export function Gen6MtSeedTimePanel({
   const busy = status === "calculating";
   return (
     <div className="gen6mtseedtime-workspace stacked-module-workspace">
-      <form className="gen6mtseedtime-controls" onSubmit={run}>
+      <form
+        className="gen6mtseedtime-controls workspace-controls workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel gen6mtseedtime-panel">
           <div className="panel-heading">
             <div>
@@ -304,7 +307,7 @@ export function Gen6MtSeedTimePanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel">
+      <section className="panel results-panel workspace-results">
         <div className="panel-heading">
           <div>
             <h2>{t("results")}</h2>
@@ -347,9 +350,15 @@ export function Gen6MtSeedTimePanel({
             {error}
           </div>
         )}
-        <div className="table-shell gen6mtseedtime-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen6mtseedtime-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact" role="status">
+            <div
+              className="empty-state compact workspace-empty-state"
+              role="status"
+            >
               {error || t("emptyGen6MtSeedTime")}
             </div>
           ) : (

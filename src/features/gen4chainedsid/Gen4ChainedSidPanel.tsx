@@ -226,7 +226,7 @@ export function Gen4ChainedSidPanel({
   };
 
   return (
-    <div className="gen4-chained-sid-workspace">
+    <div className="gen4-chained-sid-workspace workspace-panel-row workspace-inline-panels">
       <form className="panel gen4-chained-sid-panel" onSubmit={run}>
         <div className="panel-heading compact">
           <h2>{copy.title}</h2>
@@ -353,16 +353,16 @@ export function Gen4ChainedSidPanel({
         {error && <div className="alert error">{error}</div>}
       </form>
 
-      <section className="panel results-panel gen4-chained-sid-panel">
+      <section className="panel results-panel gen4-chained-sid-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <h2>{copy.ivs}</h2>
           </div>
           <span className="result-count">{rows.length}</span>
         </div>
-        <div className="table-shell gen4-chained-sid-table-shell">
+        <div className="table-shell gen4-chained-sid-table-shell workspace-table-scroll">
           {rows.length === 0 ? (
-            <div className="empty-state compact" />
+            <div className="empty-state compact workspace-empty-state" />
           ) : (
             <table className="gen4-chained-sid-table">
               <thead>

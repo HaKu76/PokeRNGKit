@@ -511,7 +511,7 @@ export function Gen8StaticPanel({
         </dl>
       </section>
 
-      <section className="gen8static-control-grid">
+      <section className="gen8static-control-grid workspace-panel-row">
         <fieldset className="gen8static-rng-fieldset">
           <legend>{t("gen8StaticRngInfo")}</legend>
           <label className="wide">
@@ -849,7 +849,7 @@ export function Gen8StaticPanel({
         <div className="gen8static-alert warning">{t("limitReached")}</div>
       )}
 
-      <section className="gen8static-results">
+      <section className="gen8static-results workspace-results">
         <header>
           <div>
             <strong>{t("results")}</strong>
@@ -901,7 +901,7 @@ export function Gen8StaticPanel({
             {summary ? `${summary.elapsedMs.toFixed(0)} ms` : "-"}
           </span>
         </div>
-        <div className="gen8static-table" ref={tableRef}>
+        <div className="gen8static-table workspace-table-scroll" ref={tableRef}>
           <div
             className="gen8static-table-inner"
             style={{
@@ -924,7 +924,9 @@ export function Gen8StaticPanel({
               ))}
             </div>
             {sortedResults.length === 0 ? (
-              <div className="gen8static-empty">{t("empty")}</div>
+              <div className="gen8static-empty workspace-empty-state">
+                {t("empty")}
+              </div>
             ) : (
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const result = sortedResults[virtualRow.index];

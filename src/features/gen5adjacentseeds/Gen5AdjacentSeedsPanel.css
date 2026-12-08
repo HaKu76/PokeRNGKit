@@ -3,7 +3,7 @@
   min-width: 0;
   grid-template-columns: minmax(380px, 0.78fr) minmax(560px, 1.22fr);
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .gen5adjacent-profile-panel {

@@ -855,7 +855,7 @@ export function Gen3StaticPanel({
         : operationTabs}
 
       <form
-        className="static-control-grid gen3static-control-grid"
+        className="static-control-grid gen3static-control-grid workspace-panel-row"
         onSubmit={runCalculation}
       >
         <section className="panel static-panel static-rng-panel">
@@ -1242,7 +1242,7 @@ export function Gen3StaticPanel({
         </section>
       </form>
 
-      <section className="panel results-panel static-results-panel gen3static-results-panel">
+      <section className="panel results-panel static-results-panel gen3static-results-panel workspace-results">
         <div className="results-heading gen3static-results-heading">
           <div className="panel-heading compact">
             <div>
@@ -1304,9 +1304,12 @@ export function Gen3StaticPanel({
             </strong>
           </span>
         </div>
-        <div className="table-shell static-table-shell" ref={scrollRef}>
+        <div
+          className="table-shell static-table-shell workspace-table-scroll"
+          ref={scrollRef}
+        >
           {sortedResults.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyStatic")}</span>
             </div>

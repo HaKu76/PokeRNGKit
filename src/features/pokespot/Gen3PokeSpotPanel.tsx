@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import {
   type FormEvent,
@@ -293,7 +294,10 @@ export function Gen3PokeSpotPanel({
 
   return (
     <>
-      <form className="pokespot-control-grid" onSubmit={run}>
+      <form
+        className="pokespot-control-grid workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel static-panel workspace-controls">
           <div className="panel-heading">
             <div>
@@ -339,7 +343,7 @@ export function Gen3PokeSpotPanel({
               },
             ].map(({ label, initial, maximum, setInitial, setMaximum }) => (
               <div className="field pokespot-paired-field" key={label}>
-                <span>{label}</span>
+                <span>{translateControlLabel(t, label)}</span>
                 <input
                   aria-label={`${label} / ${t("initialAdvances")}`}
                   inputMode="numeric"
@@ -627,7 +631,7 @@ export function Gen3PokeSpotPanel({
         </section>
       </form>
 
-      <section className="panel results-panel static-results-panel">
+      <section className="panel results-panel static-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -659,9 +663,9 @@ export function Gen3PokeSpotPanel({
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell pokespot-table-shell">
+        <div className="table-shell pokespot-table-shell workspace-table-scroll">
           {states.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyPokeSpot")}</span>
             </div>

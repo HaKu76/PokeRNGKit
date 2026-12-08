@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -273,7 +274,7 @@ export function MiscRngPanel({
                 >
                   {STATUS_OPTIONS.map(([value, label]) => (
                     <option key={value} value={value}>
-                      {label}
+                      {translateControlLabel(t, label)}
                     </option>
                   ))}
                 </Select>
@@ -286,7 +287,7 @@ export function MiscRngPanel({
                 >
                   {BALL_OPTIONS.map(([value, label]) => (
                     <option key={value} value={value}>
-                      {label}
+                      {translateControlLabel(t, label)}
                     </option>
                   ))}
                 </Select>
@@ -299,7 +300,7 @@ export function MiscRngPanel({
                 >
                   {DEX_OPTIONS.map(([value, label]) => (
                     <option key={value} value={value}>
-                      {label}
+                      {translateControlLabel(t, label)}
                     </option>
                   ))}
                 </Select>
@@ -328,7 +329,7 @@ export function MiscRngPanel({
               />
             </label>
             {captureOdds && (
-              <div className="misc-rng-results">
+              <div className="misc-rng-results workspace-results">
                 <div>
                   <span>{t("miscRngCriticalChance")}</span>
                   <strong>{percentage(captureOdds.criticalChance)}</strong>

@@ -7,13 +7,13 @@
 .gen6id-controls,
 .gen6id-results-panel {
   min-width: 0;
-  height: clamp(460px, calc(100dvh - 220px), 760px);
+  height: auto;
   min-height: 0;
   overflow: hidden;
 }
 
 .gen6id-controls {
-  overflow-y: auto;
+  overflow-y: visible;
   overscroll-behavior: contain;
 }
 

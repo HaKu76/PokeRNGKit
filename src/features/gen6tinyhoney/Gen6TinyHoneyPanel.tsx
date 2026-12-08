@@ -225,7 +225,10 @@ export function Gen6TinyHoneyPanel({
 
   return (
     <div className="gen6tinyhoney-workspace stacked-module-workspace">
-      <form className="gen6tinyhoney-controls" onSubmit={run}>
+      <form
+        className="gen6tinyhoney-controls workspace-controls workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel gen6tinyhoney-panel">
           <div className="panel-heading">
             <div>
@@ -267,8 +270,10 @@ export function Gen6TinyHoneyPanel({
               >
                 <option value="x">X</option>
                 <option value="y">Y</option>
-                <option value="omega-ruby">Omega Ruby</option>
-                <option value="alpha-sapphire">Alpha Sapphire</option>
+                <option value="omega-ruby">{t("controlTermOmegaRuby")}</option>
+                <option value="alpha-sapphire">
+                  {t("controlTermAlphaSapphire")}
+                </option>
               </Select>
             </label>
             <label className="field">
@@ -421,11 +426,11 @@ export function Gen6TinyHoneyPanel({
               onChange={(event) => setEmulator(event.target.checked)}
               type="checkbox"
             />
-            <span>Emulator</span>
+            <span>{t("controlTermEmulator")}</span>
           </label>
           <div className="gen6tinyhoney-grid">
             <label className="field">
-              <span>Party</span>
+              <span>{t("controlTermParty")}</span>
               <input
                 inputMode="numeric"
                 max={6}
@@ -437,7 +442,7 @@ export function Gen6TinyHoneyPanel({
               />
             </label>
             <label className="field">
-              <span>Bag Advances</span>
+              <span>{t("controlTermBagAdvances")}</span>
               <input
                 inputMode="numeric"
                 max={100}
@@ -522,7 +527,7 @@ export function Gen6TinyHoneyPanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel gen6tinyhoney-results-panel">
+      <section className="panel results-panel gen6tinyhoney-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -576,9 +581,12 @@ export function Gen6TinyHoneyPanel({
             {error}
           </div>
         )}
-        <div className="table-shell gen6tinyhoney-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen6tinyhoney-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact">
+            <div className="empty-state compact workspace-empty-state">
               <span>
                 {error
                   ? t("invalidGen6TinyHoneyInput")
@@ -592,11 +600,11 @@ export function Gen6TinyHoneyPanel({
             >
               <div className="table-header">
                 <span>{t("gen6TinyHoneyIndex")}</span>
-                <span>Rand#</span>
+                <span>{t("gen6IdRandom")}</span>
                 <span>{t("gen6TinyHoneySync")}</span>
                 <span>{t("species")}</span>
                 <span>{t("level")}</span>
-                <span>Item</span>
+                <span>{t("eggItem")}</span>
                 <span>{t("gen6TinyHoneyFlute")}</span>
                 <span>{t("gen6TinyHoneySlot")}</span>
                 <span>{t("gen6TinyHoneyDelay")}</span>

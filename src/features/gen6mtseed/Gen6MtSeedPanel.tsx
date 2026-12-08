@@ -212,7 +212,10 @@ export function Gen6MtSeedPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
   const cancel = () => engine.cancel();
   return (
     <div className="gen6mtseed-workspace stacked-module-workspace">
-      <form className="gen6mtseed-controls" onSubmit={run}>
+      <form
+        className="gen6mtseed-controls workspace-controls workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel gen6mtseed-panel">
           <div className="panel-heading">
             <div>
@@ -613,7 +616,7 @@ export function Gen6MtSeedPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
           )}
         </section>
       </form>
-      <section className="panel results-panel gen6mtseed-results-panel">
+      <section className="panel results-panel gen6mtseed-results-panel workspace-results">
         <div className="panel-heading">
           <div>
             <h2>{t("results")}</h2>
@@ -656,9 +659,15 @@ export function Gen6MtSeedPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
             {error}
           </div>
         )}
-        <div className="table-shell gen6mtseed-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen6mtseed-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact" role="status">
+            <div
+              className="empty-state compact workspace-empty-state"
+              role="status"
+            >
               {error || t("emptyGen6MtSeed")}
             </div>
           ) : (
@@ -670,12 +679,12 @@ export function Gen6MtSeedPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
                 {mode === "horde" ? (
                   <>
                     <span>Seed</span>
-                    <span>Frame</span>
+                    <span>{t("gen6IdFrame")}</span>
                     <span>PSV</span>
-                    <span>Charm</span>
-                    <span>Sync</span>
+                    <span>{t("controlTermCharm")}</span>
+                    <span>{t("gen6TinyHoneySync")}</span>
                     <span>HA</span>
-                    <span>Species</span>
+                    <span>{t("species")}</span>
                     {[1, 2, 3, 4, 5].map((jump) => (
                       <span key={jump}>J{jump}</span>
                     ))}
@@ -683,7 +692,7 @@ export function Gen6MtSeedPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
                 ) : mode === "ec" ? (
                   <>
                     <span>Seed</span>
-                    <span>Frame</span>
+                    <span>{t("gen6IdFrame")}</span>
                     <span>EC</span>
                     {[...IV_NAMES, ...IV_NAMES].map((name, index) => (
                       <span key={`${name}-${index}`}>
@@ -695,15 +704,15 @@ export function Gen6MtSeedPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
                 ) : (
                   <>
                     <span>Seed</span>
-                    <span>Frame</span>
+                    <span>{t("gen6IdFrame")}</span>
                     <span>PID</span>
                     <span>PSV</span>
                     <span>PRV</span>
                     {IV_NAMES.map((name) => (
                       <span key={name}>{name}</span>
                     ))}
-                    <span>Nature</span>
-                    <span>Ability</span>
+                    <span>{t("nature")}</span>
+                    <span>{t("ability")}</span>
                     {mode === "ec-pid" && (
                       <>
                         <span>EC</span>

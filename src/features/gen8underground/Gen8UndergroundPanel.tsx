@@ -578,7 +578,7 @@ export function Gen8UndergroundPanel({
         </dl>
       </section>
 
-      <section className="gen8underground-control-grid">
+      <section className="gen8underground-control-grid workspace-panel-row">
         <fieldset className="gen8underground-rng-fieldset">
           <legend>{t("gen8UndergroundRngInfo")}</legend>
           <label className="wide">
@@ -1021,7 +1021,7 @@ export function Gen8UndergroundPanel({
       {summary?.resultLimitReached && (
         <div className="gen8underground-alert warning">{t("limitReached")}</div>
       )}
-      <section className="gen8underground-results">
+      <section className="gen8underground-results workspace-results">
         <header>
           <div>
             <strong>{t("results")}</strong>
@@ -1073,7 +1073,10 @@ export function Gen8UndergroundPanel({
             {summary ? `${summary.elapsedMs.toFixed(0)} ms` : "-"}
           </span>
         </div>
-        <div className="gen8underground-table" ref={tableRef}>
+        <div
+          className="gen8underground-table workspace-table-scroll"
+          ref={tableRef}
+        >
           <div
             className="gen8underground-table-inner"
             style={{
@@ -1095,7 +1098,9 @@ export function Gen8UndergroundPanel({
               ))}
             </div>
             {sortedResults.length === 0 ? (
-              <div className="gen8underground-empty">{t("empty")}</div>
+              <div className="gen8underground-empty workspace-empty-state">
+                {t("empty")}
+              </div>
             ) : (
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const result = sortedResults[virtualRow.index];

@@ -214,7 +214,10 @@ export function Gen4SeedToTimePanel({
         ))}
       </div>
 
-      <form className="gen4-seed-to-time-workspace" onSubmit={generate}>
+      <form
+        className="gen4-seed-to-time-workspace workspace-panel-row"
+        onSubmit={generate}
+      >
         <section className="panel compact-module-panel">
           <div className="panel-heading compact">
             <div>
@@ -453,7 +456,7 @@ export function Gen4SeedToTimePanel({
         </section>
       </form>
 
-      <section className="panel results-panel gen4-seed-time-results">
+      <section className="panel results-panel gen4-seed-time-results workspace-results">
         <div className="panel-heading compact">
           <div>
             <span className="panel-index">03</span>
@@ -461,9 +464,9 @@ export function Gen4SeedToTimePanel({
           </div>
           <span className="result-count">{states.length}</span>
         </div>
-        <div className="table-shell gen4-seed-time-table-shell">
+        <div className="table-shell gen4-seed-time-table-shell workspace-table-scroll">
           {states.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyGen4SeedToTime")}</span>
             </div>
@@ -493,7 +496,7 @@ export function Gen4SeedToTimePanel({
         </div>
       </section>
 
-      <section className="panel results-panel gen4-calibration-results">
+      <section className="panel results-panel gen4-calibration-results workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -525,9 +528,9 @@ export function Gen4SeedToTimePanel({
             </div>
           )}
         </div>
-        <div className="table-shell gen4-calibration-table-shell">
+        <div className="table-shell gen4-calibration-table-shell workspace-table-scroll">
           {calibrations.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyCalibration")}</span>
             </div>

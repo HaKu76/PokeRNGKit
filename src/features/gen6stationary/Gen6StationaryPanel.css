@@ -13,13 +13,13 @@
 .gen6stationary-controls,
 .gen6stationary-results {
   min-width: 0;
-  height: clamp(460px, calc(100dvh - 220px), 760px);
+  height: auto;
   min-height: 0;
   overflow: hidden;
 }
 
 #root .main-content .gen6stationary-panel .gen6stationary-controls {
-  overflow-y: auto;
+  overflow-y: visible;
   overscroll-behavior: contain;
 }
 

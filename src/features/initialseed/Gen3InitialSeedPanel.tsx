@@ -224,7 +224,10 @@ export function Gen3InitialSeedPanel({
           </button>
         ))}
       </div>
-      <form className="initial-seed-control-grid" onSubmit={run}>
+      <form
+        className="initial-seed-control-grid workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel static-panel initial-seed-input-panel">
           <div className="panel-heading">
             <h2>{t("input")}</h2>
@@ -324,7 +327,7 @@ export function Gen3InitialSeedPanel({
         </section>
       </form>
 
-      <section className="panel results-panel initial-seed-results-panel">
+      <section className="panel results-panel initial-seed-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <h2>{t("results")}</h2>
@@ -381,9 +384,12 @@ export function Gen3InitialSeedPanel({
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell initial-seed-table-shell" ref={scrollRef}>
+        <div
+          className="table-shell initial-seed-table-shell workspace-table-scroll"
+          ref={scrollRef}
+        >
           {sortedResults.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyInitialSeed")}</span>
             </div>

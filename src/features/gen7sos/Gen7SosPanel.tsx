@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Download, GitBranch, Play, Square, Trash2 } from "lucide-react";
@@ -907,9 +908,9 @@ export function Gen7SosPanel({
                       }
                     >
                       <option value="none">{t("none")}</option>
-                      <option value="rain">Rain</option>
-                      <option value="hail">Hail</option>
-                      <option value="sand">Sandstorm</option>
+                      <option value="rain">{t("controlTermRain")}</option>
+                      <option value="hail">{t("controlTermHail")}</option>
+                      <option value="sand">{t("controlTermSandstorm")}</option>
                     </Select>
                   </label>
                   <label className="field">
@@ -1067,7 +1068,7 @@ export function Gen7SosPanel({
                 </div>
                 <div className="gen7sos-grid">
                   <label className="field">
-                    <span>Call Rate</span>
+                    <span>{t("controlTermCallRate")}</span>
                     <Select
                       value={callRate}
                       onChange={(event) => setCallRate(event.target.value)}
@@ -1080,14 +1081,14 @@ export function Gen7SosPanel({
                     </Select>
                   </label>
                   <label className="field">
-                    <span>HP Bar Color</span>
+                    <span>{t("controlTermHPBarColor")}</span>
                     <Select
                       value={hpBonus}
                       onChange={(event) => setHpBonus(event.target.value)}
                     >
-                      <option value="1">Green</option>
-                      <option value="3">Yellow</option>
-                      <option value="5">Red</option>
+                      <option value="1">{t("controlTermGreen")}</option>
+                      <option value="3">{t("controlTermYellow")}</option>
+                      <option value="5">{t("controlTermRed")}</option>
                     </Select>
                   </label>
                 </div>
@@ -1100,7 +1101,7 @@ export function Gen7SosPanel({
                       }
                       type="checkbox"
                     />
-                    <span>Adrenaline Orb</span>
+                    <span>{t("controlTermAdrenalineOrb")}</span>
                   </label>
                   <label className="check-row">
                     <input
@@ -1108,7 +1109,7 @@ export function Gen7SosPanel({
                       onChange={(event) => setIntimidate(event.target.checked)}
                       type="checkbox"
                     />
-                    <span>Intimidate</span>
+                    <span>{t("controlTermIntimidate")}</span>
                   </label>
                   <label className="check-row">
                     <input
@@ -1118,7 +1119,7 @@ export function Gen7SosPanel({
                       }
                       type="checkbox"
                     />
-                    <span>Last Turn: Called</span>
+                    <span>{t("controlTermLastTurnCalled")}</span>
                   </label>
                   <label className="check-row">
                     <input
@@ -1128,7 +1129,7 @@ export function Gen7SosPanel({
                       }
                       type="checkbox"
                     />
-                    <span>Last Turn: Called and Failed</span>
+                    <span>{t("controlTermLastTurnCalledAndFailed")}</span>
                   </label>
                   <label className="check-row">
                     <input
@@ -1138,11 +1139,14 @@ export function Gen7SosPanel({
                       }
                       type="checkbox"
                     />
-                    <span>Super Effective</span>
+                    <span>{t("controlTermSuperEffective")}</span>
                   </label>
                 </div>
                 <p className="gen7sos-rate">
-                  Rate 1: {callRates.rate1}% / Rate 2: {callRates.rate2}%
+                  {t("controlTermRate1")}
+                  {callRates.rate1}
+                  {t("controlTermRate2")}
+                  {callRates.rate2}%
                 </p>
               </div>
             </>
@@ -1190,7 +1194,7 @@ export function Gen7SosPanel({
                   />
                 </label>
                 <label className="field">
-                  <span>Call Rate</span>
+                  <span>{t("controlTermCallRate")}</span>
                   <Select
                     value={callRate}
                     onChange={(event) => setCallRate(event.target.value)}
@@ -1203,14 +1207,14 @@ export function Gen7SosPanel({
                   </Select>
                 </label>
                 <label className="field">
-                  <span>HP Bar Color</span>
+                  <span>{t("controlTermHPBarColor")}</span>
                   <Select
                     value={hpBonus}
                     onChange={(event) => setHpBonus(event.target.value)}
                   >
-                    <option value="1">Green</option>
-                    <option value="3">Yellow</option>
-                    <option value="5">Red</option>
+                    <option value="1">{t("controlTermGreen")}</option>
+                    <option value="3">{t("controlTermYellow")}</option>
+                    <option value="5">{t("controlTermRed")}</option>
                   </Select>
                 </label>
                 <label className="field">
@@ -1234,7 +1238,7 @@ export function Gen7SosPanel({
                     }
                     type="checkbox"
                   />
-                  <span>Weather</span>
+                  <span>{t("gen7SosWeather")}</span>
                 </label>
                 <label className="check-row">
                   <input
@@ -1242,7 +1246,7 @@ export function Gen7SosPanel({
                     onChange={(event) => setAdrenalineOrb(event.target.checked)}
                     type="checkbox"
                   />
-                  <span>Adrenaline Orb</span>
+                  <span>{t("controlTermAdrenalineOrb")}</span>
                 </label>
                 <label className="check-row">
                   <input
@@ -1250,7 +1254,7 @@ export function Gen7SosPanel({
                     onChange={(event) => setIntimidate(event.target.checked)}
                     type="checkbox"
                   />
-                  <span>Intimidate</span>
+                  <span>{t("controlTermIntimidate")}</span>
                 </label>
                 <label className="check-row">
                   <input
@@ -1260,7 +1264,7 @@ export function Gen7SosPanel({
                     }
                     type="checkbox"
                   />
-                  <span>Last Turn: Called</span>
+                  <span>{t("controlTermLastTurnCalled")}</span>
                 </label>
                 <label className="check-row">
                   <input
@@ -1270,7 +1274,7 @@ export function Gen7SosPanel({
                     }
                     type="checkbox"
                   />
-                  <span>Last Turn: Called and Failed</span>
+                  <span>{t("controlTermLastTurnCalledAndFailed")}</span>
                 </label>
                 <label className="check-row">
                   <input
@@ -1280,11 +1284,14 @@ export function Gen7SosPanel({
                     }
                     type="checkbox"
                   />
-                  <span>Super Effective</span>
+                  <span>{t("controlTermSuperEffective")}</span>
                 </label>
               </div>
               <p className="gen7sos-rate">
-                Rate 1: {callRates.rate1}% / Rate 2: {callRates.rate2}%
+                {t("controlTermRate1")}
+                {callRates.rate1}
+                {t("controlTermRate2")}
+                {callRates.rate2}%
               </p>
             </div>
           )}
@@ -1402,7 +1409,7 @@ export function Gen7SosPanel({
                   </div>
                   {IV_KEYS.map((label, index) => (
                     <label key={label}>
-                      <span>{label}</span>
+                      <span>{translateControlLabel(t, label)}</span>
                       <input
                         inputMode="numeric"
                         maxLength={2}
@@ -1482,7 +1489,7 @@ export function Gen7SosPanel({
                       onChange={(event) => setSuccessOnly(event.target.checked)}
                       type="checkbox"
                     />
-                    <span>Success Only</span>
+                    <span>{t("controlTermSuccessOnly")}</span>
                   </label>
                   <label className="check-row">
                     <input
@@ -1490,7 +1497,7 @@ export function Gen7SosPanel({
                       onChange={(event) => setSyncOnly(event.target.checked)}
                       type="checkbox"
                     />
-                    <span>Sync Success</span>
+                    <span>{t("controlTermSyncSuccess")}</span>
                   </label>
                   <label className="check-row">
                     <input
@@ -1500,7 +1507,7 @@ export function Gen7SosPanel({
                       }
                       type="checkbox"
                     />
-                    <span>Hidden Ability</span>
+                    <span>{t("gen6WildHiddenAbility")}</span>
                   </label>
                 </div>
                 <div className="gen7sos-grid">
@@ -1587,7 +1594,7 @@ export function Gen7SosPanel({
               </button>
               {mode === "calls" && (
                 <button
-                  aria-label="Find Path for index"
+                  aria-label={t("controlTermFindPathForIndex")}
                   className="gen7sos-icon-button"
                   disabled={
                     selectedFrame === undefined ||
@@ -1595,7 +1602,7 @@ export function Gen7SosPanel({
                     status === "calculating"
                   }
                   onClick={findPath}
-                  title="Find Path for index"
+                  title={t("controlTermFindPathForIndex")}
                   type="button"
                 >
                   <GitBranch aria-hidden="true" size={18} />
@@ -1630,7 +1637,7 @@ export function Gen7SosPanel({
               {error}
             </p>
           )}
-          <div className="gen7sos-table" ref={tableRef}>
+          <div className="gen7sos-table workspace-table-scroll" ref={tableRef}>
             <div
               className="gen7sos-table-head workspace-table-heading workspace-sortable-heading"
               style={{ width: `${columns.length * 112}px` }}
@@ -1650,7 +1657,7 @@ export function Gen7SosPanel({
                   }
                   type="button"
                 >
-                  {column.label}
+                  {translateControlLabel(t, column.label)}
                   {sort.key === column.key
                     ? sort.direction === "asc"
                       ? " ↑"

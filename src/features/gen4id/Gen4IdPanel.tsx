@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -211,7 +212,7 @@ export function Gen4IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
           </button>
         ))}
       </div>
-      <form className="gen4id-control-grid" onSubmit={run}>
+      <form className="gen4id-control-grid workspace-panel-row" onSubmit={run}>
         <section className="panel static-panel gen4id-rng-panel">
           <div className="panel-heading">
             <div>
@@ -320,7 +321,7 @@ export function Gen4IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
               <span className="panel-index">02</span>
               <h2>{t("filters")}</h2>
             </div>
-            <span className="panel-note">ID Filter</span>
+            <span className="panel-note">{t("controlTermIDFilter")}</span>
           </div>
           <div className="static-form-stack">
             <label className="field">
@@ -355,7 +356,7 @@ export function Gen4IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
           </div>
         </section>
       </form>
-      <section className="panel results-panel">
+      <section className="panel results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -403,9 +404,12 @@ export function Gen4IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell gen4id-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen4id-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {sortedResults.length === 0 ? (
-            <div className="empty-state compact">
+            <div className="empty-state compact workspace-empty-state">
               <span>{t("emptyGen4Id")}</span>
             </div>
           ) : (
@@ -422,7 +426,7 @@ export function Gen4IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
                     onClick={() => toggleSort(key)}
                     type="button"
                   >
-                    {label}
+                    {translateControlLabel(t, label)}
                     {sortLabel(key)}
                   </button>
                 ))}

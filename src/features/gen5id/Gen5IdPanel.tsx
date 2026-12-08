@@ -651,7 +651,7 @@ export function Gen5IdPanel({
       <section
         aria-busy={busy}
         aria-label={text.seed}
-        className="gen5id-results"
+        className="gen5id-results workspace-results"
       >
         <div className="gen5id-result-status">
           <progress
@@ -676,7 +676,10 @@ export function Gen5IdPanel({
             {text.limitReached}
           </div>
         )}
-        <div className="gen5id-table-shell" ref={tableRef}>
+        <div
+          className="gen5id-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           <div
             className="gen5id-virtual-table"
             data-mode={mode}
@@ -716,6 +719,11 @@ export function Gen5IdPanel({
                 </div>
               );
             })}
+            {results.length === 0 && (
+              <div className="workspace-empty-state empty-state">
+                {t("empty")}
+              </div>
+            )}
           </div>
         </div>
       </section>

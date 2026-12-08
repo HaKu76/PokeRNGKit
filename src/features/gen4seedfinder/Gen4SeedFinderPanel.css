@@ -105,3 +105,9 @@
     grid-column: 1 / -1;
   }
 }
+
+@container pokerngkit-content (max-width: 720px) {
+  .gen4-seed-finder-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -190,7 +190,10 @@ export function Gen6TinyRockSmashPanel({
 
   return (
     <div className="gen6tinyrocksmash-workspace stacked-module-workspace">
-      <form className="gen6tinyrocksmash-controls" onSubmit={run}>
+      <form
+        className="gen6tinyrocksmash-controls workspace-controls workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel gen6tinyrocksmash-panel">
           <div className="panel-heading">
             <div>
@@ -232,8 +235,10 @@ export function Gen6TinyRockSmashPanel({
               >
                 <option value="x">X</option>
                 <option value="y">Y</option>
-                <option value="omega-ruby">Omega Ruby</option>
-                <option value="alpha-sapphire">Alpha Sapphire</option>
+                <option value="omega-ruby">{t("controlTermOmegaRuby")}</option>
+                <option value="alpha-sapphire">
+                  {t("controlTermAlphaSapphire")}
+                </option>
               </Select>
             </label>
             <label className="field">
@@ -456,7 +461,7 @@ export function Gen6TinyRockSmashPanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel gen6tinyrocksmash-results-panel">
+      <section className="panel results-panel gen6tinyrocksmash-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -511,11 +516,11 @@ export function Gen6TinyRockSmashPanel({
           </div>
         )}
         <div
-          className="table-shell gen6tinyrocksmash-table-shell"
+          className="table-shell gen6tinyrocksmash-table-shell workspace-table-scroll"
           ref={tableRef}
         >
           {results.length === 0 ? (
-            <div className="empty-state compact">
+            <div className="empty-state compact workspace-empty-state">
               <span>
                 {error
                   ? t("invalidGen6TinyRockSmashInput")
@@ -529,7 +534,7 @@ export function Gen6TinyRockSmashPanel({
             >
               <div className="table-header">
                 <span>{t("gen6TinyRockSmashIndex")}</span>
-                <span>Rand#</span>
+                <span>{t("gen6IdRandom")}</span>
                 <span>{t("gen6TinyRockSmashTrigger")}</span>
                 <span>{t("gen6TinyRockSmashSync")}</span>
                 <span>{t("gen6TinyRockSmashSlot")}</span>

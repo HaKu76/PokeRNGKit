@@ -8,7 +8,7 @@
   display: grid;
   min-width: 0;
   min-height: 0;
-  height: clamp(460px, calc(100dvh - 220px), 760px);
+  height: auto;
   grid-template-rows: minmax(0, auto) 52px minmax(0, 1fr);
   gap: 12px;
 }
@@ -35,7 +35,7 @@
 
 .gen7event-time-column {
   display: flex;
-  max-height: 472px;
+  max-height: none;
   flex-direction: column;
 }
 
@@ -70,7 +70,7 @@
 
 .gen7event-time-section {
   min-width: 0;
-  overflow: auto;
+  overflow: visible;
   padding: 13px 14px 14px;
   overscroll-behavior: contain;
 }

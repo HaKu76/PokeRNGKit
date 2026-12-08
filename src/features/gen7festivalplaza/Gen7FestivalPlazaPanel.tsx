@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -326,7 +327,7 @@ export function Gen7FestivalPlazaPanel({
           <div className="gen7festivalplaza-control-section">
             <div className="gen7festivalplaza-field-grid">
               <label className="field">
-                <span>Game</span>
+                <span>{t("game")}</span>
                 <Select
                   disabled={status === "calculating"}
                   onChange={(event) =>
@@ -535,7 +536,7 @@ export function Gen7FestivalPlazaPanel({
           </div>
         </form>
 
-        <section className="panel gen7festivalplaza-results">
+        <section className="panel gen7festivalplaza-results workspace-results">
           <div className="gen7festivalplaza-results-heading">
             <div>
               <span className="panel-index">02</span>
@@ -590,11 +591,11 @@ export function Gen7FestivalPlazaPanel({
             <div className="alert warning">{t("limitReached")}</div>
           )}
           <div
-            className="table-shell gen7festivalplaza-table-shell"
+            className="table-shell gen7festivalplaza-table-shell workspace-table-scroll"
             ref={tableRef}
           >
             {sortedResults.length === 0 ? (
-              <div className="empty-state compact">
+              <div className="empty-state compact workspace-empty-state">
                 <span>{t("emptyGen7FestivalPlaza")}</span>
               </div>
             ) : (
@@ -621,7 +622,7 @@ export function Gen7FestivalPlazaPanel({
                       onClick={() => toggleSort(column.key)}
                       type="button"
                     >
-                      {column.label}
+                      {translateControlLabel(t, column.label)}
                       {sort.key === column.key &&
                         (sort.direction === "asc" ? (
                           <ArrowUp aria-hidden="true" size={13} />

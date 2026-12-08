@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import {
   type ChangeEvent,
@@ -589,7 +590,7 @@ export function Gen3NgcSeedPanel({
                     }
                     type="button"
                   >
-                    {label}
+                    {translateControlLabel(t, label)}
                   </button>
                 ))}
               </div>
@@ -667,7 +668,7 @@ export function Gen3NgcSeedPanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel ngc-seed-results-panel">
+      <section className="panel results-panel ngc-seed-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <h2>{t("results")}</h2>
@@ -694,9 +695,9 @@ export function Gen3NgcSeedPanel({
             </span>
           </div>
         )}
-        <div className="table-shell ngc-seed-table-shell">
+        <div className="table-shell ngc-seed-table-shell workspace-table-scroll">
           {results.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>
                 {precalcSelection
@@ -738,7 +739,7 @@ export function Gen3NgcSeedPanel({
                           aria-label={`Copy ${formatGen3NgcSeed(state.seed)}`}
                           type="button"
                         >
-                          Copy
+                          {t("controlTermCopy")}
                         </button>
                       )}
                     </td>

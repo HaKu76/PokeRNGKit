@@ -892,7 +892,9 @@ export function Gen8ProfilesPanel({
     <div className="gen8profiles-panel">
       <header className="gen8profiles-header">
         <div>
-          <span className="gen8profiles-generation">Gen 8</span>
+          <span className="gen8profiles-generation">
+            {t("controlTermGen8")}
+          </span>
           <h2>{labels.title}</h2>
         </div>
       </header>

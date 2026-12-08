@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 interface Gen3PaintingPanelProps {
   onApplyToStatic(seed: number): void;
@@ -9,6 +10,7 @@ function formatHex(value: number) {
 }
 
 export function Gen3PaintingPanel({ onApplyToStatic }: Gen3PaintingPanelProps) {
+  const { t } = useTranslation();
   const [seed, setSeed] = useState("");
   const [calibration, setCalibration] = useState("30");
 
@@ -38,12 +40,12 @@ export function Gen3PaintingPanel({ onApplyToStatic }: Gen3PaintingPanelProps) {
     <section className="panel compact-module-panel gen3-painting-panel">
       <div className="panel-heading">
         <div>
-          <h2>Target Painting Timer</h2>
+          <h2>{t("gen3PaintingModule")}</h2>
         </div>
       </div>
       <div className="gen3-painting-control-grid">
         <label className="field">
-          <span>Target Seed</span>
+          <span>{t("targetSeed")}</span>
           <input
             inputMode="text"
             maxLength={4}
@@ -56,7 +58,7 @@ export function Gen3PaintingPanel({ onApplyToStatic }: Gen3PaintingPanelProps) {
           <small>HEX / 16-bit</small>
         </label>
         <label className="field">
-          <span>Calibration + Offset</span>
+          <span>{t("controlTermCalibrationOffset")}</span>
           <input
             inputMode="numeric"
             maxLength={5}
@@ -65,11 +67,11 @@ export function Gen3PaintingPanel({ onApplyToStatic }: Gen3PaintingPanelProps) {
             }
             value={calibration}
           />
-          <small>DEC / default 30</small>
+          <small>{t("controlTermDECDefault30")}</small>
         </label>
       </div>
       <div className="computed-value gen3-painting-result">
-        <span>Target Painting Timer</span>
+        <span>{t("gen3PaintingModule")}</span>
         <code>{timer === undefined ? "----" : formatHex(timer)}</code>
       </div>
       <div className="panel-actions">
@@ -82,7 +84,7 @@ export function Gen3PaintingPanel({ onApplyToStatic }: Gen3PaintingPanelProps) {
           }}
           type="button"
         >
-          复制 Timer
+          {t("controlTermCopyTimer")}
         </button>
         <button
           className="primary-action"
@@ -92,7 +94,7 @@ export function Gen3PaintingPanel({ onApplyToStatic }: Gen3PaintingPanelProps) {
           }}
           type="button"
         >
-          回填定点 Generator
+          {t("controlTermApplyToStaticGenerator")}
         </button>
       </div>
     </section>

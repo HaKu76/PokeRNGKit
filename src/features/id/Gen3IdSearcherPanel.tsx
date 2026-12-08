@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { normalizeDecimalInput, normalizeHexInput } from "../../input";
@@ -169,7 +170,7 @@ export function Gen3IdSearcherPanel({
   };
 
   return (
-    <div className="gen3id-searcher-workspace">
+    <div className="gen3id-searcher-workspace workspace-panel-row workspace-inline-panels">
       <form className="id-searcher-form gen3id-searcher-form" onSubmit={run}>
         <section className="panel input-panel gen3id-searcher-input-panel">
           <div className="panel-heading">
@@ -253,7 +254,7 @@ export function Gen3IdSearcherPanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel gen3id-searcher-results">
+      <section className="panel results-panel gen3id-searcher-results workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -303,9 +304,9 @@ export function Gen3IdSearcherPanel({
               : error}
           </div>
         )}
-        <div className="id-searcher-table-wrap gen3id-searcher-table-wrap">
+        <div className="id-searcher-table-wrap gen3id-searcher-table-wrap workspace-table-scroll">
           {results.length === 0 ? (
-            <div className="empty-state compact">
+            <div className="empty-state compact workspace-empty-state">
               <span>{copy.empty}</span>
             </div>
           ) : (
@@ -321,7 +322,7 @@ export function Gen3IdSearcherPanel({
                     t("shiny"),
                     copy.date,
                   ].map((label) => (
-                    <th key={label}>{label}</th>
+                    <th key={label}>{translateControlLabel(t, label)}</th>
                   ))}
                 </tr>
               </thead>

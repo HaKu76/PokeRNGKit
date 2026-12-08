@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -599,7 +600,7 @@ export function Gen7EggPanel({
           <span>{t("gen7EggDitto")}</span>
         </label>
       </div>
-      <div className="gen7egg-parent-controls">
+      <div className="gen7egg-parent-controls workspace-controls">
         <label className="field">
           <span>{t("gen7EggAbility")}</span>
           <Select
@@ -638,7 +639,7 @@ export function Gen7EggPanel({
       <div className="gen7egg-parent-ivs">
         {IV_KEYS.map((label, index) => (
           <label key={label}>
-            <span>{label}</span>
+            <span>{translateControlLabel(t, label)}</span>
             <input
               inputMode="numeric"
               max={31}
@@ -1107,8 +1108,8 @@ export function Gen7EggPanel({
               <div className="gen7egg-iv-filter">
                 <div>
                   <span>{t("gen7EggIvRange")}</span>
-                  <span>Min</span>
-                  <span>Max</span>
+                  <span>{t("minimum")}</span>
+                  <span>{t("maximum")}</span>
                 </div>
                 {IV_KEYS.map((key, index) => (
                   <label key={key}>
@@ -1182,7 +1183,7 @@ export function Gen7EggPanel({
           </div>
         </form>
 
-        <section className="panel gen7egg-results">
+        <section className="panel gen7egg-results workspace-results">
           <div className="gen7egg-results-heading">
             <div>
               <h2>{t("results")}</h2>
@@ -1228,9 +1229,14 @@ export function Gen7EggPanel({
             </span>
           </div>
           {error && <p className="error-message gen7egg-error">{error}</p>}
-          <div className="gen7egg-table-shell" ref={scrollRef}>
+          <div
+            className="gen7egg-table-shell workspace-table-scroll"
+            ref={scrollRef}
+          >
             {sortedResults.length === 0 ? (
-              <div className="empty-state">{t("emptyGen7Egg")}</div>
+              <div className="empty-state workspace-empty-state">
+                {t("emptyGen7Egg")}
+              </div>
             ) : (
               <div
                 className="gen7egg-table"

@@ -303,7 +303,7 @@ export function Gen3IvToPidPanel({ uiPreviewMode }: Gen3IvToPidPanelProps) {
         </section>
       </form>
 
-      <section className="panel results-panel ivtopid-results-panel">
+      <section className="panel results-panel ivtopid-results-panel workspace-results">
         <div className="results-heading ivtopid-results-heading">
           <div className="panel-heading compact">
             <div>
@@ -361,9 +361,9 @@ export function Gen3IvToPidPanel({ uiPreviewMode }: Gen3IvToPidPanelProps) {
             </button>
           </div>
         </div>
-        <div className="table-shell ivtopid-table-shell">
+        <div className="table-shell ivtopid-table-shell workspace-table-scroll">
           {sortedResults.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">＋</span>
               <span>{t("emptyIvToPid")}</span>
             </div>

@@ -134,7 +134,7 @@
       330px,
       0.9fr
     );
-  align-items: start;
+  align-items: stretch;
   gap: 12px;
 }
 

@@ -170,7 +170,7 @@ export function Gen3JirachiAdvancerPanel({
         </section>
       </form>
 
-      <section className="panel results-panel jirachi-results-panel">
+      <section className="panel results-panel jirachi-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -200,7 +200,7 @@ export function Gen3JirachiAdvancerPanel({
           </div>
         )}
         {!summary || summary.actions.length === 0 ? (
-          <div className="empty-state jirachi-empty-state">
+          <div className="empty-state jirachi-empty-state workspace-empty-state">
             <span className="empty-cross">+</span>
             <span>{t("emptyJirachi")}</span>
           </div>

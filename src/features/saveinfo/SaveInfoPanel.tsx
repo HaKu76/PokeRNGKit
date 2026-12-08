@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FloatingToolPanel } from "../shared/FloatingToolPanel";
@@ -131,7 +132,7 @@ function SaveInfoBody({ language }: Pick<Props, "language">) {
         <dl className="save-info-fields" aria-live="polite">
           {rows.map(([label, value]) => (
             <div key={label}>
-              <dt>{label}</dt>
+              <dt>{translateControlLabel(t, label)}</dt>
               <dd>{value || "—"}</dd>
             </div>
           ))}

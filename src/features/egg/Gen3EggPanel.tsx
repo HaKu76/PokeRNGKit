@@ -644,7 +644,10 @@ export function Gen3EggPanel({
         ? createPortal(operationTabs, operationTabsTarget)
         : operationTabs}
 
-      <form className="gen3egg-control-grid" onSubmit={generate}>
+      <form
+        className="gen3egg-control-grid workspace-panel-row"
+        onSubmit={generate}
+      >
         <section className="panel static-panel egg-rng-panel gen3egg-rng-panel">
           <div className="panel-heading">
             <div>
@@ -1045,7 +1048,7 @@ export function Gen3EggPanel({
         </section>
       </form>
 
-      <section className="panel results-panel static-results-panel gen3egg-results-panel">
+      <section className="panel results-panel static-results-panel gen3egg-results-panel workspace-results">
         <div className="results-heading gen3egg-results-heading">
           <div className="panel-heading compact">
             <div>
@@ -1107,9 +1110,12 @@ export function Gen3EggPanel({
             </strong>
           </span>
         </div>
-        <div className="table-shell static-table-shell" ref={tableRef}>
+        <div
+          className="table-shell static-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {sortedResults.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyEgg")}</span>
             </div>

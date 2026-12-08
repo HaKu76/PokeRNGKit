@@ -332,7 +332,7 @@ export function Gen7WildTimePanel({
             />
           </label>
           <label className="field">
-            <span>Encounter</span>
+            <span>{t("gen8WildEncounter")}</span>
             <CandidateSelect
               disabled={running}
               label={t("gen7WildEncounter")}
@@ -345,7 +345,7 @@ export function Gen7WildTimePanel({
             />
           </label>
           <label className="field">
-            <span>Gender Ratio</span>
+            <span>{t("gen6EggGenderRatio")}</span>
             <CandidateSelect
               disabled={running}
               label={t("gen7WildGenderRatio")}
@@ -564,17 +564,17 @@ export function Gen7WildTimePanel({
         </div>
       </form>
       {error && <p className="error-text">{error}</p>}
-      <div className="results-table-wrap" ref={tableRef}>
+      <div className="results-table-wrap workspace-table-scroll" ref={tableRef}>
         <table>
           <thead>
             <tr>
               <th>{t("gen7TimeDate")}</th>
               <th>{t("gen7TimeInitialSeed")}</th>
               <th>{t("gen7StationaryFrame")}</th>
-              <th>Slot</th>
+              <th>{t("slot")}</th>
               <th>PID</th>
               <th>EC</th>
-              <th>IVs</th>
+              <th>{t("ivs")}</th>
               <th>{t("nature")}</th>
             </tr>
           </thead>
@@ -621,7 +621,9 @@ export function Gen7WildTimePanel({
         </table>
       </div>
       {!results.length && !running && (
-        <p className="empty-state">{t("emptyGen7Wild")}</p>
+        <p className="empty-state workspace-empty-state">
+          {t("emptyGen7Wild")}
+        </p>
       )}
     </section>
   );

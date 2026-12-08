@@ -908,7 +908,7 @@ export function Gen6StationaryPanel({
           <details className="gen6stationary-disclosure" open>
             <summary>{t("filters")}</summary>
             <fieldset
-              className="gen6stationary-filter-controls"
+              className="gen6stationary-filter-controls workspace-controls"
               disabled={filters.disabled || disabled}
             >
               <div className="gen6stationary-grid disclosure-content">
@@ -1132,11 +1132,11 @@ export function Gen6StationaryPanel({
           </div>
           {error && <div className="alert error">{error}</div>}
           <div
-            className="table-shell gen6stationary-table-shell"
+            className="table-shell gen6stationary-table-shell workspace-table-scroll"
             ref={tableRef}
           >
             {!results.length ? (
-              <div className="empty-state">
+              <div className="empty-state workspace-empty-state">
                 <strong>{t("emptyGen6Stationary")}</strong>
               </div>
             ) : (
@@ -1151,8 +1151,8 @@ export function Gen6StationaryPanel({
                       <span>{t("gen7TimeInitialSeed")}</span>
                     </>
                   )}
-                  <span>Frame</span>
-                  <span>Random</span>
+                  <span>{t("gen6IdFrame")}</span>
+                  <span>{t("gen8EventRandom")}</span>
                   <span>EC</span>
                   <span>PID</span>
                   {IV_LABELS.map((key) => (

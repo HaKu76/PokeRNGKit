@@ -353,9 +353,11 @@ export function Gen6DexNavPanel({
                     )
                   }
                 >
-                  <option value="grass">Grass</option>
-                  <option value="tall-grass">Tall Grass</option>
-                  <option value="surf">Surf</option>
+                  <option value="grass">{t("wildGrass")}</option>
+                  <option value="tall-grass">
+                    {t("controlTermTallGrass")}
+                  </option>
+                  <option value="surf">{t("controlTermSurf")}</option>
                 </Select>
               </label>
               <label className="field">
@@ -511,7 +513,10 @@ export function Gen6DexNavPanel({
             <h2>{t("gen6DexNavModule")}</h2>
             <span>{results.length.toLocaleString()}</span>
           </div>
-          <div className="gen6dexnav-results" ref={tableRef}>
+          <div
+            className="gen6dexnav-results workspace-table-scroll"
+            ref={tableRef}
+          >
             <div
               className="gen6dexnav-table"
               style={{ height: virtualizer.getTotalSize() + 42 }}

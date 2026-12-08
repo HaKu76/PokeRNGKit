@@ -555,7 +555,7 @@ export function Gen8EventPanel({
   };
 
   return (
-    <form className="gen8event-panel" onSubmit={run}>
+    <form className="gen8event-panel workspace-content-layout" onSubmit={run}>
       <section className="gen8event-profile-bar">
         <label className="gen8event-field">
           <span>{t("profile")}</span>
@@ -604,7 +604,7 @@ export function Gen8EventPanel({
         </dl>
       </section>
 
-      <div className="gen8event-control-row">
+      <div className="gen8event-control-row workspace-panel-row">
         <section className="gen8event-rng-section">
           <div className="gen8event-section-heading">
             <h2>{t("gen8EventRngInfo")}</h2>
@@ -1150,7 +1150,7 @@ export function Gen8EventPanel({
         </section>
       </div>
 
-      <section aria-busy={busy} className="gen8event-results">
+      <section aria-busy={busy} className="gen8event-results workspace-results">
         <div className="gen8event-results-toolbar">
           <div className="gen8event-status-group">
             <strong>{t("results")}</strong>
@@ -1203,7 +1203,10 @@ export function Gen8EventPanel({
             {t("limitReached")}
           </div>
         )}
-        <div className="gen8event-table-shell" ref={tableRef}>
+        <div
+          className="gen8event-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           <div
             aria-colcount={COLUMNS.length}
             aria-label={t("results")}
@@ -1254,7 +1257,7 @@ export function Gen8EventPanel({
             {sortedResults.length === 0 && (
               <div
                 aria-rowindex={2}
-                className="gen8event-empty-state"
+                className="gen8event-empty-state workspace-empty-state"
                 role="row"
               >
                 <span role="gridcell">

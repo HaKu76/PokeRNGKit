@@ -193,7 +193,10 @@ export function Gen6TinyIndexPanel({
 
   return (
     <div className="gen6tinyindex-workspace stacked-module-workspace">
-      <form className="gen6tinyindex-controls" onSubmit={run}>
+      <form
+        className="gen6tinyindex-controls workspace-controls workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel gen6tinyindex-panel">
           <div className="panel-heading">
             <div>
@@ -364,7 +367,7 @@ export function Gen6TinyIndexPanel({
             <div>
               <h2>{t("filters")}</h2>
             </div>
-            <span className="panel-note">Index / Tiny State</span>
+            <span className="panel-note">{t("controlTermIndexTinyState")}</span>
           </div>
           <div className="gen6tinyindex-filter-grid">
             <label className="field">
@@ -408,7 +411,7 @@ export function Gen6TinyIndexPanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel gen6tinyindex-results-panel">
+      <section className="panel results-panel gen6tinyindex-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -468,9 +471,15 @@ export function Gen6TinyIndexPanel({
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell gen6tinyindex-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen6tinyindex-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact" role="status">
+            <div
+              className="empty-state compact workspace-empty-state"
+              role="status"
+            >
               <span>
                 {error
                   ? t("invalidGen6TinyIndexInput")
@@ -485,8 +494,8 @@ export function Gen6TinyIndexPanel({
               <div className="table-header">
                 <span>{t("gen6TinyIndexDate")}</span>
                 <span>Seed</span>
-                <span>Index</span>
-                <span>Rand#</span>
+                <span>{t("gen6TinyHoneyIndex")}</span>
+                <span>{t("gen6IdRandom")}</span>
                 <span>{t("gen6TinyIndexState")}</span>
               </div>
               {rowVirtualizer.getVirtualItems().map((virtualRow) => {

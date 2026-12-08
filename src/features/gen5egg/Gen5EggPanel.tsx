@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -810,7 +811,7 @@ export function Gen5EggPanel({
           >
             {items.map((label, value) => (
               <option key={label} value={value}>
-                {label}
+                {translateControlLabel(t, label)}
               </option>
             ))}
           </Select>
@@ -918,7 +919,7 @@ export function Gen5EggPanel({
       </section>
 
       <div
-        aria-label="Gen 5 Eggs operation"
+        aria-label={t("controlTermGen5EggsOperation")}
         className="gen5egg-mode-tabs"
         role="tablist"
       >
@@ -946,7 +947,7 @@ export function Gen5EggPanel({
 
       <form
         aria-labelledby={`gen5egg-${mode}-tab`}
-        className="gen5egg-workspace"
+        className="gen5egg-workspace workspace-panel-row"
         id="gen5egg-workspace"
         onSubmit={run}
         role="tabpanel"
@@ -1023,7 +1024,7 @@ export function Gen5EggPanel({
             </label>
             {mode === "generator" && (
               <label className="gen5egg-field">
-                <span>Offset</span>
+                <span>{t("offset")}</span>
                 <input
                   disabled={busy}
                   inputMode="numeric"
@@ -1113,7 +1114,9 @@ export function Gen5EggPanel({
           </div>
           {!parentCombinationValid && (
             <div className="gen5egg-inline-alert" role="alert">
-              Gender of selected parents are not compatible for breeding
+              {t(
+                "controlTermGenderOfSelectedParentsAreNotCompatibleForBreeding",
+              )}
             </div>
           )}
         </section>
@@ -1278,7 +1281,7 @@ export function Gen5EggPanel({
         </section>
       </form>
 
-      <section aria-busy={busy} className="gen5egg-results">
+      <section aria-busy={busy} className="gen5egg-results workspace-results">
         <div className="gen5egg-results-toolbar">
           <div className="gen5egg-status-group">
             <strong>{t("results")}</strong>
@@ -1296,7 +1299,7 @@ export function Gen5EggPanel({
                 onClick={() => setAdvanceFinderExpanded(true)}
                 type="button"
               >
-                Advance Finder
+                {t("gen4AdvanceModule")}
               </button>
             )}
             {mode === "searcher" && (
@@ -1325,7 +1328,7 @@ export function Gen5EggPanel({
                 }}
                 type="button"
               >
-                Adjacent Seeds
+                {t("gen5AdjacentSeedsModule")}
               </button>
             )}
             <output>
@@ -1375,7 +1378,10 @@ export function Gen5EggPanel({
             {chinese ? "已达到结果上限" : "Result limit reached"}
           </div>
         )}
-        <div className="gen5egg-table-shell" ref={tableRef}>
+        <div
+          className="gen5egg-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           <div
             aria-colcount={columns.length}
             aria-label={t("results")}
@@ -1428,7 +1434,11 @@ export function Gen5EggPanel({
               ))}
             </div>
             {sortedResults.length === 0 && (
-              <div aria-rowindex={2} className="gen5egg-empty-state" role="row">
+              <div
+                aria-rowindex={2}
+                className="gen5egg-empty-state workspace-empty-state"
+                role="row"
+              >
                 <span role="gridcell">
                   {busy
                     ? chinese
@@ -1504,10 +1514,10 @@ export function Gen5EggPanel({
       </section>
       <FloatingToolPanel
         className="gen5egg-advance-finder"
-        closeLabel="Close Advance Finder"
+        closeLabel={t("controlTermCloseAdvanceFinder")}
         expanded={advanceFinderExpanded}
         id="gen5egg-advance-finder-panel"
-        label="Advance Finder"
+        label={t("gen4AdvanceModule")}
         onExpandedChange={setAdvanceFinderExpanded}
         tone="brand"
         triggerId="gen5egg-advance-finder-trigger"

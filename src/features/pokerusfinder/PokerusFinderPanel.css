@@ -1,0 +1,75 @@
+.pokerus-workspace {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--workspace-gap, 12px);
+}
+
+#root .main-content .pokerus-finder-control-grid {
+  display: contents;
+}
+
+.pokerus-workspace > .panel,
+.pokerus-finder-control-grid > .panel {
+  min-width: 0;
+  margin: 0;
+}
+
+.pokerus-finder-control-grid .field {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.pokerus-finder-control-grid .field small {
+  grid-column: 2;
+}
+
+.pokerus-finder-control-grid .advance-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container pokerngkit-content (min-width: 721px) {
+  #root .main-content .pokerus-workspace {
+    grid-template-columns: minmax(280px, 360px) minmax(220px, 1fr);
+  }
+
+  .pokerus-workspace > .workspace-results {
+    grid-column: 1 / -1;
+  }
+}
+
+@container pokerngkit-content (min-width: 1100px) {
+  #root .main-content .pokerus-workspace {
+    grid-template-columns: minmax(280px, 340px) minmax(220px, 260px) minmax(
+        0,
+        1fr
+      );
+  }
+
+  .pokerus-workspace > .workspace-results {
+    grid-column: auto;
+  }
+}
+
+@container pokerngkit-content (max-width: 1099px) {
+  #root
+    .main-content
+    .pokerus-workspace.workspace-inline-panels
+    > .workspace-results
+    .workspace-table-scroll {
+    height: 220px;
+    flex: 0 0 auto;
+  }
+}
+
+@container pokerngkit-content (max-width: 400px) {
+  .pokerus-finder-control-grid .field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pokerus-finder-control-grid .field small {
+    grid-column: auto;
+  }
+}

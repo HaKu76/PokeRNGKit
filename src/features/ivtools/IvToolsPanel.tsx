@@ -129,7 +129,7 @@ export function IvToolsPanel({
           role="tab"
           type="button"
         >
-          IV Range
+          {t("controlTermIVRange")}
         </button>
         <button
           aria-selected={tab === "template"}
@@ -138,7 +138,7 @@ export function IvToolsPanel({
           role="tab"
           type="button"
         >
-          IV Template
+          {t("controlTermIVTemplate")}
         </button>
       </div>
       {tab === "range" ? (
@@ -199,7 +199,7 @@ export function IvToolsPanel({
         <div className="iv-tools-body">
           <div className="iv-tools-template-layout">
             <div
-              aria-label="IV Template"
+              aria-label={t("controlTermIVTemplate")}
               className="iv-tools-template-list"
               role="listbox"
             >
@@ -223,13 +223,13 @@ export function IvToolsPanel({
             </div>
             <div className="iv-tools-template-editor">
               <label className="field">
-                <span>Template</span>
+                <span>{t("controlTermTemplate")}</span>
                 <input
                   onChange={(event) => {
                     setDraft(event.target.value);
                     setStatus("");
                   }}
-                  placeholder="Name = 1,2,3,4,5,6"
+                  placeholder={t("controlTermName123456")}
                   value={
                     draft ??
                     (selectedTemplate ? formatIvTemplate(selectedTemplate) : "")
@@ -243,7 +243,7 @@ export function IvToolsPanel({
                   type="button"
                 >
                   <Plus aria-hidden="true" size={16} />
-                  Add
+                  {t("controlTermAdd")}
                 </button>
                 <button
                   className="primary-action"
@@ -251,7 +251,7 @@ export function IvToolsPanel({
                   type="button"
                 >
                   <Save aria-hidden="true" size={16} />
-                  Save
+                  {t("tsvListSave")}
                 </button>
                 <button
                   className="secondary-action"
@@ -259,7 +259,7 @@ export function IvToolsPanel({
                   type="button"
                 >
                   <Trash2 aria-hidden="true" size={16} />
-                  Remove
+                  {t("ngcRemove")}
                 </button>
               </div>
               <div className="iv-tools-actions">
@@ -268,14 +268,14 @@ export function IvToolsPanel({
                   onClick={() => applyTemplate("male")}
                   type="button"
                 >
-                  Set as Male
+                  {t("controlTermSetAsMale")}
                 </button>
                 <button
                   className="secondary-action"
                   onClick={() => applyTemplate("female")}
                   type="button"
                 >
-                  Set as Female
+                  {t("controlTermSetAsFemale")}
                 </button>
               </div>
             </div>

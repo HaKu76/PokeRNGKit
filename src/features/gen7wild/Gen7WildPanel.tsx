@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Download, Play, Square, Trash2 } from "lucide-react";
@@ -1127,7 +1128,7 @@ export function Gen7WildPanel({
                 </div>
                 {IV_KEYS.map((label, index) => (
                   <label className="gen7wild-iv-row" key={label}>
-                    <span>{label}</span>
+                    <span>{translateControlLabel(t, label)}</span>
                     <input
                       inputMode="numeric"
                       maxLength={2}
@@ -1253,7 +1254,7 @@ export function Gen7WildPanel({
               {error}
             </p>
           )}
-          <div className="gen7wild-table" ref={tableRef}>
+          <div className="gen7wild-table workspace-table-scroll" ref={tableRef}>
             <div
               className="gen7wild-table-head workspace-table-heading workspace-sortable-heading"
               style={{ width: `${columns.length * 104}px` }}
@@ -1273,7 +1274,7 @@ export function Gen7WildPanel({
                   }
                   type="button"
                 >
-                  {column.label}
+                  {translateControlLabel(t, column.label)}
                   {sort.key === column.key
                     ? sort.direction === "asc"
                       ? " ↑"

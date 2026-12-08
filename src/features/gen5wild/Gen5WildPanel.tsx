@@ -912,7 +912,7 @@ export function Gen5WildPanel({
         {profile && (
           <dl className="gen5wild-profile-values">
             <div>
-              <dt>Game</dt>
+              <dt>{t("game")}</dt>
               <dd>{versionLabel(profile.version)}</dd>
             </div>
             <div>
@@ -941,7 +941,7 @@ export function Gen5WildPanel({
       </section>
 
       <div
-        aria-label="Gen 5 Wild operation"
+        aria-label={t("controlTermGen5WildOperation")}
         className="gen5wild-mode-tabs"
         role="tablist"
       >
@@ -965,7 +965,10 @@ export function Gen5WildPanel({
         ))}
       </div>
 
-      <form className="gen5wild-workspace" onSubmit={run}>
+      <form
+        className="gen5wild-workspace workspace-panel-row workspace-inline-panels"
+        onSubmit={run}
+      >
         <div className="gen5wild-controls">
           <section className="gen5wild-settings panel">
             <div className="panel-heading compact">
@@ -1372,7 +1375,7 @@ export function Gen5WildPanel({
               <div className="gen5wild-level-range">
                 <span>{labels.levels}</span>
                 <input
-                  aria-label="Level Min"
+                  aria-label={t("controlTermLevelMin")}
                   disabled={busy || (mode === "generator" && filtersDisabled)}
                   inputMode="numeric"
                   max={100}
@@ -1386,7 +1389,7 @@ export function Gen5WildPanel({
                 />
                 <span>–</span>
                 <input
-                  aria-label="Level Max"
+                  aria-label={t("controlTermLevelMax")}
                   disabled={busy || (mode === "generator" && filtersDisabled)}
                   inputMode="numeric"
                   max={100}
@@ -1450,7 +1453,10 @@ export function Gen5WildPanel({
           </div>
         </div>
 
-        <section aria-busy={busy} className="gen5wild-results panel">
+        <section
+          aria-busy={busy}
+          className="gen5wild-results panel workspace-results"
+        >
           <div className="gen5wild-results-heading">
             <div>
               <h2>{labels.results}</h2>
@@ -1470,7 +1476,7 @@ export function Gen5WildPanel({
                   onClick={() => setAdvanceFinderExpanded(true)}
                   type="button"
                 >
-                  Advance Finder
+                  {t("gen4AdvanceModule")}
                 </button>
               )}
               {mode === "searcher" && (
@@ -1495,7 +1501,7 @@ export function Gen5WildPanel({
                   }}
                   type="button"
                 >
-                  Adjacent Seeds
+                  {t("gen5AdjacentSeedsModule")}
                 </button>
               )}
               <strong>{results.length.toLocaleString()}</strong>
@@ -1511,10 +1517,13 @@ export function Gen5WildPanel({
           )}
           {summary?.resultLimitReached && (
             <div className="alert warning" role="status">
-              Result limit reached.
+              {t("controlTermResultLimitReached")}
             </div>
           )}
-          <div className="gen5wild-table-shell" ref={tableRef}>
+          <div
+            className="gen5wild-table-shell workspace-table-scroll"
+            ref={tableRef}
+          >
             <div
               aria-colcount={columns.length}
               aria-label={labels.results}
@@ -1571,7 +1580,7 @@ export function Gen5WildPanel({
               {sortedResults.length === 0 && (
                 <div
                   aria-rowindex={2}
-                  className="gen5wild-empty-state"
+                  className="gen5wild-empty-state workspace-empty-state"
                   role="row"
                 >
                   <span role="gridcell">
@@ -1652,10 +1661,10 @@ export function Gen5WildPanel({
 
       <FloatingToolPanel
         className="gen5wild-advance-finder"
-        closeLabel="Close Advance Finder"
+        closeLabel={t("controlTermCloseAdvanceFinder")}
         expanded={advanceFinderExpanded}
         id="gen5wild-advance-finder-panel"
-        label="Advance Finder"
+        label={t("gen4AdvanceModule")}
         onExpandedChange={setAdvanceFinderExpanded}
         tone="brand"
         triggerId="gen5wild-advance-finder-trigger"

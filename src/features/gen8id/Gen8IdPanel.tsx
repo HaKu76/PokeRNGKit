@@ -189,7 +189,7 @@ export function Gen8IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
 
   return (
     <>
-      <form className="gen8id-control-grid" onSubmit={run}>
+      <form className="gen8id-control-grid workspace-panel-row" onSubmit={run}>
         <section className="panel gen8id-rng-panel">
           <div className="panel-heading gen8id-panel-heading">
             <h2>{t("gen8IdRngInfo")}</h2>
@@ -332,7 +332,7 @@ export function Gen8IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
       <section
         aria-label={t("results")}
         aria-busy={calculating}
-        className="panel results-panel gen8id-results-panel"
+        className="panel results-panel gen8id-results-panel workspace-results"
       >
         <div className="results-heading gen8id-results-heading">
           <span aria-live="polite" className={`run-status ${status}`}>
@@ -385,9 +385,12 @@ export function Gen8IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell gen8id-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen8id-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact">
+            <div className="empty-state compact workspace-empty-state">
               <span>{t("emptyGen8Id")}</span>
             </div>
           ) : (
@@ -425,7 +428,7 @@ export function Gen8IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
             >
               <div aria-rowindex={1} className="table-header" role="row">
                 <span role="columnheader">{t("gen8IdAdvances")}</span>
-                <span role="columnheader">Display TID</span>
+                <span role="columnheader">{t("controlTermDisplayTID")}</span>
                 <span role="columnheader">TID</span>
                 <span role="columnheader">SID</span>
                 <span role="columnheader">TSV</span>

@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { PerfectIvFilterFields } from "../shared/PerfectIvFilterFields";
@@ -571,7 +572,7 @@ export function Gen8WildPanel({
         ? t("wasmMissing")
         : error;
   const leadOption = (value: string, label: string) => (
-    <option value={value}>{label}</option>
+    <option value={value}>{translateControlLabel(t, label)}</option>
   );
 
   return (
@@ -619,7 +620,7 @@ export function Gen8WildPanel({
           </div>
         </dl>
       </section>
-      <section className="gen8wild-control-grid">
+      <section className="gen8wild-control-grid workspace-panel-row">
         <fieldset className="gen8wild-rng-fieldset">
           <legend>{t("gen8WildRngInfo")}</legend>
           <label className="wide">
@@ -1161,7 +1162,7 @@ export function Gen8WildPanel({
       {summary?.resultLimitReached && (
         <div className="gen8wild-alert warning">{t("limitReached")}</div>
       )}
-      <section className="gen8wild-results">
+      <section className="gen8wild-results workspace-results">
         <header>
           <div>
             <strong>{t("results")}</strong>
@@ -1213,7 +1214,7 @@ export function Gen8WildPanel({
             {summary ? `${summary.elapsedMs.toFixed(0)} ms` : "-"}
           </span>
         </div>
-        <div className="gen8wild-table" ref={tableRef}>
+        <div className="gen8wild-table workspace-table-scroll" ref={tableRef}>
           <div
             className="gen8wild-table-inner"
             style={{
@@ -1235,7 +1236,9 @@ export function Gen8WildPanel({
               ))}
             </div>
             {sortedResults.length === 0 ? (
-              <div className="gen8wild-empty">{t("empty")}</div>
+              <div className="gen8wild-empty workspace-empty-state">
+                {t("empty")}
+              </div>
             ) : (
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const result = sortedResults[virtualRow.index];

@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Download, Play, Square, Trash2 } from "lucide-react";
@@ -845,12 +846,15 @@ export function Gen6EggPanel({
             </p>
           )}
         </section>
-        <section className="panel gen6egg-results">
+        <section className="panel gen6egg-results workspace-results">
           <div className="gen6egg-heading">
             <h2>{t("gen6EggResults")}</h2>
             <span>{results.length.toLocaleString()}</span>
           </div>
-          <div className="gen6egg-table-shell" ref={scrollRef}>
+          <div
+            className="gen6egg-table-shell workspace-table-scroll"
+            ref={scrollRef}
+          >
             <div
               className="gen6egg-table"
               style={{ height: virtualizer.getTotalSize() + 42 }}
@@ -871,7 +875,7 @@ export function Gen6EggPanel({
                   "PSV",
                   "PRV",
                 ].map((label) => (
-                  <span key={label}>{label}</span>
+                  <span key={label}>{translateControlLabel(t, label)}</span>
                 ))}
               </div>
               {virtualizer.getVirtualItems().map((item) => {
@@ -920,7 +924,7 @@ export function Gen6EggPanel({
               })}
             </div>
             {!results.length && (
-              <div className="gen6egg-empty">
+              <div className="gen6egg-empty workspace-empty-state">
                 {error ? t("invalidGen6EggInput") : t("emptyGen6Egg")}
               </div>
             )}

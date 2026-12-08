@@ -125,7 +125,7 @@
   min-width: 0;
   grid-template-columns: minmax(360px, 0.76fr) minmax(560px, 1.24fr);
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .gen5dreamradar-settings-column {

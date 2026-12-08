@@ -13,13 +13,13 @@
 .gen7event-controls,
 .gen7event-results {
   min-width: 0;
-  height: clamp(460px, calc(100dvh - 220px), 760px);
+  height: auto;
   min-height: 0;
   overflow: hidden;
 }
 
 #root .main-content .gen7event-panel .gen7event-controls {
-  overflow-y: auto;
+  overflow-y: visible;
   overscroll-behavior: contain;
 }
 

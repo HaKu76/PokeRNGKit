@@ -712,7 +712,7 @@ export function Gen7MainPanel({
           </div>
         </section>
 
-        <section className="panel gen7main-results">
+        <section className="panel gen7main-results workspace-results">
           <div className="gen7main-results-heading">
             <div>
               <span className="panel-index">03</span>
@@ -769,9 +769,12 @@ export function Gen7MainPanel({
           {mode !== "qr" && summary?.cancelled && (
             <div className="alert warning">{t("cancelled")}</div>
           )}
-          <div className="table-shell gen7main-table-shell" ref={tableRef}>
+          <div
+            className="table-shell gen7main-table-shell workspace-table-scroll"
+            ref={tableRef}
+          >
             {currentResultCount === 0 ? (
-              <div className="empty-state compact">
+              <div className="empty-state compact workspace-empty-state">
                 <span>{t("emptyGen7Main")}</span>
               </div>
             ) : (

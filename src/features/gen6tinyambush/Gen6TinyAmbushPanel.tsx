@@ -178,7 +178,10 @@ export function Gen6TinyAmbushPanel({
 
   return (
     <div className="gen6tinyambush-workspace stacked-module-workspace">
-      <form className="gen6tinyambush-controls" onSubmit={run}>
+      <form
+        className="gen6tinyambush-controls workspace-controls workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel gen6tinyambush-panel">
           <div className="panel-heading">
             <div>
@@ -328,7 +331,7 @@ export function Gen6TinyAmbushPanel({
             <div>
               <h2>{t("gen6TinyAmbushSettings")}</h2>
             </div>
-            <span className="panel-note">Victory Road</span>
+            <span className="panel-note">{t("controlTermVictoryRoad")}</span>
           </div>
           <label className="toggle-field">
             <input
@@ -382,7 +385,7 @@ export function Gen6TinyAmbushPanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel gen6tinyambush-results-panel">
+      <section className="panel results-panel gen6tinyambush-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -436,9 +439,12 @@ export function Gen6TinyAmbushPanel({
             {error}
           </div>
         )}
-        <div className="table-shell gen6tinyambush-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen6tinyambush-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact">
+            <div className="empty-state compact workspace-empty-state">
               <span>
                 {error
                   ? t("invalidGen6TinyAmbushInput")

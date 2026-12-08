@@ -140,7 +140,7 @@ export function Gen3SeedToTimePanel({
         </section>
       </form>
 
-      <section className="panel results-panel seed-to-time-results-panel">
+      <section className="panel results-panel seed-to-time-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <h2>{t("results")}</h2>
@@ -184,9 +184,9 @@ export function Gen3SeedToTimePanel({
               : error}
           </div>
         )}
-        <div className="table-shell seed-to-time-table-shell">
+        <div className="table-shell seed-to-time-table-shell workspace-table-scroll">
           {states.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptySeedToTime")}</span>
             </div>

@@ -468,3 +468,9 @@
     transition: none;
   }
 }
+
+@container pokerngkit-content (max-width: 860px) {
+  .researcher-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

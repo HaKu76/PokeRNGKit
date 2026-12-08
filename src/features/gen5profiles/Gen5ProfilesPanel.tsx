@@ -838,6 +838,7 @@ interface ManagerProps {
 }
 
 function Manager({ labels, controller, onEdit }: ManagerProps) {
+  const { t } = useTranslation();
   const chinese = labels.profileManager === "第五世代存档信息管理";
   const [draggedId, setDraggedId] = useState<string>();
   const [importError, setImportError] = useState("");
@@ -910,20 +911,20 @@ function Manager({ labels, controller, onEdit }: ManagerProps) {
             {labels.duplicate}
           </button>
           <button
-            aria-label="Move up"
+            aria-label={t("controlTermMoveUp")}
             className="gen5profiles-icon-button"
             disabled={locked || selectedIndex <= 0}
             onClick={() => {
               const profile = controller.selectedProfile;
               if (profile) persist(controller.moveProfile(profile.id, -1));
             }}
-            title="Move up"
+            title={t("controlTermMoveUp")}
             type="button"
           >
             ↑
           </button>
           <button
-            aria-label="Move down"
+            aria-label={t("controlTermMoveDown")}
             className="gen5profiles-icon-button"
             disabled={
               locked ||
@@ -934,7 +935,7 @@ function Manager({ labels, controller, onEdit }: ManagerProps) {
               const profile = controller.selectedProfile;
               if (profile) persist(controller.moveProfile(profile.id, 1));
             }}
-            title="Move down"
+            title={t("controlTermMoveDown")}
             type="button"
           >
             ↓

@@ -3189,7 +3189,7 @@ function App() {
             )}
 
             {activeModule === "id" ? (
-              <div className="gen3id-workspace">
+              <div className="gen3id-workspace workspace-panel-row workspace-inline-panels">
                 {idOperation === "searcher" && (
                   <Gen3IdSearcherPanel
                     onRunningChange={setIdSearcherRunning}
@@ -3486,7 +3486,7 @@ function App() {
                 </form>
 
                 <section
-                  className="panel results-panel gen3id-results-panel"
+                  className="panel results-panel gen3id-results-panel workspace-results"
                   hidden={idOperation !== "generator"}
                 >
                   <div className="results-heading">
@@ -3554,9 +3554,12 @@ function App() {
                       </strong>
                     </span>
                   </div>
-                  <div className="table-shell" ref={scrollRef}>
+                  <div
+                    className="table-shell workspace-table-scroll"
+                    ref={scrollRef}
+                  >
                     {sortedResults.length === 0 ? (
-                      <div className="empty-state">
+                      <div className="empty-state workspace-empty-state">
                         <span className="empty-cross">＋</span>
                         <span>{t("empty")}</span>
                       </div>

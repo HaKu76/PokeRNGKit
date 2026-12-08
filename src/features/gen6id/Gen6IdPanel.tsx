@@ -153,7 +153,10 @@ export function Gen6IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
 
   return (
     <div className="gen6id-workspace stacked-module-workspace">
-      <form className="gen6id-controls" onSubmit={run}>
+      <form
+        className="gen6id-controls workspace-controls workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel gen6id-panel">
           <div className="panel-heading">
             <div>
@@ -268,7 +271,7 @@ export function Gen6IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
             <div>
               <h2>{t("filters")}</h2>
             </div>
-            <span className="panel-note">IDFilters</span>
+            <span className="panel-note">{t("controlTermIDFilters")}</span>
           </div>
           <div
             className="gen6id-filter-mode"
@@ -301,7 +304,7 @@ export function Gen6IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
             <label className="field">
               <span>TSV</span>
               <textarea
-                aria-label="TSV list"
+                aria-label={t("controlTermTSVList")}
                 onChange={(event) => setTsvText(event.target.value)}
                 rows={6}
                 spellCheck={false}
@@ -339,7 +342,7 @@ export function Gen6IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
           </div>
         </section>
       </form>
-      <section className="panel results-panel gen6id-results-panel">
+      <section className="panel results-panel gen6id-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -399,9 +402,15 @@ export function Gen6IdPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell gen6id-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen6id-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact" role="status">
+            <div
+              className="empty-state compact workspace-empty-state"
+              role="status"
+            >
               <span>{error ? t("invalidGen6IdInput") : t("emptyGen6Id")}</span>
             </div>
           ) : (

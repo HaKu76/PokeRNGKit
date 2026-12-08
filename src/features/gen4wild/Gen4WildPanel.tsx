@@ -958,7 +958,7 @@ export function Gen4WildPanel({
         : operationTabs}
 
       <form
-        className="static-control-grid gen4wild-control-grid"
+        className="static-control-grid gen4wild-control-grid workspace-panel-row"
         onSubmit={run}
       >
         <section className="panel static-panel static-rng-panel gen4wild-rng-panel">
@@ -1669,7 +1669,7 @@ export function Gen4WildPanel({
         </section>
       </form>
 
-      <section className="panel results-panel static-results-panel gen4wild-results-panel">
+      <section className="panel results-panel static-results-panel gen4wild-results-panel workspace-results">
         <div className="results-heading gen4wild-results-heading">
           <div className="panel-heading compact">
             <div>
@@ -1725,9 +1725,12 @@ export function Gen4WildPanel({
             </strong>
           </span>
         </div>
-        <div className="table-shell static-table-shell" ref={tableRef}>
+        <div
+          className="table-shell static-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {sortedResults.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyGen4Wild")}</span>
             </div>

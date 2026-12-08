@@ -175,7 +175,7 @@
   grid-template-columns:
     minmax(236px, 0.7fr) minmax(520px, 1.55fr)
     minmax(340px, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 12px;
 }
 

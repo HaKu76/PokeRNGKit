@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -929,7 +930,7 @@ export function Gen7StationaryPanel({
                 </label>
                 {encounter.pelago && (
                   <label className="field">
-                    <span>Poke Pelago Shift</span>
+                    <span>{t("controlTermPokePelagoShift")}</span>
                     <input
                       disabled={status === "calculating"}
                       inputMode="numeric"
@@ -973,7 +974,7 @@ export function Gen7StationaryPanel({
                     }
                     type="checkbox"
                   />
-                  <span>Raining</span>
+                  <span>{t("gen7MainRaining")}</span>
                 </label>
                 {encounter.ultraWormhole && (
                   <label className="checkbox-field">
@@ -983,7 +984,7 @@ export function Gen7StationaryPanel({
                       onChange={(event) => setForcedShiny(event.target.checked)}
                       type="checkbox"
                     />
-                    <span>Forced Shiny</span>
+                    <span>{t("controlTermForcedShiny")}</span>
                   </label>
                 )}
               </div>
@@ -1088,7 +1089,7 @@ export function Gen7StationaryPanel({
                       }
                       type="checkbox"
                     />
-                    <span>3 Perfect IVs</span>
+                    <span>{t("controlTerm3PerfectIVs")}</span>
                   </label>
                   <label className="checkbox-field">
                     <input
@@ -1102,7 +1103,7 @@ export function Gen7StationaryPanel({
                       }
                       type="checkbox"
                     />
-                    <span>Always Synchronize</span>
+                    <span>{t("controlTermAlwaysSynchronize")}</span>
                   </label>
                   <label className="checkbox-field">
                     <input
@@ -1116,7 +1117,7 @@ export function Gen7StationaryPanel({
                       }
                       type="checkbox"
                     />
-                    <span>Shiny Lock</span>
+                    <span>{t("controlTermShinyLock")}</span>
                   </label>
                 </div>
               </details>
@@ -1129,7 +1130,7 @@ export function Gen7StationaryPanel({
           >
             <summary>{t("filters")}</summary>
             <fieldset
-              className="gen7stationary-filter-controls"
+              className="gen7stationary-filter-controls workspace-controls"
               disabled={filtersDisabled || status === "calculating"}
             >
               <div className="gen7stationary-field-grid disclosure-content">
@@ -1182,7 +1183,7 @@ export function Gen7StationaryPanel({
                   </Select>
                 </label>
                 <label className="field">
-                  <span>Blink</span>
+                  <span>{t("controlTermBlink")}</span>
                   <Select
                     onChange={(event) =>
                       setBlinkFilter(
@@ -1193,10 +1194,12 @@ export function Gen7StationaryPanel({
                   >
                     <option value="any">{t("any")}</option>
                     {encounter.npc === 0 && (
-                      <option value="blink">Blink Frame</option>
+                      <option value="blink">
+                        {t("controlTermBlinkFrame")}
+                      </option>
                     )}
                     {encounter.npc !== 0 && (
-                      <option value="safe">Safe Frame</option>
+                      <option value="safe">{t("controlTermSafeFrame")}</option>
                     )}
                   </Select>
                 </label>
@@ -1217,7 +1220,7 @@ export function Gen7StationaryPanel({
                   resetHint={t("checkListResetHint")}
                 />
                 <label className="field">
-                  <span>Perfect IV Value</span>
+                  <span>{t("perfectIvValue")}</span>
                   <input
                     inputMode="numeric"
                     max={31}
@@ -1230,7 +1233,7 @@ export function Gen7StationaryPanel({
                   />
                 </label>
                 <label className="field">
-                  <span>Perfect IV Count</span>
+                  <span>{t("perfectIvCount")}</span>
                   <input
                     inputMode="numeric"
                     max={6}
@@ -1370,11 +1373,11 @@ export function Gen7StationaryPanel({
             <div className="alert warning">{t("limitReached")}</div>
           )}
           <div
-            className="table-shell gen7stationary-table-shell"
+            className="table-shell gen7stationary-table-shell workspace-table-scroll"
             ref={tableRef}
           >
             {sortedResults.length === 0 ? (
-              <div className="empty-state compact">
+              <div className="empty-state compact workspace-empty-state">
                 <span>{t("emptyGen7Stationary")}</span>
               </div>
             ) : (
@@ -1402,7 +1405,7 @@ export function Gen7StationaryPanel({
                       onClick={() => toggleSort(column.key)}
                       type="button"
                     >
-                      {column.label}
+                      {translateControlLabel(t, column.label)}
                       {sort.key === column.key
                         ? sort.direction === "asc"
                           ? " +"

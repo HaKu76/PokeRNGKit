@@ -879,7 +879,7 @@ export function Gen5StaticPanel({
       </section>
 
       <div
-        aria-label="Static operation"
+        aria-label={t("controlTermStaticOperation")}
         className="gen5static-mode-tabs"
         role="tablist"
       >
@@ -907,7 +907,7 @@ export function Gen5StaticPanel({
 
       <form
         aria-labelledby={`gen5static-${mode}-tab`}
-        className="gen5static-workspace"
+        className="gen5static-workspace workspace-panel-row workspace-inline-panels"
         id="gen5static-workspace"
         onSubmit={run}
       >
@@ -1292,7 +1292,10 @@ export function Gen5StaticPanel({
           </div>
         </div>
 
-        <section aria-busy={busy} className="gen5static-results panel">
+        <section
+          aria-busy={busy}
+          className="gen5static-results panel workspace-results"
+        >
           <div className="gen5static-results-heading">
             <div>
               <h2>{labels.results}</h2>
@@ -1312,7 +1315,7 @@ export function Gen5StaticPanel({
                   onClick={() => setAdvanceFinderExpanded(true)}
                   type="button"
                 >
-                  Advance Finder
+                  {t("gen4AdvanceModule")}
                 </button>
               )}
               {mode === "searcher" && (
@@ -1341,7 +1344,7 @@ export function Gen5StaticPanel({
                   }}
                   type="button"
                 >
-                  Adjacent Seeds
+                  {t("gen5AdjacentSeedsModule")}
                 </button>
               )}
               <strong>{results.length.toLocaleString()}</strong>
@@ -1357,10 +1360,13 @@ export function Gen5StaticPanel({
           )}
           {summary?.resultLimitReached && (
             <div className="alert warning" role="status">
-              Result limit reached.
+              {t("controlTermResultLimitReached")}
             </div>
           )}
-          <div className="gen5static-table-shell" ref={tableRef}>
+          <div
+            className="gen5static-table-shell workspace-table-scroll"
+            ref={tableRef}
+          >
             <div
               aria-colcount={columns.length}
               aria-rowcount={results.length + 1}
@@ -1444,16 +1450,21 @@ export function Gen5StaticPanel({
                   </div>
                 );
               })}
+              {results.length === 0 && (
+                <div className="workspace-empty-state empty-state">
+                  {t("empty")}
+                </div>
+              )}
             </div>
           </div>
         </section>
       </form>
       <FloatingToolPanel
         className="gen5static-advance-finder"
-        closeLabel="Close Advance Finder"
+        closeLabel={t("controlTermCloseAdvanceFinder")}
         expanded={advanceFinderExpanded}
         id="gen5static-advance-finder-panel"
-        label="Advance Finder"
+        label={t("gen4AdvanceModule")}
         onExpandedChange={setAdvanceFinderExpanded}
         tone="brand"
         triggerId="gen5static-advance-finder-trigger"

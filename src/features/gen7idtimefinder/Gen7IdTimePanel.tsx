@@ -361,7 +361,7 @@ export function Gen7IdTimePanel({
               type="checkbox"
               onChange={(event) => setRegularExpression(event.target.checked)}
             />
-            <span>Regular Expression</span>
+            <span>{t("gen6IdRegularExpression")}</span>
           </label>
           <label>
             <input
@@ -410,9 +410,12 @@ export function Gen7IdTimePanel({
         </span>
         <span>{Math.round(progress.percent)}%</span>
       </div>
-      <div className="results-table-wrap gen7-id-time-results" ref={tableRef}>
+      <div
+        className="results-table-wrap gen7-id-time-results workspace-table-scroll"
+        ref={tableRef}
+      >
         {results.length === 0 ? (
-          <div className="empty-state compact">
+          <div className="empty-state compact workspace-empty-state">
             <span>{t("emptyGen7Id")}</span>
           </div>
         ) : (

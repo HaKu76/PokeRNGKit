@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Download, Play, Square, Trash2 } from "lucide-react";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -327,12 +328,15 @@ export function Gen6PokeRadarPanel({
             </p>
           )}
         </section>
-        <section className="panel gen6pokeradar-results">
+        <section className="panel gen6pokeradar-results workspace-results">
           <div className="gen6pokeradar-heading">
             <h2>{t("gen6PokeRadarResults")}</h2>
             <span>{results.length.toLocaleString()}</span>
           </div>
-          <div className="gen6pokeradar-scroll" ref={scrollRef}>
+          <div
+            className="gen6pokeradar-scroll workspace-table-scroll"
+            ref={scrollRef}
+          >
             <div
               className="gen6pokeradar-table"
               style={{ height: virtualizer.getTotalSize() + 42 }}
@@ -349,7 +353,7 @@ export function Gen6PokeRadarPanel({
                   "Patch 4",
                   "Empty",
                 ].map((label) => (
-                  <span key={label}>{label}</span>
+                  <span key={label}>{translateControlLabel(t, label)}</span>
                 ))}
               </div>
               {virtualizer.getVirtualItems().map((item) => {
@@ -374,7 +378,7 @@ export function Gen6PokeRadarPanel({
               })}
             </div>
             {!results.length && (
-              <div className="gen6pokeradar-empty">
+              <div className="gen6pokeradar-empty workspace-empty-state">
                 {error
                   ? t("invalidGen6PokeRadarInput")
                   : t("emptyGen6PokeRadar")}

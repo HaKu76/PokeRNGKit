@@ -654,7 +654,7 @@ export function Gen8EggPanel({
   );
 
   return (
-    <form className="gen8egg-panel" onSubmit={run}>
+    <form className="gen8egg-panel workspace-content-layout" onSubmit={run}>
       <section className="gen8egg-profile-bar">
         <label className="gen8egg-field">
           <span>{t("profile")}</span>
@@ -711,7 +711,7 @@ export function Gen8EggPanel({
         </dl>
       </section>
 
-      <div className="gen8egg-control-row">
+      <div className="gen8egg-control-row workspace-panel-row">
         <section className="gen8egg-rng-section">
           <div className="gen8egg-section-heading">
             <h2>{t("rngInfo")}</h2>
@@ -770,7 +770,7 @@ export function Gen8EggPanel({
               />
             </label>
             <label className="gen8egg-field">
-              <span>Offset</span>
+              <span>{t("offset")}</span>
               <input
                 disabled={busy}
                 inputMode="numeric"
@@ -1070,7 +1070,7 @@ export function Gen8EggPanel({
         </section>
       </div>
 
-      <section aria-busy={busy} className="gen8egg-results">
+      <section aria-busy={busy} className="gen8egg-results workspace-results">
         <div className="gen8egg-results-toolbar">
           <div className="gen8egg-status-group">
             <strong>{t("results")}</strong>
@@ -1126,7 +1126,10 @@ export function Gen8EggPanel({
             {t("limitReached")}
           </div>
         )}
-        <div className="gen8egg-table-shell" ref={tableRef}>
+        <div
+          className="gen8egg-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           <div
             aria-colcount={COLUMNS.length}
             aria-label={t("results")}
@@ -1175,7 +1178,11 @@ export function Gen8EggPanel({
               ))}
             </div>
             {sortedResults.length === 0 && (
-              <div aria-rowindex={2} className="gen8egg-empty-state" role="row">
+              <div
+                aria-rowindex={2}
+                className="gen8egg-empty-state workspace-empty-state"
+                role="row"
+              >
                 <span role="gridcell">
                   {busy ? t("calculating") : t("emptyGen8Egg")}
                 </span>

@@ -448,7 +448,7 @@ export function Gen4EventPanel({
         ))}
       </div>
 
-      <form className="gen4event-controls" onSubmit={run}>
+      <form className="gen4event-controls workspace-panel-row" onSubmit={run}>
         <section className="panel static-panel">
           <div className="panel-heading compact">
             <div>
@@ -666,7 +666,7 @@ export function Gen4EventPanel({
         </section>
       </form>
 
-      <section className="panel results-panel gen4event-results">
+      <section className="panel results-panel gen4event-results workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -712,9 +712,12 @@ export function Gen4EventPanel({
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell gen4event-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen4event-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {sortedResults.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("empty")}</span>
             </div>

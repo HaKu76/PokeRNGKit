@@ -100,12 +100,12 @@
 
 /* Explicit semantic opt-in: forms grow with real fields, not a viewport-sized
    empty box with its own scroll bar. Results retain their own scroll region. */
-#root .main-content[data-workspace-density] .panel.workspace-controls {
+#root .main-content[data-workspace-density] .workspace-controls {
   height: auto;
   min-height: 0;
   max-height: none;
   overflow: visible;
-  align-self: start;
+  align-self: auto;
 }
 
 #root .main-content[data-workspace-density] .stacked-module-workspace {
@@ -194,28 +194,92 @@
   line-height: 22px;
 }
 
-#root
-  .main-content[data-workspace-density]
-  .workspace-results:has(:is(.empty-state, .workspace-empty-state)) {
+/* Explicit panel rows share one bottom edge. Nested field grids keep their
+   own alignment; stacked forms still grow with their content. */
+#root .main-content .workspace-panel-row {
+  align-items: stretch;
+}
+
+#root .main-content .workspace-panel-row > :is(.panel, fieldset) {
+  align-self: stretch;
   height: auto;
-  min-height: 240px;
+  min-height: 0;
+  max-height: none;
+}
+
+#root .main-content .workspace-results {
+  height: auto;
+  min-height: 0;
+}
+
+/* The scroll wrapper, rather than a virtual table's absolute rows, owns height.
+   Empty results use the same compact region in every module. */
+#root .main-content .workspace-table-scroll {
+  height: clamp(220px, 42dvh, 440px);
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+}
+
+#root .main-content .workspace-results:has(.workspace-empty-state) {
+  height: auto;
+  min-height: 0;
+}
+
+#root .main-content .workspace-table-scroll:has(.workspace-empty-state) {
+  height: 180px;
+  min-height: 180px;
+  flex: 0 0 180px;
+}
+
+#root .main-content .workspace-results .workspace-empty-state {
+  height: auto;
+  min-height: 135px;
+}
+
+/* Inline results must not set a taller grid row than their adjacent forms.
+   Long result sets scroll within the row established by those forms. */
+#root .main-content .workspace-inline-panels > .workspace-results {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  height: auto;
+  min-height: 0;
+  max-height: none;
 }
 
 #root
-  .main-content[data-workspace-density]
-  .workspace-results
-  :is(.empty-state, .workspace-empty-state) {
-  height: auto;
-  min-height: 180px;
+  .main-content
+  .workspace-inline-panels
+  > .workspace-results
+  > :not(.workspace-table-scroll) {
+  flex: 0 0 auto;
 }
 
 #root
-  .main-content[data-workspace-density]
-  .workspace-results:has(:is(.empty-state, .workspace-empty-state))
-  > :last-child {
-  height: auto;
+  .main-content
+  .workspace-inline-panels
+  > .workspace-results
+  .workspace-table-scroll {
+  height: 0;
   min-height: 180px;
-  flex: 1 1 auto;
+  flex: 1 1 0;
+}
+
+@container pokerngkit-content (max-width: 1080px) {
+  #root
+    .main-content
+    .workspace-inline-panels
+    > .workspace-results
+    .workspace-table-scroll {
+    height: clamp(220px, 42dvh, 440px);
+    flex: 0 0 auto;
+  }
+}
+
+#root .main-content .workspace-content-layout {
+  height: auto;
+  grid-template-rows: auto auto auto;
 }
 
 #root .main-content[data-workspace-density] .alert {

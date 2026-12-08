@@ -37,7 +37,7 @@
 | 英文、日文控件名     | 上游对应源字符串与 `PokeFinder_ja.ts`                               |
 | vendored 文件完整性  | `third_party/pokefinder/UPSTREAM.md`                                |
 
-控件有上游简体中文翻译时必须逐字复用；没有翻译时保留英文源字符串。不要根据语义自行翻译、润色或统一术语。
+控件有上游简体中文翻译时必须逐字复用。2026-12-08 所有者授权补译其余文案并统一中文用词；补译先查 `docs/glossary.md` 与 `src/features/shared/controlLabels.ts`，复用 `src/i18n.ts` 词条。`Food Advances`、`Encounter Advances` 保留英文；缩写、Seed、Delay 和算法名保持既定写法。游戏专用含义有歧义时向所有者确认。
 
 从 [界面术语表](glossary.md) 查已核对的上下文、读法和保留的英文词条。以 PokeFinder v4.4.2 为核对基线，具体模块的移植来源以模块文档和 [上游记录](../third_party/pokefinder/UPSTREAM.md) 为准。
 

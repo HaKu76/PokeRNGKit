@@ -148,7 +148,10 @@ export function Gen4SeedFinderPanel({
           {t("gen4SeedFinderHgss")}
         </button>
       </div>
-      <form className="gen4-seed-finder-form" onSubmit={search}>
+      <form
+        className="gen4-seed-finder-form workspace-panel-row workspace-inline-panels"
+        onSubmit={search}
+      >
         <section className="panel input-panel">
           <div className="panel-heading">
             <div>
@@ -264,7 +267,7 @@ export function Gen4SeedFinderPanel({
             </button>
           </div>
         </section>
-        <section className="panel filter-panel gen4-seed-finder-results-panel">
+        <section className="panel filter-panel gen4-seed-finder-results-panel workspace-results">
           <div className="panel-heading">
             <div>
               <h2>{t("gen4SeedFinderModule")}</h2>
@@ -279,12 +282,14 @@ export function Gen4SeedFinderPanel({
             </p>
           )}
           <div
-            className="gen4-seed-finder-results"
+            className="gen4-seed-finder-results workspace-table-scroll"
             role="region"
             aria-live="polite"
           >
             {results.length === 0 ? (
-              <p className="empty-state">{t("emptyGen4SeedFinder")}</p>
+              <p className="empty-state workspace-empty-state">
+                {t("emptyGen4SeedFinder")}
+              </p>
             ) : (
               <table>
                 <thead>

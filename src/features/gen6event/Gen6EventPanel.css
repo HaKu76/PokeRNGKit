@@ -11,12 +11,12 @@
 .gen6event-controls,
 .gen6event-results {
   min-width: 0;
-  height: clamp(460px, calc(100dvh - 220px), 760px);
+  height: auto;
   min-height: 0;
   overflow: hidden;
 }
 #root .main-content .gen6event-panel .gen6event-controls {
-  overflow-y: auto;
+  overflow-y: visible;
   overscroll-behavior: contain;
 }
 .gen6event-heading,

@@ -711,7 +711,7 @@ export function Gen4EggPanel({
       </div>
 
       <form
-        className="static-control-grid gen3static-control-grid"
+        className="static-control-grid gen3static-control-grid workspace-panel-row"
         onSubmit={run}
       >
         <section className="panel static-panel static-rng-panel egg-rng-panel">
@@ -1094,7 +1094,7 @@ export function Gen4EggPanel({
         </section>
       </form>
 
-      <section className="panel results-panel static-results-panel">
+      <section className="panel results-panel static-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -1164,9 +1164,12 @@ export function Gen4EggPanel({
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell static-table-shell" ref={tableRef}>
+        <div
+          className="table-shell static-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {sortedResults.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyEgg")}</span>
             </div>

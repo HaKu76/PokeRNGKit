@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(360px, 440px) minmax(440px, 1fr);
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .gen4advance-observation-panel,

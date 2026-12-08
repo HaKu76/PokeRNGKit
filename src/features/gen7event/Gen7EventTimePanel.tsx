@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Download, FileUp, Play, Square, Trash2 } from "lucide-react";
@@ -550,8 +551,11 @@ export function Gen7EventTimePanel({
   return (
     <div className="gen7event-time-panel">
       <div className="gen7event-time-workspace stacked-module-workspace">
-        <form className="gen7event-time-controls" onSubmit={run}>
-          <div className="gen7event-time-parameter-grid">
+        <form
+          className="gen7event-time-controls workspace-controls"
+          onSubmit={run}
+        >
+          <div className="gen7event-time-parameter-grid workspace-panel-row">
             <section className="panel gen7event-time-column">
               <div className="gen7event-time-column-heading">
                 <h2>{t("rngInfo")}</h2>
@@ -719,7 +723,7 @@ export function Gen7EventTimePanel({
                     />
                   </label>
                   <label className="field">
-                    <span>Profile TID</span>
+                    <span>{t("controlTermProfileTID")}</span>
                     <input
                       disabled={eventDisabled}
                       max={65535}
@@ -732,7 +736,7 @@ export function Gen7EventTimePanel({
                     />
                   </label>
                   <label className="field">
-                    <span>Profile SID</span>
+                    <span>{t("controlTermProfileSID")}</span>
                     <input
                       disabled={eventDisabled}
                       max={65535}
@@ -1065,7 +1069,7 @@ export function Gen7EventTimePanel({
             </button>
           </div>
         </form>
-        <section className="panel gen7event-time-results">
+        <section className="panel gen7event-time-results workspace-results">
           <div className="gen7event-time-results-heading">
             <div>
               <h2>{t("results")}</h2>
@@ -1116,11 +1120,11 @@ export function Gen7EventTimePanel({
             <div className="alert warning">{t("limitReached")}</div>
           )}
           <div
-            className="table-shell gen7event-time-table-shell"
+            className="table-shell gen7event-time-table-shell workspace-table-scroll"
             ref={tableRef}
           >
             {!sortedResults.length ? (
-              <div className="empty-state">
+              <div className="empty-state workspace-empty-state">
                 <strong>{t("emptyGen7Event")}</strong>
               </div>
             ) : (
@@ -1138,7 +1142,7 @@ export function Gen7EventTimePanel({
                       onClick={() => toggleSort(column.key)}
                       type="button"
                     >
-                      {column.label}
+                      {translateControlLabel(t, column.label)}
                       {sort.key === column.key
                         ? sort.direction === "asc"
                           ? " ^"

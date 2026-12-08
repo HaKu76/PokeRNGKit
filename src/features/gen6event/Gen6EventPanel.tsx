@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Download, FolderOpen, Play, Square, Trash2 } from "lucide-react";
@@ -468,8 +469,12 @@ export function Gen6EventPanel({
                   >
                     <option value="x">X</option>
                     <option value="y">Y</option>
-                    <option value="omega-ruby">Omega Ruby</option>
-                    <option value="alpha-sapphire">Alpha Sapphire</option>
+                    <option value="omega-ruby">
+                      {t("controlTermOmegaRuby")}
+                    </option>
+                    <option value="alpha-sapphire">
+                      {t("controlTermAlphaSapphire")}
+                    </option>
                   </Select>
                 </label>
               )}
@@ -873,7 +878,7 @@ export function Gen6EventPanel({
                           setFixedIv(index, event.target.checked ? 0 : -1)
                         }
                       />
-                      <span>{label}</span>
+                      <span>{translateControlLabel(t, label)}</span>
                     </span>
                     <input
                       disabled={
@@ -901,7 +906,7 @@ export function Gen6EventPanel({
           <details className="gen6event-disclosure" open>
             <summary>{t("filters")}</summary>
             <fieldset
-              className="gen6event-filter-controls"
+              className="gen6event-filter-controls workspace-controls"
               disabled={filters.disabled || status === "calculating"}
             >
               <div className="gen6event-grid disclosure-content">
@@ -1023,7 +1028,7 @@ export function Gen6EventPanel({
                 </div>
                 {IV_LABELS.map((label, index) => (
                   <div className="gen6event-iv-row" key={label}>
-                    <span>{label}</span>
+                    <span>{translateControlLabel(t, label)}</span>
                     <input
                       inputMode="numeric"
                       max={31}
@@ -1214,9 +1219,12 @@ export function Gen6EventPanel({
           {summary?.resultLimitReached && (
             <div className="alert warning">{t("limitReached")}</div>
           )}
-          <div className="table-shell gen6event-table-shell" ref={tableRef}>
+          <div
+            className="table-shell gen6event-table-shell workspace-table-scroll"
+            ref={tableRef}
+          >
             {!results.length ? (
-              <div className="empty-state">
+              <div className="empty-state workspace-empty-state">
                 <strong>{t("emptyGen6Event")}</strong>
               </div>
             ) : (
@@ -1246,7 +1254,7 @@ export function Gen6EventPanel({
                     "PSV",
                     "PRV",
                   ].map((label) => (
-                    <span key={label}>{label}</span>
+                    <span key={label}>{translateControlLabel(t, label)}</span>
                   ))}
                 </div>
                 {virtualizer.getVirtualItems().map((virtualRow) => {

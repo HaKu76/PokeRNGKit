@@ -272,7 +272,10 @@ export function Gen6TinyTimelinePanel({
       : t("gen6TinyTimelineEncounterRate");
   return (
     <div className="gen6tinytimeline-workspace stacked-module-workspace">
-      <form className="gen6tinytimeline-controls" onSubmit={run}>
+      <form
+        className="gen6tinytimeline-controls workspace-controls"
+        onSubmit={run}
+      >
         <section className="panel gen6tinytimeline-panel">
           <div className="panel-heading">
             <div>
@@ -583,7 +586,7 @@ export function Gen6TinyTimelinePanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel gen6tinytimeline-results-panel">
+      <section className="panel results-panel gen6tinytimeline-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -641,11 +644,14 @@ export function Gen6TinyTimelinePanel({
           </div>
         )}
         <div
-          className="table-shell gen6tinytimeline-table-shell"
+          className="table-shell gen6tinytimeline-table-shell workspace-table-scroll"
           ref={tableRef}
         >
           {results.length === 0 ? (
-            <div className="empty-state compact" role="status">
+            <div
+              className="empty-state compact workspace-empty-state"
+              role="status"
+            >
               <span>
                 {error
                   ? t("invalidGen6TinyTimelineInput")
@@ -658,19 +664,19 @@ export function Gen6TinyTimelinePanel({
               style={{ height: `${rowVirtualizer.getTotalSize() + 40}px` }}
             >
               <div className="table-header">
-                <span>Frame</span>
-                <span>Index</span>
-                <span>Hit</span>
-                <span>Rand#</span>
-                <span>Sync</span>
-                <span>Enctr?</span>
-                <span>Slot</span>
-                <span>Flute</span>
-                <span>Item</span>
+                <span>{t("gen6IdFrame")}</span>
+                <span>{t("gen6TinyHoneyIndex")}</span>
+                <span>{t("controlTermHit")}</span>
+                <span>{t("gen6IdRandom")}</span>
+                <span>{t("gen6TinyHoneySync")}</span>
+                <span>{t("controlTermEnctr")}</span>
+                <span>{t("slot")}</span>
+                <span>{t("gen6WildFlute")}</span>
+                <span>{t("eggItem")}</span>
                 <span>HA</span>
                 <span>BGM</span>
-                <span>Tiny State</span>
-                <span>Real Time</span>
+                <span>{t("gen6TinyIndexState")}</span>
+                <span>{t("gen7FestivalPlazaTime")}</span>
               </div>
               {rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const result = results[virtualRow.index];

@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -220,16 +221,19 @@ export function Gen4AdvancePanel({
   const canJump = Boolean(onJump || !sourceRows?.[mode]);
 
   return (
-    <form className="gen4advance-workspace" onSubmit={run}>
+    <form
+      className="gen4advance-workspace workspace-panel-row workspace-inline-panels"
+      onSubmit={run}
+    >
       <section className="panel gen4advance-observation-panel">
         {showHeading && (
           <div className="panel-heading compact">
-            <h2>Advance Finder</h2>
+            <h2>{t("gen4AdvanceModule")}</h2>
             <span className="panel-note">PokeFinder / AdvanceSearcher</span>
           </div>
         )}
         <div
-          aria-label="Advance Finder"
+          aria-label={t("gen4AdvanceModule")}
           className="operation-tabs gen4advance-tabs"
           role="tablist"
         >
@@ -241,7 +245,7 @@ export function Gen4AdvancePanel({
               role="tab"
               type="button"
             >
-              Calls
+              {t("calls")}
             </button>
           )}
           <button
@@ -261,7 +265,7 @@ export function Gen4AdvancePanel({
               role="tab"
               type="button"
             >
-              Needles
+              {t("controlTermNeedles")}
             </button>
           )}
         </div>
@@ -297,7 +301,7 @@ export function Gen4AdvancePanel({
               onClick={() => changeTokens(tokens.concat(token))}
               type="button"
             >
-              {label}
+              {translateControlLabel(t, label)}
             </button>
           ))}
         </div>
@@ -346,7 +350,7 @@ export function Gen4AdvancePanel({
         </div>
       </section>
 
-      <section className="panel results-panel gen4advance-results-panel">
+      <section className="panel results-panel gen4advance-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <h2>{copy.results}</h2>
@@ -393,9 +397,9 @@ export function Gen4AdvancePanel({
         )}
         {error && <div className="alert error">{error}</div>}
 
-        <div className="table-shell gen4advance-table-shell">
+        <div className="table-shell gen4advance-table-shell workspace-table-scroll">
           {displayMatches.length === 0 ? (
-            <div className="empty-state compact" />
+            <div className="empty-state compact workspace-empty-state" />
           ) : (
             <table className="gen4advance-table" role="grid">
               <thead>
@@ -436,7 +440,7 @@ export function Gen4AdvancePanel({
             onClick={jump}
             type="button"
           >
-            Jump to Advance
+            {t("controlTermJumpToAdvance")}
           </button>
         </div>
       </section>

@@ -103,12 +103,12 @@
 
   .gen6tinytimeline-controls,
   .gen6tinytimeline-results-panel {
-    height: clamp(460px, calc(100dvh - 220px), 760px);
+    height: auto;
     min-height: 0;
   }
 
   .gen6tinytimeline-controls {
-    overflow-y: auto;
+    overflow-y: visible;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
   }

@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -489,8 +490,12 @@ export function Gen6WildPanel({
                 >
                   <option value="x">X</option>
                   <option value="y">Y</option>
-                  <option value="omega-ruby">Omega Ruby</option>
-                  <option value="alpha-sapphire">Alpha Sapphire</option>
+                  <option value="omega-ruby">
+                    {t("controlTermOmegaRuby")}
+                  </option>
+                  <option value="alpha-sapphire">
+                    {t("controlTermAlphaSapphire")}
+                  </option>
                 </Select>
               </label>
               <label className="field">
@@ -922,7 +927,7 @@ export function Gen6WildPanel({
             <div className="gen6wild-iv-grid">
               {IV_LABELS.map((label, index) => (
                 <label className="field" key={label}>
-                  <span>{label}</span>
+                  <span>{translateControlLabel(t, label)}</span>
                   <div>
                     <input
                       inputMode="numeric"
@@ -1006,7 +1011,10 @@ export function Gen6WildPanel({
             </div>
             <span>{results.length.toLocaleString()}</span>
           </header>
-          <div className="gen6wild-results" ref={tableRef}>
+          <div
+            className="gen6wild-results workspace-table-scroll"
+            ref={tableRef}
+          >
             <div
               className="gen6wild-table"
               style={{
@@ -1024,7 +1032,7 @@ export function Gen6WildPanel({
                     onClick={() => toggleSort(key)}
                     type="button"
                   >
-                    {label}
+                    {translateControlLabel(t, label)}
                     {sort.key === key
                       ? sort.direction === "asc"
                         ? " ↑"

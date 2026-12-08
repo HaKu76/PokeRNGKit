@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -1120,7 +1121,7 @@ export function Gen7EventPanel({
           <details className="gen7event-disclosure" open>
             <summary>{t("filters")}</summary>
             <fieldset
-              className="gen7event-filter-controls"
+              className="gen7event-filter-controls workspace-controls"
               disabled={filtersDisabled || status === "calculating"}
             >
               <div className="gen7event-field-grid disclosure-content">
@@ -1171,7 +1172,7 @@ export function Gen7EventPanel({
                   </Select>
                 </label>
                 <label className="field">
-                  <span>Blink</span>
+                  <span>{t("controlTermBlink")}</span>
                   <Select
                     onChange={(event) =>
                       setBlinkFilter(event.target.value as Gen7EventBlinkFilter)
@@ -1180,10 +1181,12 @@ export function Gen7EventPanel({
                   >
                     <option value="any">{t("any")}</option>
                     {parseGen7EventDecimal(npc) === 0 && (
-                      <option value="blink">Blink Frame</option>
+                      <option value="blink">
+                        {t("controlTermBlinkFrame")}
+                      </option>
                     )}
                     {parseGen7EventDecimal(npc) !== 0 && (
-                      <option value="safe">Safe Frame</option>
+                      <option value="safe">{t("controlTermSafeFrame")}</option>
                     )}
                   </Select>
                 </label>
@@ -1204,7 +1207,7 @@ export function Gen7EventPanel({
                   resetHint={t("checkListResetHint")}
                 />
                 <label className="field">
-                  <span>Perfect IV Value</span>
+                  <span>{t("perfectIvValue")}</span>
                   <input
                     inputMode="numeric"
                     max={31}
@@ -1217,7 +1220,7 @@ export function Gen7EventPanel({
                   />
                 </label>
                 <label className="field">
-                  <span>Perfect IV Count</span>
+                  <span>{t("perfectIvCount")}</span>
                   <input
                     inputMode="numeric"
                     max={6}
@@ -1349,9 +1352,12 @@ export function Gen7EventPanel({
           {summary?.resultLimitReached && (
             <div className="alert warning">{t("limitReached")}</div>
           )}
-          <div className="table-shell gen7event-table-shell" ref={tableRef}>
+          <div
+            className="table-shell gen7event-table-shell workspace-table-scroll"
+            ref={tableRef}
+          >
             {sortedResults.length === 0 ? (
-              <div className="empty-state">
+              <div className="empty-state workspace-empty-state">
                 <strong>{t("emptyGen7Event")}</strong>
               </div>
             ) : (
@@ -1369,7 +1375,7 @@ export function Gen7EventPanel({
                       onClick={() => toggleSort(column.key)}
                       type="button"
                     >
-                      {column.label}
+                      {translateControlLabel(t, column.label)}
                       {sort.key === column.key
                         ? sort.direction === "asc"
                           ? " ^"

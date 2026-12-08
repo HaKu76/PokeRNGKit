@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Download, Play, Square, Trash2 } from "lucide-react";
 import {
@@ -268,7 +269,7 @@ export function Gen6MainSeedPanel({
 
   return (
     <div className="gen6mainseed-workspace stacked-module-workspace">
-      <form className="gen6mainseed-controls" onSubmit={run}>
+      <form className="gen6mainseed-controls workspace-controls" onSubmit={run}>
         <section className="panel gen6mainseed-panel">
           <div className="panel-heading">
             <div>
@@ -294,7 +295,7 @@ export function Gen6MainSeedPanel({
                   onChange={() => setMode(value)}
                   type="radio"
                 />
-                <span>{label}</span>
+                <span>{translateControlLabel(t, label)}</span>
               </label>
             ))}
           </div>
@@ -404,7 +405,7 @@ export function Gen6MainSeedPanel({
                 </label>
                 {frameFields.map(([label, value, minimum, maximum], index) => (
                   <label className="field" key={`${label}-${index}`}>
-                    <span>{label}</span>
+                    <span>{translateControlLabel(t, label)}</span>
                     <input
                       inputMode="numeric"
                       max={maximum}
@@ -427,10 +428,10 @@ export function Gen6MainSeedPanel({
                   </label>
                 ))}
                 <label className="field gen6mainseed-nature-field">
-                  <span>Nature</span>
+                  <span>{t("nature")}</span>
                   <AutoCompleteComboBox
                     inputValue={natureText}
-                    label="Nature"
+                    label={t("nature")}
                     onInputChange={setNatureText}
                     onValueChange={setNature}
                     options={natureOptions}
@@ -462,7 +463,7 @@ export function Gen6MainSeedPanel({
         </section>
       </form>
 
-      <section className="panel results-panel gen6mainseed-results-panel">
+      <section className="panel results-panel gen6mainseed-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -518,9 +519,15 @@ export function Gen6MainSeedPanel({
             {error}
           </div>
         )}
-        <div className="table-shell gen6mainseed-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen6mainseed-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact" role="status">
+            <div
+              className="empty-state compact workspace-empty-state"
+              role="status"
+            >
               <span>
                 {error ? t("invalidGen6MainSeedInput") : t("emptyGen6MainSeed")}
               </span>

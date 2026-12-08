@@ -896,7 +896,7 @@ function ProfileCalibrator({
         <div className="threedsprofiles-calibrator-results">
           <div className="threedsprofiles-calibrator-result-heading">
             <span>Tick</span>
-            <span>Offset</span>
+            <span>{t("offset")}</span>
             <span />
           </div>
           {results.map((result, index) => (
@@ -1049,27 +1049,27 @@ export function ThreeDsProfilesPanel({
                 role="toolbar"
               >
                 <button
-                  aria-label="Add"
+                  aria-label={t("controlTermAdd")}
                   className="threedsprofiles-icon-button primary"
                   disabled={locked}
                   onClick={() => setEditor({})}
-                  title="Add"
+                  title={t("controlTermAdd")}
                   type="button"
                 >
                   <Plus aria-hidden="true" size={18} />
                 </button>
                 <button
-                  aria-label="Edit"
+                  aria-label={t("controlTermEdit")}
                   className="threedsprofiles-icon-button"
                   disabled={locked || !selected}
                   onClick={() => selected && setEditor({ original: selected })}
-                  title="Edit"
+                  title={t("controlTermEdit")}
                   type="button"
                 >
                   <Pencil aria-hidden="true" size={17} />
                 </button>
                 <button
-                  aria-label="Remove"
+                  aria-label={t("ngcRemove")}
                   className="threedsprofiles-icon-button danger"
                   disabled={locked || !selected}
                   onClick={() => {
@@ -1080,7 +1080,7 @@ export function ThreeDsProfilesPanel({
                       persist(controller.deleteProfile(selected));
                     }
                   }}
-                  title="Remove"
+                  title={t("ngcRemove")}
                   type="button"
                 >
                   <Trash2 aria-hidden="true" size={17} />
@@ -1090,19 +1090,19 @@ export function ThreeDsProfilesPanel({
                   className="threedsprofiles-toolbar-divider"
                 />
                 <button
-                  aria-label="Move up"
+                  aria-label={t("controlTermMoveUp")}
                   className="threedsprofiles-icon-button"
                   disabled={locked || selectedIndex <= 0}
                   onClick={() =>
                     selected && persist(controller.moveProfile(selected.id, -1))
                   }
-                  title="Move up"
+                  title={t("controlTermMoveUp")}
                   type="button"
                 >
                   <ArrowUp aria-hidden="true" size={18} />
                 </button>
                 <button
-                  aria-label="Move down"
+                  aria-label={t("controlTermMoveDown")}
                   className="threedsprofiles-icon-button"
                   disabled={
                     locked ||
@@ -1112,7 +1112,7 @@ export function ThreeDsProfilesPanel({
                   onClick={() =>
                     selected && persist(controller.moveProfile(selected.id, 1))
                   }
-                  title="Move down"
+                  title={t("controlTermMoveDown")}
                   type="button"
                 >
                   <ArrowDown aria-hidden="true" size={18} />
@@ -1188,15 +1188,15 @@ export function ThreeDsProfilesPanel({
                     <thead>
                       <tr>
                         <th>{t("threeDsProfilesDescription")}</th>
-                        <th>Game</th>
+                        <th>{t("game")}</th>
                         <th>TSV</th>
                         <th>TRV</th>
                         <th>{t("threeDsProfilesSaveVariable")}</th>
                         <th>{t("threeDsProfilesTimeVariable")}</th>
                         <th>{t("threeDsProfilesTimeTick")}</th>
                         <th>{t("threeDsProfilesTimeOffset")}</th>
-                        <th>Shiny Charm?</th>
-                        <th>Egg Seeds</th>
+                        <th>{t("controlTermShinyCharm")}</th>
+                        <th>{t("threeDsProfilesEggSeeds")}</th>
                       </tr>
                     </thead>
                     <tbody>

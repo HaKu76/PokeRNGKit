@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -853,7 +854,7 @@ export function Gen5HiddenGrottoPanel({
         {profile && (
           <dl className="gen5hiddengrotto-profile-values">
             <div>
-              <dt>Version</dt>
+              <dt>{t("profileVersion")}</dt>
               <dd>{versionLabel(profile.version)}</dd>
             </div>
             <div>
@@ -915,7 +916,7 @@ export function Gen5HiddenGrottoPanel({
           ))}
         </div>
         <div
-          aria-label="Operation"
+          aria-label={t("controlTermOperation")}
           className="gen5hiddengrotto-tabs secondary"
           role="tablist"
         >
@@ -948,7 +949,10 @@ export function Gen5HiddenGrottoPanel({
         </div>
       </div>
 
-      <form className="gen5hiddengrotto-workspace" onSubmit={run}>
+      <form
+        className="gen5hiddengrotto-workspace workspace-panel-row workspace-inline-panels"
+        onSubmit={run}
+      >
         <div className="gen5hiddengrotto-controls">
           <section className="gen5hiddengrotto-settings panel">
             <h2>{labels.rngInfo}</h2>
@@ -1069,10 +1073,10 @@ export function Gen5HiddenGrottoPanel({
                       value={grottoPower}
                     >
                       <option value="none">{labels.none}</option>
-                      <option value="level1">Level 1</option>
-                      <option value="level2">Level 2</option>
-                      <option value="level3">Level 3</option>
-                      <option value="levelS">Level S</option>
+                      <option value="level1">{t("controlTermLevel1")}</option>
+                      <option value="level2">{t("controlTermLevel2")}</option>
+                      <option value="level3">{t("controlTermLevel3")}</option>
+                      <option value="levelS">{t("controlTermLevelS")}</option>
                     </Select>
                   </label>
                   <label className="field">
@@ -1254,7 +1258,7 @@ export function Gen5HiddenGrottoPanel({
             {workflow === "pokemon" && mode === "searcher" && (
               <div className="gen5hiddengrotto-cache-section">
                 <label className="gen5hiddengrotto-file-field">
-                  <span>IV Cache</span>
+                  <span>{t("controlTermIVCache")}</span>
                   <input
                     accept=".ivcache"
                     disabled={busy}
@@ -1264,7 +1268,7 @@ export function Gen5HiddenGrottoPanel({
                   <output>{ivCache?.name ?? profile?.ivCacheName ?? ""}</output>
                 </label>
                 <label className="gen5hiddengrotto-file-field">
-                  <span>SHA1 Cache</span>
+                  <span>{t("controlTermSHA1Cache")}</span>
                   <input
                     accept=".sha1cache"
                     disabled={busy}
@@ -1310,7 +1314,7 @@ export function Gen5HiddenGrottoPanel({
               <div className="gen5hiddengrotto-iv-range">
                 {IV_LABELS.map((label, index) => (
                   <div key={label}>
-                    <span>{label}</span>
+                    <span>{translateControlLabel(t, label)}</span>
                     <input
                       aria-label={`${label} Min`}
                       disabled={busy || filtersAreDisabled}
@@ -1369,7 +1373,7 @@ export function Gen5HiddenGrottoPanel({
                   <span>{labels.levels}</span>
                   <div className="gen5hiddengrotto-level-range">
                     <input
-                      aria-label="Level Min"
+                      aria-label={t("controlTermLevelMin")}
                       disabled={busy || filtersAreDisabled}
                       inputMode="numeric"
                       max={pokemonSlot.maxLevel}
@@ -1387,7 +1391,7 @@ export function Gen5HiddenGrottoPanel({
                     />
                     <span>–</span>
                     <input
-                      aria-label="Level Max"
+                      aria-label={t("controlTermLevelMax")}
                       disabled={busy || filtersAreDisabled}
                       inputMode="numeric"
                       max={pokemonSlot.maxLevel}
@@ -1432,7 +1436,10 @@ export function Gen5HiddenGrottoPanel({
           </div>
         </div>
 
-        <section aria-busy={busy} className="gen5hiddengrotto-results panel">
+        <section
+          aria-busy={busy}
+          className="gen5hiddengrotto-results panel workspace-results"
+        >
           <div className="gen5hiddengrotto-results-heading">
             <div>
               <h2>{t("results")}</h2>
@@ -1452,7 +1459,7 @@ export function Gen5HiddenGrottoPanel({
                   onClick={() => setAdvanceFinderExpanded(true)}
                   type="button"
                 >
-                  Advance Finder
+                  {t("gen4AdvanceModule")}
                 </button>
               )}
               {operation === "pokemon-searcher" && (
@@ -1480,7 +1487,7 @@ export function Gen5HiddenGrottoPanel({
                   }}
                   type="button"
                 >
-                  Adjacent Seeds
+                  {t("gen5AdjacentSeedsModule")}
                 </button>
               )}
               <strong>{results.length.toLocaleString()}</strong>
@@ -1500,9 +1507,14 @@ export function Gen5HiddenGrottoPanel({
             </div>
           )}
           {results.length === 0 && !busy && !error ? (
-            <div className="gen5hiddengrotto-empty">{labels.emptyResults}</div>
+            <div className="gen5hiddengrotto-empty workspace-empty-state">
+              {labels.emptyResults}
+            </div>
           ) : (
-            <div className="gen5hiddengrotto-table-shell" ref={tableRef}>
+            <div
+              className="gen5hiddengrotto-table-shell workspace-table-scroll"
+              ref={tableRef}
+            >
               <div
                 aria-colcount={columns.length}
                 aria-rowcount={sortedResults.length + 1}
@@ -1544,7 +1556,7 @@ export function Gen5HiddenGrottoPanel({
                         }
                         type="button"
                       >
-                        {column.label}
+                        {translateControlLabel(t, column.label)}
                         {sort.key === column.key
                           ? sort.direction === "asc"
                             ? " ↑"
@@ -1598,10 +1610,10 @@ export function Gen5HiddenGrottoPanel({
 
       <FloatingToolPanel
         className="gen5hiddengrotto-advance-finder"
-        closeLabel="Close Advance Finder"
+        closeLabel={t("controlTermCloseAdvanceFinder")}
         expanded={advanceFinderExpanded}
         id="gen5hiddengrotto-advance-finder-panel"
-        label="Advance Finder"
+        label={t("gen4AdvanceModule")}
         onExpandedChange={setAdvanceFinderExpanded}
         tone="brand"
         triggerId="gen5hiddengrotto-advance-finder-trigger"

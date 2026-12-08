@@ -287,7 +287,7 @@ export function Gen7EggSeedFinderPanel({
           )}
           {error && <div className="alert error">{error}</div>}
         </section>
-        <section className="panel results-panel gen7eggseedfinder-results">
+        <section className="panel results-panel gen7eggseedfinder-results workspace-results">
           <div className="results-heading">
             <div className="panel-heading compact">
               <div>
@@ -317,9 +317,9 @@ export function Gen7EggSeedFinderPanel({
               {t("matches")} <strong>{results.length}</strong>
             </span>
           </div>
-          <div className="gen7eggseedfinder-table">
+          <div className="gen7eggseedfinder-table workspace-table-scroll">
             {results.length === 0 ? (
-              <div className="empty-state compact">
+              <div className="empty-state compact workspace-empty-state">
                 {t("emptyGen7EggSeedFinder")}
               </div>
             ) : (

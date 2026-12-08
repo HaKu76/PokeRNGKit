@@ -529,7 +529,7 @@ export function Gen5DreamRadarPanel({
       </section>
 
       <div
-        aria-label="Dream Radar operation"
+        aria-label={t("controlTermDreamRadarOperation")}
         className="gen5dreamradar-mode-tabs"
         role="tablist"
       >
@@ -557,7 +557,7 @@ export function Gen5DreamRadarPanel({
 
       <form
         aria-labelledby={`gen5dreamradar-${mode}-tab`}
-        className="gen5dreamradar-workspace"
+        className="gen5dreamradar-workspace workspace-panel-row workspace-inline-panels"
         id="gen5dreamradar-workspace"
         onSubmit={run}
       >
@@ -669,7 +669,8 @@ export function Gen5DreamRadarPanel({
                 return (
                   <div className="gen5dreamradar-slot" key={index}>
                     <span className="gen5dreamradar-slot-number">
-                      Slot {index + 1}
+                      {t("slot")}
+                      {index + 1}
                     </span>
                     <Select
                       aria-label={`Slot ${index + 1} Pokemon`}
@@ -833,7 +834,7 @@ export function Gen5DreamRadarPanel({
           </div>
         </div>
 
-        <section className="panel gen5dreamradar-results">
+        <section className="panel gen5dreamradar-results workspace-results">
           <div className="gen5dreamradar-results-heading">
             <div>
               <h2>{labels.resultCount}</h2>
@@ -847,12 +848,12 @@ export function Gen5DreamRadarPanel({
             aria-busy={busy}
             aria-label={labels.resultCount}
             aria-rowcount={results.length + 1}
-            className="gen5dreamradar-table-shell"
+            className="gen5dreamradar-table-shell workspace-table-scroll"
             ref={tableRef}
             role="table"
           >
             {results.length === 0 ? (
-              <div className="empty-state compact" />
+              <div className="empty-state compact workspace-empty-state" />
             ) : (
               <div
                 className={`gen5dreamradar-table ${mode}`}
@@ -903,7 +904,7 @@ export function Gen5DreamRadarPanel({
             )}
           </div>
           <div
-            aria-label="Progress"
+            aria-label={t("controlTermProgress")}
             aria-valuemax={100}
             aria-valuemin={0}
             aria-valuenow={Math.round(progress)}

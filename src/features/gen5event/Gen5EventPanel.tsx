@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
@@ -725,7 +726,7 @@ export function Gen5EventPanel({
       <div
         className="gen5event-mode-tabs"
         role="tablist"
-        aria-label="Event operation"
+        aria-label={t("controlTermEventOperation")}
       >
         {MODES.map((value, index) => (
           <button
@@ -753,7 +754,7 @@ export function Gen5EventPanel({
 
       <form
         aria-labelledby={`gen5event-${mode}-tab`}
-        className="gen5event-workspace"
+        className="gen5event-workspace workspace-panel-row"
         id="gen5event-workspace"
         onSubmit={run}
       >
@@ -1062,7 +1063,7 @@ export function Gen5EventPanel({
               const fixed = eventSettings.ivs[index] !== null;
               return (
                 <label className="field" key={label}>
-                  <span>{label}</span>
+                  <span>{translateControlLabel(t, label)}</span>
                   <span className="gen5event-fixed-control">
                     <input
                       checked={fixed}
@@ -1227,12 +1228,12 @@ export function Gen5EventPanel({
             <div className="gen5event-iv-filter">
               <div className="gen5event-iv-header" aria-hidden="true">
                 <span />
-                <span>Min</span>
-                <span>Max</span>
+                <span>{t("minimum")}</span>
+                <span>{t("maximum")}</span>
               </div>
               {IV_LABELS.map((label, index) => (
                 <div className="gen5event-iv-row" key={label}>
-                  <span>{label}</span>
+                  <span>{translateControlLabel(t, label)}</span>
                   <input
                     aria-label={`${label} Min`}
                     inputMode="numeric"
@@ -1289,7 +1290,10 @@ export function Gen5EventPanel({
         </section>
       </form>
 
-      <section aria-busy={busy} className="gen5event-results panel">
+      <section
+        aria-busy={busy}
+        className="gen5event-results panel workspace-results"
+      >
         <div className="gen5event-results-heading">
           <div>
             <h2>{labels.results}</h2>
@@ -1309,7 +1313,7 @@ export function Gen5EventPanel({
                 onClick={() => setAdvanceFinderExpanded(true)}
                 type="button"
               >
-                Advance Finder
+                {t("gen4AdvanceModule")}
               </button>
             )}
             <strong>{summary?.resultCount ?? results.length}</strong>
@@ -1334,7 +1338,7 @@ export function Gen5EventPanel({
           aria-rowcount={
             sortedResults.length === 0 ? 2 : sortedResults.length + 1
           }
-          className="gen5event-table-shell"
+          className="gen5event-table-shell workspace-table-scroll"
           onKeyDown={(keyboardEvent) => {
             if (keyboardEvent.currentTarget !== keyboardEvent.target) return;
             if (
@@ -1384,7 +1388,7 @@ export function Gen5EventPanel({
                     }
                     type="button"
                   >
-                    {column.label}
+                    {translateControlLabel(t, column.label)}
                     {sort.key === column.key && (
                       <span aria-hidden="true">
                         {sort.direction === "asc" ? " ↑" : " ↓"}
@@ -1395,7 +1399,11 @@ export function Gen5EventPanel({
               ))}
             </div>
             {results.length === 0 && !busy && (
-              <div aria-rowindex={2} className="gen5event-empty" role="row">
+              <div
+                aria-rowindex={2}
+                className="gen5event-empty workspace-empty-state"
+                role="row"
+              >
                 <span role="gridcell">{labels.ready}</span>
               </div>
             )}
@@ -1470,10 +1478,10 @@ export function Gen5EventPanel({
       </section>
       <FloatingToolPanel
         className="gen5event-advance-finder"
-        closeLabel="Close Advance Finder"
+        closeLabel={t("controlTermCloseAdvanceFinder")}
         expanded={advanceFinderExpanded}
         id="gen5event-advance-finder-panel"
-        label="Advance Finder"
+        label={t("gen4AdvanceModule")}
         onExpandedChange={setAdvanceFinderExpanded}
         tone="brand"
         triggerId="gen5event-advance-finder-trigger"

@@ -51,7 +51,7 @@
 .gen7sos-controls,
 .gen7sos-results {
   min-height: 0;
-  height: clamp(460px, calc(100dvh - 220px), 760px);
+  height: auto;
   overflow: hidden;
 }
 

@@ -120,7 +120,7 @@ export function Gen3PidToIvPanel({
         </section>
       </form>
 
-      <section className="panel results-panel">
+      <section className="panel results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -159,9 +159,9 @@ export function Gen3PidToIvPanel({
             {error.includes("Wasm") ? t("pidToIvWasmMissing") : error}
           </div>
         )}
-        <div className="table-shell pid-to-iv-table-shell">
+        <div className="table-shell pid-to-iv-table-shell workspace-table-scroll">
           {states.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyPidToIv")}</span>
             </div>
@@ -172,11 +172,11 @@ export function Gen3PidToIvPanel({
                   <th>{t("seed")}</th>
                   <th>{t("method")}</th>
                   <th>HP</th>
-                  <th>Atk</th>
-                  <th>Def</th>
-                  <th>SpA</th>
-                  <th>SpD</th>
-                  <th>Spe</th>
+                  <th>{t("ivToPidAtk")}</th>
+                  <th>{t("ivToPidDef")}</th>
+                  <th>{t("ivToPidSpa")}</th>
+                  <th>{t("ivToPidSpd")}</th>
+                  <th>{t("ivToPidSpe")}</th>
                 </tr>
               </thead>
               <tbody>

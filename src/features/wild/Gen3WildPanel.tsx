@@ -768,7 +768,7 @@ export function Gen3WildPanel({
         ? createPortal(operationTabs, operationTabsTarget)
         : operationTabs}
       <form
-        className="static-control-grid gen3wild-control-grid"
+        className="static-control-grid gen3wild-control-grid workspace-panel-row"
         onSubmit={run}
       >
         <section className="panel static-panel static-rng-panel gen3wild-rng-panel">
@@ -1004,9 +1004,9 @@ export function Gen3WildPanel({
                     }
                   >
                     <option value="none">{t("wildNone")}</option>
-                    <option value="black-flute">Black Flute</option>
-                    <option value="cleanse-tag">Cleanse Tag</option>
-                    <option value="white-flute">White Flute</option>
+                    <option value="black-flute">{t("wildBlackFlute")}</option>
+                    <option value="cleanse-tag">{t("wildCleanseTag")}</option>
+                    <option value="white-flute">{t("wildWhiteFlute")}</option>
                   </Select>
                 </label>
                 <label className="checkbox-field">
@@ -1015,7 +1015,7 @@ export function Gen3WildPanel({
                     onChange={(event) => setBike(event.target.checked)}
                     type="checkbox"
                   />
-                  <span>Bike</span>
+                  <span>{t("wildBike")}</span>
                 </label>
               </>
             )}
@@ -1030,7 +1030,7 @@ export function Gen3WildPanel({
               </label>
             )}
             <div className="wild-level-display">
-              <span>Levels</span>
+              <span>{t("gen8WildLevels")}</span>
               <input disabled value={selectedLevelRange[0]} />
               <input disabled value={selectedLevelRange[1]} />
             </div>
@@ -1229,7 +1229,7 @@ export function Gen3WildPanel({
         </section>
       </form>
 
-      <section className="panel results-panel static-results-panel gen3wild-results-panel">
+      <section className="panel results-panel static-results-panel gen3wild-results-panel workspace-results">
         <div className="results-heading gen3wild-results-heading">
           <div className="panel-heading compact">
             <div>
@@ -1285,9 +1285,12 @@ export function Gen3WildPanel({
             </strong>
           </span>
         </div>
-        <div className="table-shell static-table-shell" ref={tableRef}>
+        <div
+          className="table-shell static-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {sortedResults.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyStatic")}</span>
             </div>

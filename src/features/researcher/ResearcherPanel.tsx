@@ -319,7 +319,7 @@ export function ResearcherPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
 
   return (
     <form className="researcher-layout" onSubmit={generate}>
-      <div className="researcher-top-grid">
+      <div className="researcher-top-grid workspace-panel-row">
         <section className="panel researcher-rng-panel">
           <div className="panel-heading">
             <div>
@@ -670,7 +670,7 @@ export function ResearcherPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
         </div>
       </section>
 
-      <section className="panel results-panel researcher-results-panel">
+      <section className="panel results-panel researcher-results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -713,9 +713,15 @@ export function ResearcherPanel({ uiPreviewMode }: { uiPreviewMode: boolean }) {
             {error}
           </div>
         )}
-        <div className="table-shell researcher-table-shell" ref={tableRef}>
+        <div
+          className="table-shell researcher-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact" role="status">
+            <div
+              className="empty-state compact workspace-empty-state"
+              role="status"
+            >
               <span>{labels.emptyResults}</span>
             </div>
           ) : (

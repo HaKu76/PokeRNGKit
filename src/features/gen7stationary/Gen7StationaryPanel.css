@@ -19,15 +19,15 @@
 }
 
 #root .main-content .gen7stationary-panel .gen7stationary-controls {
-  height: clamp(460px, calc(100dvh - 220px), 760px);
+  height: auto;
   min-height: 0;
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: visible;
   overscroll-behavior: contain;
 }
 
 #root .main-content .gen7stationary-panel .gen7stationary-results {
-  height: clamp(460px, calc(100dvh - 220px), 760px);
+  height: auto;
   min-height: 0;
 }
 

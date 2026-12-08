@@ -331,7 +331,10 @@ export function Gen4SwarmPanel() {
             {error}
           </div>
         )}
-        <section aria-live="polite" className="gen4swarm-results">
+        <section
+          aria-live="polite"
+          className="gen4swarm-results workspace-results"
+        >
           <div className="gen4swarm-result-heading">
             <strong>{t("results")}</strong>
             <span>
@@ -345,7 +348,7 @@ export function Gen4SwarmPanel() {
             </span>
           </div>
           {mode === "advances" && summary?.advances.length ? (
-            <div className="table-shell">
+            <div className="table-shell workspace-table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -388,7 +391,7 @@ export function Gen4SwarmPanel() {
             </div>
           ) : null}
           {mode === "seed" && summary?.seeds.length ? (
-            <div className="table-shell">
+            <div className="table-shell workspace-table-scroll">
               <table>
                 <thead>
                   <tr>
@@ -415,7 +418,9 @@ export function Gen4SwarmPanel() {
             summary &&
             ((mode === "advances" && summary.advances.length === 0) ||
               (mode === "seed" && summary.seeds.length === 0)) && (
-              <div className="empty-state compact">{t("emptyGen4Swarm")}</div>
+              <div className="empty-state compact workspace-empty-state">
+                {t("emptyGen4Swarm")}
+              </div>
             )}
           {mode === "advances" && targetAdvance !== undefined && (
             <div className="gen4swarm-tracker">
@@ -447,7 +452,7 @@ export function Gen4SwarmPanel() {
                     onClick={() => addAdvance(2)}
                     type="button"
                   >
-                    Youngster Joey +2
+                    {t("controlTermYoungsterJoey2")}
                   </button>
                 )}
                 <button

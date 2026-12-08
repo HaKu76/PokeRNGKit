@@ -51,6 +51,10 @@ Motion: 160-220ms control feedback and 220-300ms drawer/panel transitions; reduc
   truncation, focus/disabled states, and a menu width equal to the visible trigger.
   Long option text truncates or wraps inside that width instead of widening the
   menu beyond its field.
+- Panels in one row share their bottom edge through `workspace-panel-row`. Inline
+  results use `workspace-inline-panels`; a result scroll region must not force
+  adjacent forms into a viewport-sized empty row. Empty tables use a compact
+  shared region. Stacked forms and drawing canvases retain their own layout.
 - Keep module-only density and layout rules in the owning feature stylesheet.
   Shared controls must not branch on a specific RNG module; pages opt into compact
   geometry through a scoped page marker and local CSS variables. Remove legacy

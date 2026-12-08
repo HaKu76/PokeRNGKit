@@ -349,7 +349,10 @@ export function Gen3GameCubePanel({
       {operationTabsTarget
         ? createPortal(operationTabs, operationTabsTarget)
         : operationTabs}
-      <form className="gen3gamecube-control-grid" onSubmit={run}>
+      <form
+        className="gen3gamecube-control-grid workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel gen3gamecube-panel gen3gamecube-rng-panel">
           <div className="panel-heading">
             <div>
@@ -659,7 +662,7 @@ export function Gen3GameCubePanel({
           </fieldset>
         </section>
       </form>
-      <section className="panel results-panel gen3gamecube-results-panel">
+      <section className="panel results-panel gen3gamecube-results-panel workspace-results">
         <div className="results-heading gen3gamecube-results-heading">
           <div className="panel-heading compact">
             <div>
@@ -693,9 +696,9 @@ export function Gen3GameCubePanel({
             </strong>
           </span>
         </div>
-        <div className="table-shell gen3gamecube-table-shell">
+        <div className="table-shell gen3gamecube-table-shell workspace-table-scroll">
           {states.length === 0 ? (
-            <div className="empty-state">
+            <div className="empty-state workspace-empty-state">
               <span className="empty-cross">+</span>
               <span>{t("emptyGameCube")}</span>
             </div>

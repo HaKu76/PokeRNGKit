@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -172,7 +173,10 @@ export function Gen7IdPanel({
   };
   return (
     <>
-      <form className="control-grid gen7id-control-grid" onSubmit={run}>
+      <form
+        className="control-grid gen7id-control-grid workspace-panel-row"
+        onSubmit={run}
+      >
         <section className="panel input-panel">
           <div className="panel-heading">
             <div>
@@ -318,7 +322,7 @@ export function Gen7IdPanel({
               <label className="field gen7id-filter-list gen7id-tsv-list">
                 <span>TSV</span>
                 <textarea
-                  aria-label="TSV list"
+                  aria-label={t("controlTermTSVList")}
                   inputMode="numeric"
                   onChange={(event) => setTsvText(event.target.value)}
                   rows={7}
@@ -346,7 +350,7 @@ export function Gen7IdPanel({
                   }
                   type="checkbox"
                 />
-                <span>Regular Expression</span>
+                <span>{t("gen6IdRegularExpression")}</span>
               </label>
               <label className="toggle-field disable-filters">
                 <input
@@ -360,7 +364,7 @@ export function Gen7IdPanel({
           </div>
         </section>
       </form>
-      <section className="panel results-panel">
+      <section className="panel results-panel workspace-results">
         <div className="results-heading">
           <div className="panel-heading compact">
             <div>
@@ -408,9 +412,12 @@ export function Gen7IdPanel({
         {summary?.resultLimitReached && (
           <div className="alert warning">{t("limitReached")}</div>
         )}
-        <div className="table-shell gen7id-table-shell" ref={tableRef}>
+        <div
+          className="table-shell gen7id-table-shell workspace-table-scroll"
+          ref={tableRef}
+        >
           {results.length === 0 ? (
-            <div className="empty-state compact">
+            <div className="empty-state compact workspace-empty-state">
               <span>{t("emptyGen7Id")}</span>
             </div>
           ) : (
@@ -429,7 +436,7 @@ export function Gen7IdPanel({
                   "TRV",
                   t("gen7Clock"),
                 ].map((label) => (
-                  <span key={label}>{label}</span>
+                  <span key={label}>{translateControlLabel(t, label)}</span>
                 ))}
               </div>
               {rowVirtualizer.getVirtualItems().map((virtualRow) => {

@@ -528,7 +528,7 @@ export function Gen8RaidsPanel({
           </div>
         </dl>
       </section>
-      <section className="gen8raids-control-grid">
+      <section className="gen8raids-control-grid workspace-panel-row">
         <fieldset>
           <legend>{t("gen8RaidsRngInfo")}</legend>
           <label className="wide">
@@ -795,7 +795,7 @@ export function Gen8RaidsPanel({
           </div>
           <div className="gen8raids-ranges">
             <label>
-              <span>Height</span>
+              <span>{t("gen8WildHeight")}</span>
               <input
                 disabled={filtersDisabled}
                 value={heightMin}
@@ -820,7 +820,7 @@ export function Gen8RaidsPanel({
               />
             </label>
             <label>
-              <span>Weight</span>
+              <span>{t("gen8WildWeight")}</span>
               <input
                 disabled={filtersDisabled}
                 value={weightMin}
@@ -898,7 +898,7 @@ export function Gen8RaidsPanel({
           {error}
         </div>
       )}
-      <section className="gen8raids-results">
+      <section className="gen8raids-results workspace-results">
         <header>
           <div>
             <strong>{speciesLabel}</strong>
@@ -944,7 +944,7 @@ export function Gen8RaidsPanel({
             {t("limitReached")}
           </div>
         )}
-        <div className="gen8raids-table" ref={tableRef}>
+        <div className="gen8raids-table workspace-table-scroll" ref={tableRef}>
           <div
             className="table-inner"
             style={{
@@ -988,7 +988,7 @@ export function Gen8RaidsPanel({
               );
             })}
             {!sortedResults.length && (
-              <div className="empty">
+              <div className="empty workspace-empty-state">
                 {busy ? t("calculating") : t("emptyGen8Raids")}
               </div>
             )}

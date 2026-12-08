@@ -122,7 +122,7 @@
   min-width: 0;
   grid-template-columns: minmax(390px, 0.82fr) minmax(620px, 1.18fr);
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .gen5static-controls {
