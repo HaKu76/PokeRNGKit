@@ -1,0 +1,406 @@
+:root {
+  --rail-collapsed-width: 52px;
+  --navigation-row-height: 36px;
+  --generation-icon-size: 28px;
+  --control-radius: 5px;
+  --section-radius: 8px;
+  --header-tools: #172b46;
+  --header-edge: #60bde7;
+  --title-band: #dcecf7;
+  --selection-fill: #173e60;
+  --selection-text: #ffffff;
+  --command-fill: #a91c43;
+  --command-hover: #821333;
+  --section-rule: #a5bbce;
+  --table-heading: #dfebf5;
+}
+
+:root[data-theme="dark"] {
+  --header-tools: #101e32;
+  --header-edge: #67b9df;
+  --title-band: #263e55;
+  --selection-fill: #295578;
+  --command-fill: #b82650;
+  --command-hover: #9b1e43;
+  --section-rule: #526a82;
+  --table-heading: #263b50;
+}
+
+.app-shell .topbar {
+  --focus-ring: rgb(184 232 255 / 0.8);
+  background: linear-gradient(
+    112deg,
+    var(--topbar-bg) 0 58%,
+    var(--header-edge) 58% calc(58% + 5px),
+    var(--header-tools) calc(58% + 5px)
+  );
+}
+
+.app-shell .main-content {
+  padding: 20px clamp(16px, 2vw, 28px) 28px;
+}
+
+.app-shell .page-heading {
+  min-height: 56px;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 8px 16px;
+}
+
+.app-shell .page-heading h1 {
+  font-size: 26px;
+  line-height: 34px;
+}
+
+.app-shell .module-rail {
+  padding: 12px 8px;
+}
+
+.app-shell .module-nav-group-toggle {
+  min-height: var(--navigation-row-height);
+  grid-template-columns: var(--generation-icon-size) minmax(0, 1fr) 16px;
+  gap: 8px;
+  padding: 4px;
+}
+
+.app-shell .module-generation-icon {
+  width: var(--generation-icon-size);
+  height: var(--generation-icon-size);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.app-shell .module-entry {
+  min-height: var(--navigation-row-height);
+  padding-block: 5px;
+}
+
+.app-shell .module-entry strong {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (min-width: 901px) and (pointer: fine) {
+  .app-shell .topbar {
+    min-height: 64px;
+    padding-block: 8px;
+  }
+
+  .app-shell .module-rail {
+    top: 64px;
+  }
+
+  .app-shell .workspace {
+    min-height: calc(100vh - 64px);
+  }
+
+  .app-shell
+    :is(
+      .module-menu-button,
+      .brand-mark,
+      .theme-switch button,
+      .language-switch button
+    ) {
+    min-height: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .app-shell :is(.module-menu-button, .brand-mark) {
+    width: 36px;
+  }
+
+  .app-shell .module-rail-search {
+    min-height: 36px;
+    height: 36px;
+  }
+
+  .app-shell .module-rail-search input {
+    height: 34px;
+  }
+
+  .app-shell .module-rail.collapsed {
+    padding-inline: 8px;
+  }
+
+  .app-shell .module-rail.collapsed .module-navigation {
+    gap: 4px;
+  }
+
+  .app-shell .module-rail.collapsed .module-nav-group + .module-nav-group {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .app-shell .module-rail.collapsed .module-nav-group-toggle {
+    grid-template-columns: 28px;
+    width: 36px;
+    padding: 4px;
+  }
+
+  .app-shell .module-rail.collapsed .module-rail-search {
+    width: 36px;
+  }
+
+  #root
+    .app-shell
+    .page-heading-tools
+    :is(input, select, .haku-select-trigger) {
+    min-height: 30px;
+    height: 30px;
+    padding-block: 3px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .app-shell {
+    --navigation-row-height: 44px;
+  }
+
+  .app-shell .module-rail-search {
+    min-height: 44px;
+  }
+}
+
+.app-shell .topbar button:focus-visible {
+  outline: 2px solid #c2efff;
+  outline-offset: -3px;
+}
+
+.app-shell
+  :is(.brand-mark, .module-menu-button, .theme-switch, .language-switch) {
+  border-radius: var(--control-radius);
+}
+
+.app-shell :is(.module-generation-icon, .module-menu-button) {
+  border-radius: 50%;
+}
+
+.app-shell .brand-name {
+  font-weight: 800;
+}
+
+.app-shell .app-status {
+  border-radius: var(--control-radius);
+}
+
+.app-shell .module-nav-group + .module-nav-group {
+  border-block-start: 1px solid var(--rail-line);
+  padding-block-start: 6px;
+}
+
+.app-shell :is(.module-rail-search, .module-nav-group-toggle, .module-entry) {
+  border-radius: var(--control-radius);
+}
+
+.app-shell
+  .module-nav-group-toggle[aria-expanded="true"]
+  .module-generation-icon {
+  border-color: var(--selection-fill);
+  background: var(--selection-fill);
+  color: var(--selection-text);
+}
+
+.app-shell .module-entry[aria-current="page"] {
+  position: relative;
+  border-color: var(--selection-fill);
+  background: var(--selection-fill);
+  color: var(--selection-text);
+  padding-inline-end: 23px;
+}
+
+/* The diagonal sits inside the selected row so the focus outline stays square. */
+.app-shell .module-entry[aria-current="page"]::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 17px;
+  background: var(--header-edge);
+  clip-path: polygon(72% 0, 100% 0, 100% 100%, 0 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.app-shell .page-heading {
+  border: 1px solid var(--line);
+  border-block-end-color: var(--section-rule);
+  border-radius: var(--section-radius);
+  background: linear-gradient(
+    112deg,
+    var(--title-band) 0 58%,
+    var(--surface) 58%
+  );
+  padding: 8px 16px;
+}
+
+.app-shell .page-heading h1 {
+  font-weight: 800;
+}
+
+#root
+  .app-shell
+  :is(
+    .panel,
+    .results-panel,
+    .workspace-results,
+    .floating-tool-panel,
+    .profile-modal
+  ) {
+  border-radius: var(--section-radius);
+}
+
+#root
+  .app-shell
+  .main-content
+  :is([class$="-control-grid"] > fieldset, [class$="-results"]) {
+  border-radius: var(--section-radius);
+}
+
+.app-shell :is(.panel-heading:not(.compact), .floating-tool-panel-heading) {
+  border-block-end: 1px solid var(--section-rule);
+}
+
+.app-shell .panel > .panel-heading:not(.compact) {
+  position: relative;
+}
+
+.app-shell .panel > .panel-heading:not(.compact)::after {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: 0;
+  inline-size: 36px;
+  block-size: 2px;
+  background: var(--brand);
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.app-shell :is(.floating-tool-panel-heading, .module-drawer-heading) {
+  background: var(--title-band);
+}
+
+#root
+  .app-shell
+  :is(.main-content, .floating-tool-panel)
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="file"]),
+    select,
+    textarea
+  ) {
+  border-radius: var(--control-radius);
+}
+
+#root
+  .app-shell
+  :is(
+    .haku-select-trigger,
+    .multi-check-trigger,
+    .secondary-action,
+    .icon-action,
+    .floating-tool-actions button,
+    .floating-tool-toggle,
+    .floating-tool-panel-close
+  ) {
+  border-radius: var(--control-radius);
+}
+
+.app-shell
+  :is([role="tablist"], .operation-tabs, .mode-tabs, .floating-tool-rail) {
+  border-radius: var(--section-radius);
+}
+
+#root .app-shell :is([role="tab"], .operation-tabs button, .mode-tab) {
+  border-radius: var(--control-radius);
+}
+
+#root
+  .app-shell
+  :is(
+    [role="tab"][aria-selected="true"],
+    .operation-tabs button.active,
+    .operation-tabs button[aria-pressed="true"],
+    .mode-tab.active
+  ) {
+  border-color: var(--selection-fill);
+  background: var(--selection-fill);
+  color: var(--selection-text);
+}
+
+#root
+  .app-shell
+  :is(
+    .primary-action,
+    button[class$="-primary"],
+    button[class$="-primary-button"],
+    button.primary
+  ) {
+  border-color: var(--command-fill);
+  border-radius: var(--control-radius);
+  background: var(--command-fill);
+  color: var(--selection-text);
+}
+
+#root
+  .app-shell
+  :is(
+    .primary-action,
+    button[class$="-primary"],
+    button[class$="-primary-button"],
+    button.primary
+  ):is(:hover, :active):not(:disabled) {
+  border-color: var(--command-hover);
+  background: var(--command-hover);
+}
+
+#root .app-shell :is(.table-header, .table-shell thead th) {
+  border-block-end-color: var(--section-rule);
+  background-color: var(--table-heading);
+}
+
+#root
+  .app-shell
+  .table-row:nth-child(even):not(.selected, [aria-selected="true"]):not(
+    :hover
+  ) {
+  background-color: var(--surface-2);
+}
+
+:is(
+  .haku-select-menu,
+  .multi-check-menu,
+  .autocomplete-combobox-menu
+)[data-menu-portal="true"] {
+  border-radius: var(--section-radius);
+}
+
+@media (max-width: 640px) {
+  .app-shell .topbar {
+    background: linear-gradient(
+      116deg,
+      var(--topbar-bg) 0 39%,
+      var(--header-edge) 39% calc(39% + 4px),
+      var(--header-tools) calc(39% + 4px)
+    );
+  }
+
+  .app-shell .page-heading {
+    gap: 12px;
+    background: var(--title-band);
+  }
+}
+
+@media (forced-colors: active) {
+  .app-shell .module-entry[aria-current="page"],
+  .app-shell
+    :is(
+      [role="tab"][aria-selected="true"],
+      .operation-tabs button.active,
+      .mode-tab.active
+    ) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

@@ -1,6 +1,6 @@
 :root {
-  color: #14233d;
-  background: #eef2f7;
+  color: var(--text);
+  background: var(--bg);
   font-family:
     Inter, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   font-synthesis: none;
@@ -47,8 +47,6 @@
 }
 
 :root[data-theme="dark"] {
-  color: #edf4f6;
-  background: #10171d;
   color-scheme: dark;
   --bg: #0f1c35;
   --surface: #192a4a;
@@ -3742,41 +3740,41 @@ h1 {
   }
 }
 
-/* PokeRNGKit's fixed HakuStyle profile. */
+/* Shared product palette. Layout and geometry live in galar-ui.css. */
 :root {
-  --bg: #f2f4f7;
+  --bg: #e9eef3;
   --surface: #ffffff;
-  --surface-2: #f7f8fa;
-  --surface-3: #e8ebef;
-  --line: #d7dce3;
-  --line-soft: #e8ebef;
-  --line-strong: #bdc5cf;
-  --muted: #626c79;
-  --text: #252b34;
-  --brand: #1677ff;
-  --brand-strong: #0958d9;
-  --red: #c9364b;
-  --red-deep: #a52a3a;
-  --pink: #c9364b;
-  --teal: #1677ff;
-  --teal-soft: #e6f4ff;
+  --surface-2: #f2f6fa;
+  --surface-3: #dce8f2;
+  --line: #c6d2df;
+  --line-soft: #e0e8f0;
+  --line-strong: #8c9fb2;
+  --muted: #485c71;
+  --text: #162638;
+  --brand: #075c92;
+  --brand-strong: #064672;
+  --red: #af2142;
+  --red-deep: #901936;
+  --pink: #bd3459;
+  --teal: #067174;
+  --teal-soft: #deedf6;
   --amber: #9a6700;
   --amber-soft: #fff6db;
   --frame: #ffffff;
   --control-bg: #ffffff;
   --table-bg: #ffffff;
-  --topbar-bg: #1f2a3a;
+  --topbar-bg: #a91c43;
   --topbar-text: #f7fbff;
-  --topbar-muted: #c2cedd;
-  --rail-bg: #f8fafc;
-  --rail-text: #334155;
-  --rail-muted: #64748b;
-  --rail-line: #e3e8ef;
-  --rail-active: #eaf2ff;
-  --panel-accent: #d9e0ea;
+  --topbar-muted: #e0eaf8;
+  --rail-bg: #e4ebf2;
+  --rail-text: #20364a;
+  --rail-muted: #4b6177;
+  --rail-line: #c3d0dd;
+  --rail-active: #d3e4f0;
+  --panel-accent: #b9ccd9;
   --panel-shadow: none;
   --floating-shadow: 0 16px 32px rgb(24 34 48 / 0.18);
-  --focus-ring: rgb(22 119 255 / 0.26);
+  --focus-ring: rgb(7 92 146 / 0.35);
   --rail-width: 224px;
   --rail-collapsed-width: 64px;
   --control-height: 44px;
@@ -3806,39 +3804,39 @@ h1 {
 }
 
 :root[data-theme="dark"] {
-  --bg: #151b25;
-  --surface: #202938;
-  --surface-2: #253244;
-  --surface-3: #2b3749;
-  --line: #465367;
-  --line-soft: #354357;
-  --line-strong: #63738a;
-  --muted: #a9b4c2;
-  --text: #f1f5f9;
-  --brand: #69a7ff;
-  --brand-strong: #91beff;
-  --red: #ff8795;
-  --red-deep: #df6173;
-  --pink: #ff8795;
-  --teal: #69a7ff;
-  --teal-soft: #263f62;
+  --bg: #121b29;
+  --surface: #1b293a;
+  --surface-2: #213347;
+  --surface-3: #293e53;
+  --line: #3e536b;
+  --line-soft: #2d4056;
+  --line-strong: #6b829a;
+  --muted: #afc1d3;
+  --text: #f0f5fb;
+  --brand: #82cdf8;
+  --brand-strong: #b7e7ff;
+  --red: #ffa0b4;
+  --red-deep: #ffa0b4;
+  --pink: #ff9fbb;
+  --teal: #70d4ca;
+  --teal-soft: #25465e;
   --amber: #f2c66d;
   --amber-soft: #443820;
-  --frame: #202938;
-  --control-bg: #202938;
-  --table-bg: #202938;
-  --topbar-bg: #121b2a;
+  --frame: #1b293a;
+  --control-bg: #1b293a;
+  --table-bg: #1b293a;
+  --topbar-bg: #831937;
   --topbar-text: #f7fbff;
-  --topbar-muted: #b6c3d4;
-  --rail-bg: #111827;
-  --rail-text: #e5edf9;
-  --rail-muted: #9aacc5;
-  --rail-line: #27344b;
-  --rail-active: #1c355a;
-  --panel-accent: #465367;
+  --topbar-muted: #c5d6e9;
+  --rail-bg: #142130;
+  --rail-text: #e2effa;
+  --rail-muted: #aabed3;
+  --rail-line: #334860;
+  --rail-active: #253b52;
+  --panel-accent: #526a82;
   --panel-shadow: none;
   --floating-shadow: 0 18px 36px rgb(0 0 0 / 0.36);
-  --focus-ring: rgb(145 190 255 / 0.28);
+  --focus-ring: rgb(130 205 248 / 0.48);
   --accent-border: var(--line);
   --accent-soft: var(--teal-soft);
   --accent-strong: var(--brand-strong);
@@ -4846,8 +4844,8 @@ textarea:disabled {
    expanded. Stack dense workspaces before fixed minimum tracks can clip them. */
 @container pokerngkit-content (max-width: 1080px) {
   #root .main-content :where([class*="-workspace"]),
-  #root .main-content [class*="-control-grid"],
-  #root .main-content [class*="-control-row"],
+  :where(#root .main-content [class*="-control-grid"]),
+  :where(#root .main-content [class*="-control-row"]),
   #root .main-content .gen7event-time-parameter-grid,
   #root .main-content .gen4event-controls,
   #root .main-content .gen7stationary-controls,
@@ -4878,8 +4876,8 @@ textarea:disabled {
         .stacked-module-workspace
       )
     ),
-  #root .main-content [class*="-control-grid"],
-  #root .main-content [class*="-control-row"],
+  :where(#root .main-content [class*="-control-grid"]),
+  :where(#root .main-content [class*="-control-row"]),
   #root .main-content > .control-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -4892,11 +4890,11 @@ textarea:disabled {
   }
 }
 
-/* Sibling sections in a workspace keep a shared top and bottom baseline. */
-#root .main-content [class*="-workspace"],
-#root .main-content [class*="-control-grid"],
+/* Feature styles own alignment and column structure. These are fallbacks. */
+#root .main-content :where([class*="-workspace"]),
+:where(#root .main-content [class*="-control-grid"]),
 #root .main-content > .control-grid {
-  align-items: stretch;
+  align-items: start;
 }
 
 @container pokerngkit-content (max-width: 720px) {

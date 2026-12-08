@@ -1,20 +1,29 @@
 # PokeRNGKit UI 设计契约
 
-PokeRNGKit 的正式 UI 固定采用 Ant Neutral HakuStyle 工作台。该契约适用于所有
-产品模块、全局工具和后续界面改动，不作为可选主题或临时 Demo 风格。
+PokeRNGKit 的正式 UI 采用受《宝可梦 剑／盾》启发的工作台设计。桌面以填写乱数参数、
+筛选和读取结果为主，触控设备使用相同的页面顺序。浅色、深色和跟随系统沿用同一套视觉规则。
 
 唯一完整规范见
 [`PokeRNGKit Fixed UI Contract`](../.agents/skills/web-frontend-style/references/pokerngkit-ui-contract.md)。
 
-实现基线：`src/styles.css` 的语义令牌与工作台外壳、`src/App.tsx` 的可搜索分组
-侧栏、三态主题和右下角工具 Rail。`?demo=hakustyle` 保留为独立设计预览，不替代
-真实 RNG 模块。
+主菜单的圆形入口、状态页的分区线和斜切色块是视觉参考。顶栏和页面标题用斜切划分信息区，
+流程操作和当前模块采用实色强调，面板、输入和菜单使用小圆角。结果区使用连续表头和横向行线。
+[剑盾主菜单截图](https://archives.bulbagarden.net/wiki/File:SwSh_Menu.png) · [状态页截图](https://www.pokepedia.fr/Multi-Coups)
+
+`src/styles.css` 提供共享颜色令牌，`src/galar-ui.css` 定义轮廓、标题和选中状态，
+`src/workspace-ui.css` 管理工作台密度。`src/App.tsx` 提供可搜索分组侧栏、三态主题
+和右下角工具 Rail。`?demo=hakustyle` 是独立的 HakuStyle 预览。
 
 ## 存档读取
 
 右下角工具 Rail 提供“读取存档”。文件选择和只读信息表使用共享悬浮面板，关闭面板即清除当前结果。
 
 ## 统一规则与批量迁移
+
+桌面顶栏为 64px，世代导航采用 28px 圆标和 18px 数字，行高 36px，收起侧栏宽 52px。
+收起时搜索入口与世代按钮居中对齐，隐藏组间分隔和额外间距。触控行高至少 44px。
+主内容边距为 16–28px，标题 26px；短数字输入按实际位数分配空间，选择器共享同行标签列。
+公共网格断点作为低优先级回退，功能模块自行决定栏宽和自然高度。
 
 第三世代定点乱数是后续 RNG 面板的紧凑布局参考。参考范围包括工作台密度、面板边界、
 字段对齐和单一滚动责任，不要求所有模块复制同一种外层行列结构。2026-09-21 所有者明确
@@ -69,7 +78,7 @@ PokeRNGKit 的正式 UI 固定采用 Ant Neutral HakuStyle 工作台。该契约
 - 下拉菜单不得越过触发框宽度；长内容在框内截断或换行。移除 `PokeFinder / Filter`
   等不服务于操作的信息，不使用冗余说明填充面板。
 
-变更前必须读取 HakuStyle 契约；任何偏离 Ant Neutral、标准密度、224px / 64px
+变更前必须读取项目 UI 契约；任何偏离剑盾视觉、标准密度、224px / 52px
 侧栏、无编号面板、候选控件和桌面悬停工具 Rail 的修改，必须先取得项目所有者的
 明确决定。
 

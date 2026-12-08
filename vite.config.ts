@@ -74,7 +74,7 @@ export default defineConfig(({ mode }) => ({
               name: "PokeRNGKit",
               short_name: "PokeRNGKit",
               description: "Local-first Generation III RNG workstation.",
-              theme_color: "#111619",
+              theme_color: "#a91c43",
               background_color: "#111619",
               display: "standalone",
               icons: [

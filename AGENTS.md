@@ -32,7 +32,7 @@
 
 ## Frontend Composition
 
-- PokeRNGKit 的固定视觉基线是 Ant Neutral HakuStyle。修改产品 UI 前必须读取
+- PokeRNGKit 的固定视觉基线是受《宝可梦 剑／盾》启发的工作台。修改产品 UI 前必须读取
   `.agents/skills/web-frontend-style/references/pokerngkit-ui-contract.md` 与
   `docs/ui-design.md`；不得自行回退到 Royal Blueprint、编号面板、高描边、全局
   阴影或临时主题选择器。

@@ -13,6 +13,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
+  gap: 8px;
 }
 
 .pokespot-paired-field > span {
@@ -46,6 +47,29 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.pokespot-filters .gen3-filter-selects .field,
+.pokespot-filters .perfect-iv-filter-fields .field {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.pokespot-filters .perfect-iv-filter-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.pokespot-filters .iv-filter {
+  align-self: start;
+}
+
+#root .main-content .pokespot-filters .iv-filter-row {
+  min-height: 38px;
+  padding-block: 3px;
+}
+
 .pokespot-filters .filter-tool-row {
   justify-content: flex-start;
 }
@@ -62,7 +86,7 @@
 
 @container pokerngkit-content (min-width: 720px) {
   .pokespot-control-grid {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: 360px minmax(210px, 260px);
   }
 
   .pokespot-filter-panel {
@@ -70,7 +94,7 @@
   }
 
   .field.pokespot-paired-field {
-    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(104px, 1fr));
+    grid-template-columns: minmax(0, 1fr) repeat(2, 104px);
   }
 
   .pokespot-paired-field > span {
@@ -78,7 +102,7 @@
   }
 
   .pokespot-filters {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(180px, 0.85fr) minmax(220px, 1fr);
     grid-template-areas:
       "ivs choices"
       "ivs threshold"
@@ -103,15 +127,18 @@
   }
 }
 
-@container pokerngkit-content (min-width: 1040px) {
+@container pokerngkit-content (min-width: 1060px) {
   .pokespot-control-grid {
-    grid-template-columns: minmax(348px, 1fr) minmax(210px, 0.65fr) minmax(
-        400px,
-        1.3fr
-      );
+    grid-template-columns: 360px 210px minmax(0, 1fr);
   }
 
   .pokespot-filter-panel {
     grid-column: auto;
+  }
+}
+
+@media (pointer: coarse), (max-width: 768.98px) {
+  #root .main-content .pokespot-filters .iv-filter-row {
+    min-height: 50px;
   }
 }
