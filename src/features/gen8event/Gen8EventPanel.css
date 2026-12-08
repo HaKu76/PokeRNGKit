@@ -44,9 +44,7 @@
 
 .gen8event-panel input:not([type="checkbox"]),
 .gen8event-panel select,
-.gen8event-panel .multi-check-trigger,
-.gen8event-panel .autocomplete-combobox input,
-.gen8event-panel .autocomplete-combobox-trigger {
+.gen8event-panel .multi-check-trigger {
   min-width: 0;
   height: 44px;
   border: 1px solid var(--line-strong);
@@ -150,16 +148,17 @@
 
 .gen8event-section-heading {
   display: flex;
-  min-height: 48px;
+  min-height: calc(var(--workspace-control-height, 44px) + 10px);
   align-items: center;
   border-bottom: 1px solid var(--line-soft);
-  margin-bottom: 10px;
+  margin-bottom: 9px;
+  padding-bottom: 0;
 }
 
 .gen8event-section-heading h2 {
   margin: 0;
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 16px;
+  line-height: 22px;
 }
 
 .gen8event-rng-grid {
@@ -187,7 +186,7 @@
 .gen8event-primary,
 .gen8event-secondary {
   display: inline-flex;
-  min-height: 44px;
+  min-height: var(--workspace-control-height, 44px);
   align-items: center;
   justify-content: center;
   gap: 7px;
@@ -217,13 +216,15 @@
 .gen8event-config-tabs {
   display: inline-grid;
   width: fit-content;
-  min-width: 240px;
-  grid-template-columns: repeat(2, minmax(116px, 1fr));
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(100px, 1fr));
   gap: 4px;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 4px;
   background: var(--surface-2);
+  height: calc(var(--workspace-control-height, 44px) + 10px);
+  box-sizing: border-box;
 }
 
 .gen8event-config-tabs button {
@@ -280,60 +281,9 @@
   grid-column: span 2;
 }
 
-.gen8event-species-field .autocomplete-combobox {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 44px;
-}
-
-.gen8event-species-field .autocomplete-combobox input {
-  border-radius: 10px 0 0 10px;
-  padding: 0 12px;
-}
-
-.gen8event-species-field .autocomplete-combobox-trigger {
-  border-left: 0;
-  border-radius: 0 10px 10px 0;
-}
-
-.gen8event-species-field .autocomplete-combobox-menu {
-  position: absolute;
-  z-index: 20;
-  top: calc(100% + 6px);
-  right: 0;
-  left: 0;
-  max-height: 260px;
-  overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 4px;
-  background: var(--surface);
-  box-shadow: 0 12px 28px rgb(9 16 35 / 0.14);
-}
-
-.gen8event-species-field .autocomplete-combobox-menu button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 44px;
-  border: 0;
-  border-radius: 10px;
-  padding: 9px 12px;
-  background: transparent;
-  color: var(--text);
-  text-align: left;
-}
-
-.gen8event-species-field .autocomplete-combobox-menu button.active,
-.gen8event-species-field .autocomplete-combobox-menu button:hover {
-  background: var(--teal-soft);
-}
-
 .gen8event-toggle {
   display: inline-flex;
-  min-height: 44px;
+  min-height: var(--workspace-control-height, 44px);
   align-items: center;
   gap: 8px;
   color: var(--text);

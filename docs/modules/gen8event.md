@@ -128,3 +128,7 @@ Worker 初始化核对模块 id、共享契约版本、API 版本与 operation�
 - `Test/Gen8/EventGenerator8Test.cpp`、`EventGenerator8Test.hpp`、`event8.json`
 
 只读上游路径为 `C:\Users\Hakuhiro\Desktop\project\PokeFinder-master`。保留 PokeFinder 的 GPL-3.0-or-later 许可、版权归属、对应源码提供义务和商标免责声明。PokeRNGKit 不是 Nintendo、Creatures 或 GAME FREAK 的官方产品，也未获其认可。
+
+## 2026-12-08 控件对齐修正
+
+候选输入框恢复共享的单边框结构，箭头在输入框内部定位，移除模块保留的双列和分离圆角规则。表单与区块接入共享 field、panel 标记，标题、模式标签、操作行使用同一密度。下拉选中文字保持单行，超长时省略并提供完整文字提示；菜单保留完整选项。同类候选框、标题和模式标签同步采用相同几何规则。本轮没有修改输入限制、参数、算法或 Worker/Wasm。依据所有者截图与源码修正，未操作浏览器或执行本机测试、构建。

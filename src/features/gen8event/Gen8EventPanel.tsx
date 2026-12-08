@@ -556,8 +556,8 @@ export function Gen8EventPanel({
 
   return (
     <form className="gen8event-panel workspace-content-layout" onSubmit={run}>
-      <section className="gen8event-profile-bar">
-        <label className="gen8event-field">
+      <section className="panel gen8event-profile-bar">
+        <label className="field gen8event-field">
           <span>{t("profile")}</span>
           <span className="gen8event-profile-control">
             <Select
@@ -605,12 +605,12 @@ export function Gen8EventPanel({
       </section>
 
       <div className="gen8event-control-row workspace-panel-row">
-        <section className="gen8event-rng-section">
+        <section className="panel gen8event-rng-section">
           <div className="gen8event-section-heading">
             <h2>{t("gen8EventRngInfo")}</h2>
           </div>
           <div className="gen8event-rng-grid">
-            <label className="gen8event-field gen8event-seed-field">
+            <label className="field gen8event-field gen8event-seed-field">
               <span>{t("gen8EventSeed0")}</span>
               <input
                 disabled={busy}
@@ -622,7 +622,7 @@ export function Gen8EventPanel({
                 value={seed0}
               />
             </label>
-            <label className="gen8event-field gen8event-seed-field">
+            <label className="field gen8event-field gen8event-seed-field">
               <span>{t("gen8EventSeed1")}</span>
               <input
                 disabled={busy}
@@ -634,7 +634,7 @@ export function Gen8EventPanel({
                 value={seed1}
               />
             </label>
-            <label className="gen8event-field">
+            <label className="field gen8event-field">
               <span>{t("gen8EventInitialAdvances")}</span>
               <input
                 disabled={busy}
@@ -648,7 +648,7 @@ export function Gen8EventPanel({
                 value={initialAdvances}
               />
             </label>
-            <label className="gen8event-field">
+            <label className="field gen8event-field">
               <span>{t("gen8EventMaxAdvances")}</span>
               <input
                 disabled={busy}
@@ -662,7 +662,7 @@ export function Gen8EventPanel({
                 value={maxAdvances}
               />
             </label>
-            <label className="gen8event-field gen8event-offset-field">
+            <label className="field gen8event-field gen8event-offset-field">
               <span>{t("gen8EventOffset")}</span>
               <input
                 disabled={busy}
@@ -677,7 +677,7 @@ export function Gen8EventPanel({
               />
             </label>
           </div>
-          <div className="gen8event-run-actions">
+          <div className="panel-actions gen8event-run-actions">
             <button className="gen8event-primary" disabled={busy} type="submit">
               <Play aria-hidden="true" size={17} />
               {t("gen8EventGenerate")}
@@ -695,7 +695,7 @@ export function Gen8EventPanel({
           </div>
         </section>
 
-        <section className="gen8event-config-section">
+        <section className="panel gen8event-config-section">
           <div className="gen8event-config-tabs" role="tablist">
             <button
               aria-controls="gen8event-settings-panel"
@@ -748,7 +748,7 @@ export function Gen8EventPanel({
                 </button>
               </div>
               <fieldset className="gen8event-settings-grid" disabled={busy}>
-                <label className="gen8event-field gen8event-species-field">
+                <label className="field gen8event-field gen8event-species-field">
                   <span>{t("gen8EventSpecies")}</span>
                   <AutoCompleteComboBox
                     disabled={busy}
@@ -773,7 +773,7 @@ export function Gen8EventPanel({
                     value={species}
                   />
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>{t("gen8EventIvCount")}</span>
                   <input
                     inputMode="numeric"
@@ -789,7 +789,7 @@ export function Gen8EventPanel({
                     value={ivCount}
                   />
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>{t("gen8EventLevel")}</span>
                   <input
                     inputMode="numeric"
@@ -803,7 +803,7 @@ export function Gen8EventPanel({
                     value={level}
                   />
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>{t("gen8EventPidType")}</span>
                   <Select
                     onChange={(event) =>
@@ -818,7 +818,7 @@ export function Gen8EventPanel({
                     <option value="static">{t("gen8EventStatic")}</option>
                   </Select>
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>{t("gen8EventAbility")}</span>
                   <Select
                     onChange={(event) =>
@@ -833,7 +833,7 @@ export function Gen8EventPanel({
                     <option value={4}>1/2/H</option>
                   </Select>
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>{t("gen8EventGender")}</span>
                   <Select
                     onChange={(event) =>
@@ -854,7 +854,7 @@ export function Gen8EventPanel({
                   />
                   <span>{t("gen8EventNatureLocked")}</span>
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>{t("gen8EventNature")}</span>
                   <Select
                     disabled={!natureLocked}
@@ -870,7 +870,7 @@ export function Gen8EventPanel({
                     ))}
                   </Select>
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>TID</span>
                   <input
                     inputMode="numeric"
@@ -883,7 +883,7 @@ export function Gen8EventPanel({
                     value={eventTid}
                   />
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>SID</span>
                   <input
                     inputMode="numeric"
@@ -896,7 +896,7 @@ export function Gen8EventPanel({
                     value={eventSid}
                   />
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>EC</span>
                   <input
                     inputMode="text"
@@ -907,7 +907,7 @@ export function Gen8EventPanel({
                     value={ec}
                   />
                 </label>
-                <label className="gen8event-field">
+                <label className="field gen8event-field">
                   <span>PID</span>
                   <input
                     inputMode="text"
@@ -967,7 +967,7 @@ export function Gen8EventPanel({
                 disabled={filtersDisabled || busy}
               >
                 <div className="gen8event-filter-selects">
-                  <label className="gen8event-field">
+                  <label className="field gen8event-field">
                     <span>{t("gen8EventShiny")}</span>
                     <Select
                       onChange={(event) =>
@@ -983,7 +983,7 @@ export function Gen8EventPanel({
                       </option>
                     </Select>
                   </label>
-                  <label className="gen8event-field">
+                  <label className="field gen8event-field">
                     <span>{t("gen8EventGender")}</span>
                     <Select
                       onChange={(event) =>
@@ -996,7 +996,7 @@ export function Gen8EventPanel({
                       <option value="female">♀</option>
                     </Select>
                   </label>
-                  <label className="gen8event-field">
+                  <label className="field gen8event-field">
                     <span>{t("gen8EventAbility")}</span>
                     <Select
                       onChange={(event) =>
@@ -1150,7 +1150,10 @@ export function Gen8EventPanel({
         </section>
       </div>
 
-      <section aria-busy={busy} className="gen8event-results workspace-results">
+      <section
+        aria-busy={busy}
+        className="panel gen8event-results workspace-results"
+      >
         <div className="gen8event-results-toolbar">
           <div className="gen8event-status-group">
             <strong>{t("results")}</strong>

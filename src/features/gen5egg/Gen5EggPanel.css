@@ -48,9 +48,7 @@
 
 .gen5egg-panel input:not([type="checkbox"]),
 .gen5egg-panel select,
-.gen5egg-panel .multi-check-trigger,
-.gen5egg-panel .autocomplete-combobox input,
-.gen5egg-panel .autocomplete-combobox-trigger {
+.gen5egg-panel .multi-check-trigger {
   min-width: 0;
   height: 44px;
   border: 1px solid var(--line-strong);
@@ -794,8 +792,6 @@
   .gen5egg-panel input:not([type="checkbox"]),
   .gen5egg-panel select,
   .gen5egg-panel .multi-check-trigger,
-  .gen5egg-panel .autocomplete-combobox input,
-  .gen5egg-panel .autocomplete-combobox-trigger,
   .gen5egg-primary,
   .gen5egg-secondary,
   .gen5egg-mode-tabs button,

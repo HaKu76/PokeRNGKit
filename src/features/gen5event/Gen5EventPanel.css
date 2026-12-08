@@ -177,11 +177,6 @@
     box-shadow var(--motion-fast) var(--ease-out);
 }
 
-.gen5event-panel .autocomplete-combobox-trigger {
-  width: 44px;
-  min-height: 44px;
-}
-
 .gen5event-panel input:not([type="checkbox"]):hover:not(:disabled),
 .gen5event-panel select:hover:not(:disabled),
 .gen5event-panel .multi-check-trigger:hover:not(:disabled) {
@@ -644,7 +639,6 @@
   .gen5event-panel input:not([type="checkbox"]),
   .gen5event-panel select,
   .gen5event-panel .multi-check-trigger,
-  .gen5event-panel .autocomplete-combobox-trigger,
   .gen5event-mode-tabs button,
   .gen5event-actions button,
   .gen5event-import button,

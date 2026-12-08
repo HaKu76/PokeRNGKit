@@ -1,3 +1,4 @@
+import { translateControlLabel } from "../shared/controlLabels";
 import { RESULT_TABLE_HEADER_HEIGHT } from "../shared/tableLayout";
 import { Select } from "../shared/Select";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -558,9 +559,9 @@ export function Gen8EggPanel({
       <div className="gen8egg-parent-ivs">
         {IV_KEYS.map((key, index) => (
           <label key={key}>
-            <span>{ivLabel(key)}</span>
+            <span>{translateControlLabel(t, ivLabel(key))}</span>
             <input
-              aria-label={`${t(id === "a" ? "eggParentA" : "eggParentB")} ${ivLabel(key)}`}
+              aria-label={`${t(id === "a" ? "eggParentA" : "eggParentB")} ${translateControlLabel(t, ivLabel(key))}`}
               disabled={busy}
               inputMode="numeric"
               max="31"
@@ -578,7 +579,7 @@ export function Gen8EggPanel({
         ))}
       </div>
       <div className="gen8egg-parent-attributes">
-        <label className="gen8egg-field">
+        <label className="field gen8egg-field">
           <span>{t("ability")}</span>
           <Select
             disabled={busy}
@@ -595,7 +596,7 @@ export function Gen8EggPanel({
             <option value={2}>H</option>
           </Select>
         </label>
-        <label className="gen8egg-field">
+        <label className="field gen8egg-field">
           <span>{t("gender")}</span>
           <Select
             disabled={busy}
@@ -613,7 +614,7 @@ export function Gen8EggPanel({
             <option value="ditto">{t("gen4EggDitto")}</option>
           </Select>
         </label>
-        <label className="gen8egg-field">
+        <label className="field gen8egg-field">
           <span>{t("eggItem")}</span>
           <Select
             disabled={busy}
@@ -630,7 +631,7 @@ export function Gen8EggPanel({
             <option value={8}>{t("gen8EggDestinyKnot")}</option>
           </Select>
         </label>
-        <label className="gen8egg-field">
+        <label className="field gen8egg-field">
           <span>{t("nature")}</span>
           <Select
             disabled={busy}
@@ -655,8 +656,8 @@ export function Gen8EggPanel({
 
   return (
     <form className="gen8egg-panel workspace-content-layout" onSubmit={run}>
-      <section className="gen8egg-profile-bar">
-        <label className="gen8egg-field">
+      <section className="panel gen8egg-profile-bar">
+        <label className="field gen8egg-field">
           <span>{t("profile")}</span>
           <span className="gen8egg-profile-control">
             <Select
@@ -712,12 +713,12 @@ export function Gen8EggPanel({
       </section>
 
       <div className="gen8egg-control-row workspace-panel-row">
-        <section className="gen8egg-rng-section">
+        <section className="panel gen8egg-rng-section">
           <div className="gen8egg-section-heading">
             <h2>{t("rngInfo")}</h2>
           </div>
           <div className="gen8egg-rng-grid">
-            <label className="gen8egg-field gen8egg-seed-field">
+            <label className="field gen8egg-field gen8egg-seed-field">
               <span>Seed 0</span>
               <input
                 disabled={busy}
@@ -729,7 +730,7 @@ export function Gen8EggPanel({
                 value={seed0}
               />
             </label>
-            <label className="gen8egg-field gen8egg-seed-field">
+            <label className="field gen8egg-field gen8egg-seed-field">
               <span>Seed 1</span>
               <input
                 disabled={busy}
@@ -741,7 +742,7 @@ export function Gen8EggPanel({
                 value={seed1}
               />
             </label>
-            <label className="gen8egg-field">
+            <label className="field gen8egg-field">
               <span>{t("gen8EggInitialAdvances")}</span>
               <input
                 disabled={busy}
@@ -755,7 +756,7 @@ export function Gen8EggPanel({
                 value={initialAdvances}
               />
             </label>
-            <label className="gen8egg-field">
+            <label className="field gen8egg-field">
               <span>{t("gen8EggMaxAdvances")}</span>
               <input
                 disabled={busy}
@@ -769,7 +770,7 @@ export function Gen8EggPanel({
                 value={maxAdvances}
               />
             </label>
-            <label className="gen8egg-field">
+            <label className="field gen8egg-field gen8egg-offset-field">
               <span>{t("offset")}</span>
               <input
                 disabled={busy}
@@ -783,7 +784,7 @@ export function Gen8EggPanel({
                 value={offset}
               />
             </label>
-            <label className="gen8egg-field">
+            <label className="field gen8egg-field gen8egg-compatibility-field">
               <span>{t("eggCompatibility")}</span>
               <Select
                 disabled={busy}
@@ -800,7 +801,7 @@ export function Gen8EggPanel({
               </Select>
             </label>
           </div>
-          <div className="gen8egg-run-actions">
+          <div className="panel-actions gen8egg-run-actions">
             <button className="gen8egg-primary" disabled={busy} type="submit">
               <Play aria-hidden="true" size={17} />
               {t("generate")}
@@ -818,7 +819,7 @@ export function Gen8EggPanel({
           </div>
         </section>
 
-        <section className="gen8egg-config-section">
+        <section className="panel gen8egg-config-section">
           <div className="gen8egg-config-tabs" role="tablist">
             <button
               aria-controls="gen8egg-parents-panel"
@@ -849,7 +850,7 @@ export function Gen8EggPanel({
               role="tabpanel"
             >
               <div className="gen8egg-species-row">
-                <label className="gen8egg-field gen8egg-species-field">
+                <label className="field gen8egg-field gen8egg-species-field">
                   <span>{t("eggSpecies")}</span>
                   <AutoCompleteComboBox
                     disabled={busy}
@@ -943,7 +944,7 @@ export function Gen8EggPanel({
                 disabled={filtersDisabled || busy}
               >
                 <div className="gen8egg-filter-selects">
-                  <label className="gen8egg-field">
+                  <label className="field gen8egg-field">
                     <span>{t("shiny")}</span>
                     <Select
                       onChange={(event) =>
@@ -958,7 +959,7 @@ export function Gen8EggPanel({
                       <option value="starSquare">{t("shinyStarSquare")}</option>
                     </Select>
                   </label>
-                  <label className="gen8egg-field">
+                  <label className="field gen8egg-field">
                     <span>{t("gender")}</span>
                     <Select
                       onChange={(event) =>
@@ -972,7 +973,7 @@ export function Gen8EggPanel({
                       <option value="genderless">{t("genderless")}</option>
                     </Select>
                   </label>
-                  <label className="gen8egg-field">
+                  <label className="field gen8egg-field">
                     <span>{t("ability")}</span>
                     <Select
                       onChange={(event) =>
@@ -1011,10 +1012,10 @@ export function Gen8EggPanel({
                         title={t("ivShortcutHint")}
                         type="button"
                       >
-                        {ivLabel(key)}
+                        {translateControlLabel(t, ivLabel(key))}
                       </button>
                       <input
-                        aria-label={`${ivLabel(key)} ${t("minimum")}`}
+                        aria-label={`${translateControlLabel(t, ivLabel(key))} ${t("minimum")}`}
                         inputMode="numeric"
                         max="31"
                         min="0"
@@ -1035,7 +1036,7 @@ export function Gen8EggPanel({
                         value={ivMin[index]}
                       />
                       <input
-                        aria-label={`${ivLabel(key)} ${t("maximum")}`}
+                        aria-label={`${translateControlLabel(t, ivLabel(key))} ${t("maximum")}`}
                         inputMode="numeric"
                         max="31"
                         min="0"
@@ -1070,7 +1071,10 @@ export function Gen8EggPanel({
         </section>
       </div>
 
-      <section aria-busy={busy} className="gen8egg-results workspace-results">
+      <section
+        aria-busy={busy}
+        className="panel gen8egg-results workspace-results"
+      >
         <div className="gen8egg-results-toolbar">
           <div className="gen8egg-status-group">
             <strong>{t("results")}</strong>

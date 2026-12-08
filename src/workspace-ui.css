@@ -49,6 +49,14 @@
   overflow-wrap: anywhere;
 }
 
+/* An editable candidate field owns one input border and reserves arrow space. */
+#root :is(.main-content, .floating-tool-panel) .autocomplete-combobox > input {
+  width: 100%;
+  min-width: 0;
+  padding-inline-end: calc(var(--control-height) + 10px);
+  text-overflow: ellipsis;
+}
+
 /* The arrow belongs inside the input border and must follow the same density. */
 #root .main-content[data-workspace-density] .autocomplete-combobox {
   --control-height: var(--workspace-control-height);
@@ -78,7 +86,7 @@
 
 #root
   .main-content[data-workspace-density]
-  :is(.panel-actions, .result-actions, .operation-tabs)
+  :is(.panel-actions, .result-actions, .operation-tabs, [role="tablist"])
   button {
   min-height: var(--workspace-control-height);
   padding-block: 3px;

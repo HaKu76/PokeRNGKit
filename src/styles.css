@@ -2153,24 +2153,28 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--control-radius, 10px);
   background: var(--surface);
   color: var(--text);
-  padding: 10px 13px 10px 14px;
-  font-size: 15px;
+  padding: 0 8px;
+  font-size: inherit;
   text-align: left;
   transition:
     border-color 160ms ease,
     background-color 160ms ease,
     box-shadow 160ms ease;
+  height: var(--control-height);
+  box-sizing: border-box;
 }
 .multi-check-trigger > span:first-child {
   min-width: 0;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  line-height: 22px;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 20px;
 }
 .multi-check-trigger > svg {
   flex: 0 0 auto;
@@ -3036,6 +3040,8 @@ h1 {
 }
 .autocomplete-combobox {
   position: relative;
+  min-width: 0;
+  width: 100%;
 }
 .autocomplete-combobox input {
   padding-right: calc(var(--control-height) + 8px);
@@ -3133,24 +3139,30 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--control-radius, 10px);
   background: var(--surface);
   color: var(--text);
-  padding: 10px 13px 10px 14px;
+  padding: 0 8px;
   text-align: left;
   transition:
     border-color 160ms ease,
     background-color 160ms ease,
     box-shadow 160ms ease;
+  height: var(--control-height);
+  font-size: inherit;
+  line-height: 20px;
+  box-sizing: border-box;
 }
 
-.haku-select-trigger > span {
+.haku-select-trigger > .haku-select-value {
   min-width: 0;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  line-height: 22px;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 20px;
 }
 
 .haku-select-trigger > svg {
@@ -5663,10 +5675,10 @@ textarea:disabled {
 #root .floating-tool-panel .haku-select-trigger {
   min-height: var(--control-height);
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--control-radius, 10px);
   background: var(--surface);
   color: var(--text);
-  padding: 10px 13px 10px 14px;
+  padding: 0 8px;
 }
 
 #root .main-content .haku-select-trigger:hover:not(:disabled),

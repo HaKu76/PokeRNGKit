@@ -235,7 +235,9 @@ export function Select({
         type="button"
         {...triggerProps}
       >
-        <span>{selectedOption?.label ?? ""}</span>
+        <span className="haku-select-value" title={selectedOption?.label}>
+          {selectedOption?.label ?? ""}
+        </span>
         <ChevronDown
           aria-hidden="true"
           className={open ? "rotated" : undefined}
