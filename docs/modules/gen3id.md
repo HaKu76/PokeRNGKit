@@ -2,6 +2,9 @@
 
 本文说明 `gen3id` Generator/Searcher 的计算边界。Generator 以 PokeFinder 4.3.2 的 `IDGenerator3` 和 `Utilities3::calcSeed` 为核验基线；红蓝宝石 ID Searcher 以 `HaKu76/RS-TID-SID-Frame-Finder_CHN` 为行为参考，并使用 PokeFinder 的 PokeRNG/PokeRNGR 参数独立实现。TypeScript 只负责输入、Worker 调度和结果解码。
 
+桌面生成器的乱数信息、筛选和结果面板在同一行等高。行高由实际控件和结果区最小空间决定，
+结果表占据剩余高度并内部滚动。窄屏各面板依次排列，结果表保留独立的滚动高度。
+
 ## 1. 线性同余随机数
 
 第三世代主机游戏使用 32 位线性同余随机数。每次推进都按无符号 32 位整数溢出：

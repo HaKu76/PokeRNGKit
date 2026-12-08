@@ -66,6 +66,10 @@ Motion: 160-220ms control feedback and 220-300ms drawer/panel transitions; reduc
 
 - Place the compact tool Rail in the lower-right safe area. Secondary commands
   expand upward with equal `44px` controls.
+- All tool buttons show one left-side name hint on hover or keyboard focus,
+  derived from their accessible names. Avoid duplicate native title hints.
+- Center footer content in the available workspace width, accounting for the
+  expanded or collapsed desktop navigation.
 - On a fine hover pointer, expand on enter and collapse on leave; ordinary mouse
   click does not pin it. On touch, the trigger toggles the actions. Keyboard
   focus keeps actions available without mouse focus pinning the Rail.

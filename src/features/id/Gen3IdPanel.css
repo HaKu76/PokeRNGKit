@@ -11,6 +11,7 @@
 #root main.main-content.gen3id-page .gen3id-workspace {
   display: grid;
   min-width: 0;
+  align-items: stretch;
   grid-template-columns:
     minmax(280px, 360px) minmax(210px, 260px)
     minmax(0, 1fr);
@@ -188,6 +189,16 @@
   overflow: hidden;
 }
 
+.gen3id-results-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.gen3id-results-panel > :is(.results-heading, .metrics-row) {
+  flex: 0 0 auto;
+}
+
 .gen3id-results-panel .results-heading,
 .gen3id-searcher-results .results-heading {
   display: grid;
@@ -264,7 +275,22 @@
 }
 
 .gen3id-results-panel .table-shell {
-  height: clamp(360px, calc(100vh - 310px), 620px);
+  flex: 1 1 0;
+  height: 0;
+  min-height: 160px;
+  overflow: auto;
+}
+
+.gen3id-results-panel .empty-state {
+  height: 100%;
+  min-height: 160px;
+}
+
+@container pokerngkit-content (max-width: 720px) {
+  .gen3id-results-panel .table-shell {
+    flex-basis: auto;
+    height: 260px;
+  }
 }
 
 #root .main-content.gen3id-page .gen3id-generator-table,

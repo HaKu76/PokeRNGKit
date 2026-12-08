@@ -4213,11 +4213,9 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("saveInfo");
               }}
-              title={t("saveInfo.title")}
               type="button"
             >
               <FileSearch aria-hidden="true" size={20} />
-              <span className="floating-tool-label">{t("saveInfo.title")}</span>
             </button>
             <button
               aria-controls="gen3-workflow-tips-panel"
@@ -4233,7 +4231,6 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("gen3Workflow");
               }}
-              title="Tips"
               type="button"
             >
               <BookOpen aria-hidden="true" size={19} />
@@ -4252,7 +4249,6 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("ivTools");
               }}
-              title={t("ivToolsModule")}
               type="button"
             >
               <SlidersHorizontal aria-hidden="true" size={19} />
@@ -4269,7 +4265,6 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("iv");
               }}
-              title={t("ivCalculator")}
               type="button"
             >
               <Calculator aria-hidden="true" size={19} />
@@ -4288,7 +4283,6 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("encounter");
               }}
-              title={t("encounterLookupModule")}
               type="button"
             >
               <Search aria-hidden="true" size={19} />
@@ -4308,7 +4302,6 @@ function App() {
                   if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                   toggleFloatingTool("profile");
                 }}
-                title={profileLabel}
                 type="button"
               >
                 <UserRound aria-hidden="true" size={19} />
@@ -4328,7 +4321,6 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("researcher");
               }}
-              title={t("researcherModule")}
               type="button"
             >
               <FlaskConical aria-hidden="true" size={19} />
@@ -4345,7 +4337,6 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("keybv");
               }}
-              title={t("keyBvModule")}
               type="button"
             >
               <KeyRound aria-hidden="true" size={19} />
@@ -4364,7 +4355,6 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("miscRng");
               }}
-              title={t("miscRngModule")}
               type="button"
             >
               <Dices aria-hidden="true" size={19} />
@@ -4383,7 +4373,6 @@ function App() {
                 if (!toolRailUsesHover()) setFloatingToolsExpanded(true);
                 toggleFloatingTool("tsvList");
               }}
-              title={t("tsvListModule")}
               type="button"
             >
               <ListChecks aria-hidden="true" size={19} />
@@ -4399,7 +4388,6 @@ function App() {
               if (floatingToolsExpanded) event.currentTarget.blur();
               setFloatingToolsExpanded((current) => !current);
             }}
-            title={t("tools")}
             type="button"
           >
             <SlidersHorizontal aria-hidden="true" size={19} />

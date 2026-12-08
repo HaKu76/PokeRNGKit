@@ -186,6 +186,34 @@
   border-radius: var(--control-radius);
 }
 
+.app-shell .legal-footer {
+  width: auto;
+  background: var(--header-tools);
+  padding-inline: 72px;
+  text-align: center;
+}
+
+.app-shell .legal-footer a {
+  color: var(--topbar-muted);
+}
+
+@media (min-width: 901px) {
+  .app-shell .legal-footer {
+    margin-inline-start: var(--rail-width);
+  }
+
+  .app-shell:has(.module-rail.collapsed) .legal-footer {
+    margin-inline-start: var(--rail-collapsed-width);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell .legal-footer {
+    gap: 8px 12px;
+    padding: 12px 20px 76px;
+  }
+}
+
 .app-shell .module-nav-group + .module-nav-group {
   border-block-start: 1px solid var(--rail-line);
   padding-block-start: 6px;
