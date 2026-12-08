@@ -1,5 +1,9 @@
 # PokeRNGKit 项目进度与交接
 
+## 2026-12-08 修复第五世代 ID 空状态的类型错误
+
+`3ea8ab91` 已推送。[Actions 48023259581](https://github.com/HaKu76/PokeRNGKit/actions/runs/48023259581) 的网页构建通过，源码校验在 TypeScript 阶段发现第五世代 ID 空状态引用了未从 Hook 中取出的 `t`，部署跳过。本次补齐翻译函数，同时将该页开始、结束日期的可访问名称接回公共词条。
+
 ## 2026-12-08 精简 README
 
 参考 PokeFinder、3DSRNGTool 和 PokemonRNGGuides 的入口组织，首页只保留项目用途、使用链接、主要功能和许可。逐模块说明与排期由既有模块库存和进度承接，构建与部署步骤集中到 [本地开发与构建](development.md)。移除重复清单和过期的阶段叙述。

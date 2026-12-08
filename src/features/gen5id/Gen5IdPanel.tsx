@@ -192,7 +192,7 @@ export function Gen5IdPanel({
   onOpenProfileManager(): void;
   uiPreviewMode: boolean;
 }) {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const chinese = i18n.language.startsWith("zh");
   const text = labels(chinese);
   const profiles = useGen5Profiles();
@@ -486,7 +486,7 @@ export function Gen5IdPanel({
             <fieldset className="gen5id-range-field">
               <legend>{text.startEndDate}</legend>
               <input
-                aria-label="Start Date"
+                aria-label={t("controlTermStartDate")}
                 disabled={busy}
                 max="2099-12-31"
                 min="2000-01-01"
@@ -498,7 +498,7 @@ export function Gen5IdPanel({
                 value={startDate}
               />
               <input
-                aria-label="End Date"
+                aria-label={t("controlTermEndDate")}
                 disabled={busy}
                 max="2099-12-31"
                 min="2000-01-01"
